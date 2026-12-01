@@ -1351,7 +1351,8 @@ class PortionRecommender:
     per-nutrient fractions, eliminating dose-cliffs at label boundaries.
     """
     
-    # Sigmoid parameters tuned so f(0.0) ≈ 0.40, f(2.0) ≈ 0.08
+    # Sigmoid design parameters (chosen, not fitted to data): f(0.0) ≈ 0.35, f(1.0) = 0.21, f(2.0) ≈ 0.07.
+    # Sensitivity to each (+-20%) is reported by clinical-models/parameter_sensitivity.py.
     _SIGMOID_L = 0.42   # upper asymptote
     _SIGMOID_K = 1.60   # steepness
     _SIGMOID_S0 = 1.0   # midpoint
@@ -1374,14 +1375,14 @@ class PortionRecommender:
         with the same discrete label (e.g. 'high') but different eGFR values
         will have different severity_scores, producing meaningfully different
         portion sizes. The curve is anchored at:
-          severity=0.0 → ~0.40 (generous, low-risk)
-          severity=1.0 → ~0.24 (moderate — close to old 0.25)
-          severity=2.0 → ~0.08 (restrictive, high-risk)
+          severity=0.0 → ~0.35 (generous, low-risk)
+          severity=1.0 → 0.21 (moderate; exactly L/2 at the midpoint)
+          severity=2.0 → ~0.07 (restrictive, high-risk)
 
         Parameters
         ----------
         severity_score : float
-            Probability-weighted class index from NGBoost, ∈ [0.0, 2.0].
+            Probability-weighted class index from the calibrated risk model, ∈ [0.0, 2.0].
 
         Returns
         -------
