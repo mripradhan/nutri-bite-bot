@@ -1,0 +1,86 @@
+{
+  "is_mock": false,
+  "stopped_early_on_quota": false,
+  "model": "openai/gpt-oss-120b",
+  "verifier": "deployed deterministic parser (recipe_verifier.py, repo root)",
+  "n_cases_attempted": 40,
+  "n_recipes_returned": 40,
+  "n_no_recipe": 0,
+  "cases_by_stratum": {
+    "htn0dm0ckd0": 5,
+    "htn0dm0ckd1": 5,
+    "htn0dm1ckd0": 5,
+    "htn0dm1ckd1": 5,
+    "htn1dm0ckd0": 5,
+    "htn1dm0ckd1": 5,
+    "htn1dm1ckd0": 5,
+    "htn1dm1ckd1": 5
+  },
+  "n_cases_with_exclusions": 13,
+  "legumes_replaced_by_sesame_in": 3,
+  "first_attempt": {
+    "n_fail": 1,
+    "fail_rate": 0.025,
+    "fail_ci95": [
+      0.0044,
+      0.1288
+    ],
+    "listed_quantities": 248,
+    "quantities_over_ceiling": 0,
+    "quantity_over_rate": 0.0,
+    "quantity_over_ci95": [
+      -0.0,
+      0.0153
+    ],
+    "issue_type_case_counts": {
+      "unparsed_line": 1
+    }
+  },
+  "delivered": {
+    "verified": 39,
+    "verified_after_regeneration": 1,
+    "template_fallback": 0,
+    "mean_attempts": 1.025,
+    "template_rate": 0.0,
+    "template_rate_ci95": [
+      -0.0,
+      0.0876
+    ],
+    "quantities_in_delivered_recipes": 248,
+    "violations_in_delivered_recipes": 0,
+    "upper95_if_zero_observed": 0.012
+  },
+  "subgroups": {
+    "hypertensive": {
+      "n": 20,
+      "first_fail_rate": 0.05,
+      "template_rate": 0.0
+    },
+    "non_hypertensive": {
+      "n": 20,
+      "first_fail_rate": 0.0,
+      "template_rate": 0.0
+    },
+    "with_exclusions": {
+      "n": 13,
+      "first_fail_rate": 0.077,
+      "template_rate": 0.0
+    },
+    "without_exclusions": {
+      "n": 27,
+      "first_fail_rate": 0.0,
+      "template_rate": 0.0
+    }
+  },
+  "caveat": "Delivered recipes pass the verifier by construction, so zero violations in them measured with the same rules is not independent evidence. The verifier checks quantities in the ingredient list only, not amounts implied in the cooking steps. Zero observed violations is not a guarantee.",
+  "recipe_level_totals": {
+    "cases_with_totals_check": 40,
+    "first_draft_rejected_for_totals": 0,
+    "first_draft_rejected_for_totals_ci95": [
+      -0.0,
+      0.0876
+    ],
+    "delivered_recipes_over_meal_budget": 0,
+    "note": "per-meal budget = MEAL_BUDGET_SHARE x daily budget; totals from IFCT for listed quantities"
+  }
+}
