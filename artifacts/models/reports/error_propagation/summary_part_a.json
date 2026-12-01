@@ -1,0 +1,77 @@
+{
+  "part_a_simulated_recognition_errors": {
+    "n_cases": 240,
+    "substitution": {
+      "n_errors_simulated": 1410,
+      "shown_ceiling_vs_true__pairs_both_nonzero": {
+        "n": 1392,
+        "median_ratio": 1.0,
+        "pct_within_25pct": 58.12,
+        "pct_more_permissive_gt_25pct": 21.77,
+        "pct_more_restrictive_lt_25pct": 20.11
+      },
+      "true_food_ceiling_zero__shown_nonzero": {
+        "n_true_zero": 15,
+        "pct_shown_nonzero": 46.67
+      },
+      "pct_label_looser_than_truth": 5.39,
+      "n_avoid_shown_as_usable": 0,
+      "n_true_avoid": 0,
+      "n_exclusion_leaks": 7,
+      "n_true_excluded": 15,
+      "downstream_template": {
+        "pct_wrong_food_used_in_recipe": 97.66,
+        "pct_true_food_eaten_over_its_ceiling": 4.4,
+        "pct_recipe_eaten_over_meal_budget": 46.45,
+        "over_budget_by_nutrient": {
+          "sodium_mg": 0,
+          "potassium_mg": 422,
+          "protein_g": 234,
+          "carbs_g": 72,
+          "phosphorus_mg": 91
+        },
+        "overage_among_over_budget_cases": {
+          "n": 655,
+          "median_pct_over": 6.9,
+          "p90_pct_over": 29.7,
+          "max_pct_over": 103.7,
+          "pct_over_by_more_than_10pct": 40.3,
+          "pct_over_by_more_than_25pct": 15.4
+        }
+      },
+      "by_category_pct_more_permissive": {
+        "Cereals": 24.1,
+        "Condiments and Spices": 29.1,
+        "Fish and Seafood": 17.9,
+        "Fruits": 17.0,
+        "Green Leafy Vegetables": 19.9,
+        "Meat and Poultry": 22.0,
+        "Milk and Dairy": 48.2,
+        "Nuts and Oilseeds": 34.0,
+        "Other Vegetables": 19.0,
+        "Pulses": 17.9,
+        "Roots and Tubers": 19.5
+      }
+    },
+    "omission": {
+      "n": 1410,
+      "max_change_in_other_ceilings_g": 83.1
+    },
+    "spurious": {
+      "n": 240,
+      "max_change_in_other_ceilings_g": 101.30000000000001
+    },
+    "unsupported_ingredients": {
+      "n": 1440,
+      "n_not_labelled_not_found_or_nonzero_ceiling": 8,
+      "names": [
+        "Tofu",
+        "Quinoa",
+        "Broccoli",
+        "Oats",
+        "Mushroom",
+        "Avocado"
+      ]
+    }
+  }
+}

@@ -121,6 +121,7 @@ def part_a(app, seed):
             nut_shown = {a["ingredient"]: per100[a["ingredient"]] for a in allowed}
             tmpl = rv.build_template_recipe(allowed, meal_budget=meal, nutrients=nut_shown)
             eaten_over_ceiling, eaten_over_budget, wrong_in_recipe = False, [], False
+            max_ratio, ratio_by_nutrient = None, {}
             if tmpl:
                 grams = {}
                 for ln in tmpl.split("## Ingredients", 1)[1].split("## Instructions", 1)[0].splitlines():
@@ -132,6 +133,8 @@ def part_a(app, seed):
                 eaten_over_ceiling = wrong_in_recipe and real[i] > tg + 1e-9
                 tot = {n: sum(g * per100[k][n] / 100 for k, g in real.items()) for n in NUTRIENTS}
                 eaten_over_budget = [n for n in NUTRIENTS if tot[n] > meal[n] + 1e-6]
+                ratio_by_nutrient = {n: tot[n] / meal[n] for n in NUTRIENTS if meal[n] > 0}
+                max_ratio = max(ratio_by_nutrient.values()) if ratio_by_nutrient else None
             sub_rows.append({
                 "case": c["id"], "strata": strata, "true_food": i, "detected_as": wrong, "category": cat[i],
                 "true_label": t["label"], "shown_label": s["label"], "true_ceiling_g": tg, "shown_ceiling_g": sg,
@@ -141,7 +144,9 @@ def part_a(app, seed):
                 "exclusion_leak": t["label"] == "Excluded" and s["label"] in USABLE,
                 "wrong_in_template": wrong_in_recipe,
                 "eaten_over_true_ceiling": eaten_over_ceiling,
-                "eaten_over_meal_budget": ",".join(eaten_over_budget)})
+                "eaten_over_meal_budget": ",".join(eaten_over_budget),
+                "eaten_max_ratio_to_meal_budget": max_ratio,
+                **{f"eaten_ratio_{n}": ratio_by_nutrient.get(n) for n in NUTRIENTS}})
 
             # omission: drop i, the others must keep their ceilings
             rest = [x for x in ings if x != i]
@@ -180,7 +185,16 @@ def part_a(app, seed):
                 "pct_true_food_eaten_over_its_ceiling": pct(df.eaten_over_true_ceiling),
                 "pct_recipe_eaten_over_meal_budget": pct(df.eaten_over_meal_budget.astype(str).str.len() > 0),
                 "over_budget_by_nutrient": {n: int(df.eaten_over_meal_budget.astype(str).str.contains(n).sum())
-                                            for n in NUTRIENTS}},
+                                            for n in NUTRIENTS},
+                "overage_among_over_budget_cases": (lambda o: {
+                    "n": int(len(o)),
+                    "median_pct_over": round(100 * (float(o.median()) - 1), 1),
+                    "p90_pct_over": round(100 * (float(o.quantile(0.9)) - 1), 1),
+                    "max_pct_over": round(100 * (float(o.max()) - 1), 1),
+                    "pct_over_by_more_than_10pct": round(100 * float((o > 1.10).mean()), 1),
+                    "pct_over_by_more_than_25pct": round(100 * float((o > 1.25).mean()), 1),
+                })(df.loc[df.eaten_over_meal_budget.astype(str).str.len() > 0,
+                          "eaten_max_ratio_to_meal_budget"].astype(float))},
             "by_category_pct_more_permissive": both_pos.assign(p=(both_pos.ratio > 1 + TOL))
                                                        .groupby("category").p.mean().mul(100).round(1).to_dict(),
         },
@@ -251,11 +265,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-mimic", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--skip-mimic", action="store_true")
     args = ap.parse_args()
     app = load_app()
     OUT.mkdir(parents=True, exist_ok=True)
     res = {"part_a_simulated_recognition_errors": part_a(app, args.seed)}
     print(json.dumps(res, indent=1))
+    if args.skip_mimic:
+        (OUT / "summary_part_a.json").write_text(json.dumps(res, indent=2, default=str))
+        return
     res["part_b_missing_clinical_inputs"] = part_b(app, args.n_mimic, args.seed)
     print(json.dumps(res["part_b_missing_clinical_inputs"], indent=1))
     res["caveat"] = ("Recognition errors are simulated, not measured: the detector was not evaluated. Substitutions are "
