@@ -1,0 +1,2 @@
+id,category,truth,truth_reasons,annotator2_label (valid/invalid/indeterminate),annotator2_reason,note
+C-salt-pinch,salt,indeterminate,amount not determinable,valid,all within ceilings and meal budget,salt without gram amount

@@ -1,0 +1,44 @@
+{
+  "n": 102,
+  "cohen_kappa_3class": 0.982,
+  "observed_agreement_3class": 0.99,
+  "cohen_kappa_invalid_vs_rest": 1.0,
+  "observed_agreement_invalid_vs_rest": 1.0,
+  "confusion_annotator1_rows_x_annotator2_cols": {
+    "indeterminate": {
+      "indeterminate": 7,
+      "invalid": 0,
+      "valid": 0
+    },
+    "invalid": {
+      "indeterminate": 0,
+      "invalid": 55,
+      "valid": 0
+    },
+    "valid": {
+      "indeterminate": 1,
+      "invalid": 0,
+      "valid": 39
+    }
+  },
+  "verifier_vs_annotator2": {
+    "sensitivity": {
+      "k": 44,
+      "n": 55,
+      "rate": 0.8,
+      "ci95": [
+        0.676,
+        0.884
+      ]
+    },
+    "specificity": {
+      "k": 24,
+      "n": 40,
+      "rate": 0.6,
+      "ci95": [
+        0.446,
+        0.737
+      ]
+    }
+  }
+}
