@@ -87,6 +87,16 @@ class Model2Config:
             "carbs_g": 150,         # More strict with DM
             "phosphorus_mg": 800,   # CKD phosphorus restriction
         },
+        # HTN + T2DM without CKD (Supplementary Table 16). get_daily_budget() keys on the
+        # SORTED condition names, so this row must be "dm_htn"; without it the combination
+        # fell back to the "healthy" budget.
+        "dm_htn": {
+            "sodium_mg": 1500,      # HTN strict limit
+            "potassium_mg": 4700,
+            "protein_g": 56,
+            "carbs_g": 180,         # Diabetes carb limit
+            "phosphorus_mg": 1250,
+        },
         "ckd_htn_dm": {
             "sodium_mg": 1500,      # Most restrictive
             "potassium_mg": 2000,

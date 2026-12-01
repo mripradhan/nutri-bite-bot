@@ -101,3 +101,77 @@ def test_exclusion_groups_on_ifct_names():
     assert not allergens.exclusion_reason("Coconut, fresh (Nariyal)", "Nuts and Oilseeds", ["tree_nuts"])
     assert allergens.exclusion_reason("Banana, ripe", "Fruits", [], ["banana"])
     assert allergens.normalize_groups(["dairy", "bogus"]) == ["dairy"]
+
+
+# ── Recipe-level nutrient totals (Reviewer 2, round 3, comment 2) ──────────────
+# Per-100 g values for the ALLOWED ingredients (rounded IFCT-like numbers; the test only
+# needs them to be fixed and known).
+NUTR = {
+    "Rice, milled (white)": {"sodium_mg": 2, "potassium_mg": 110, "protein_g": 7.9,
+                             "carbs_g": 78.2, "phosphorus_mg": 96},
+    "Green gram dal (Moong dal)": {"sodium_mg": 15, "potassium_mg": 1150, "protein_g": 23.9,
+                                   "carbs_g": 52.0, "phosphorus_mg": 405},
+    "Paneer (Cottage cheese)": {"sodium_mg": 30, "potassium_mg": 140, "protein_g": 18.9,
+                                "carbs_g": 2.4, "phosphorus_mg": 330},
+    "Banana, ripe": {"sodium_mg": 1, "potassium_mg": 360, "protein_g": 1.2,
+                     "carbs_g": 27.0, "phosphorus_mg": 22},
+}
+LOOSE = {"sodium_mg": 2000, "potassium_mg": 2000, "protein_g": 50, "carbs_g": 300, "phosphorus_mg": 1000}
+
+
+def test_totals_are_summed_over_all_ingredients():
+    r = rv.verify_recipe(GOOD, ALLOWED, meal_budget=LOOSE, nutrients=NUTR)
+    assert r["ok"], r["issues"]
+    # 100 g rice + 30 g moong dal
+    assert r["totals"]["potassium_mg"] == 110 + 345
+    assert r["totals"]["carbs_g"] == round(78.2 + 15.6, 2)
+
+
+def test_every_ceiling_met_but_recipe_total_over_budget_fails():
+    # Each quantity is within its own ceiling, but carbs sum to 93.8 g > 80 g meal budget.
+    tight = dict(LOOSE, carbs_g=80)
+    r = rv.verify_recipe(GOOD, ALLOWED, meal_budget=tight, nutrients=NUTR)
+    assert not any(i["type"] == "over_ceiling" for i in r["issues"])
+    over = [i for i in r["issues"] if i["type"] == "recipe_total_over_budget"]
+    assert not r["ok"] and [i["nutrient"] for i in over] == ["carbs_g"]
+    assert over[0]["top_contributors"][0] == "Rice, milled (white)"
+    assert "carbohydrate" in rv.describe_issues(r["issues"])
+
+
+def test_several_nutrient_budgets_checked_simultaneously():
+    tight = dict(LOOSE, carbs_g=80, potassium_mg=300, protein_g=10)
+    r = rv.verify_recipe(GOOD, ALLOWED, meal_budget=tight, nutrients=NUTR)
+    assert {i["nutrient"] for i in r["issues"] if i["type"] == "recipe_total_over_budget"} == \
+        {"carbs_g", "potassium_mg", "protein_g"}
+
+
+def test_salt_counts_toward_sodium_and_must_be_quantified():
+    salted = GOOD.replace("- Water", "- Salt: 2 g\n- Water")
+    r = rv.verify_recipe(salted, ALLOWED, meal_budget=dict(LOOSE, sodium_mg=500), nutrients=NUTR)
+    assert any(i["type"] == "recipe_total_over_budget" and i["nutrient"] == "sodium_mg"
+               for i in r["issues"])  # 2 g salt ~ 775 mg Na
+    unq = rv.verify_recipe(GOOD.replace("- Water", "- Salt: to taste\n- Water"), ALLOWED,
+                           meal_budget=LOOSE, nutrients=NUTR)
+    assert any(i["type"] == "salt_quantity_missing" for i in unq["issues"])
+
+
+def test_totals_check_off_without_budget_keeps_old_behaviour():
+    r = rv.verify_recipe(GOOD, ALLOWED)
+    assert r["ok"] and r["totals"] is None
+
+
+def test_template_scaled_to_fit_budget_and_passes_verifier():
+    tight = dict(LOOSE, carbs_g=40, potassium_mg=250)
+    t = rv.build_template_recipe(ALLOWED, meal_budget=tight, nutrients=NUTR)
+    assert t is not None
+    r = rv.verify_recipe(t, ALLOWED, meal_budget=tight, nutrients=NUTR)
+    assert r["ok"], r["issues"]
+    # and the unscaled template would have failed the same budget
+    r0 = rv.verify_recipe(rv.build_template_recipe(ALLOWED), ALLOWED, meal_budget=tight, nutrients=NUTR)
+    assert not r0["ok"]
+
+
+def test_infeasible_budget_returns_no_template():
+    # No potassium allowed at all: every permitted ingredient contains potassium.
+    t = rv.build_template_recipe(ALLOWED, meal_budget=dict(LOOSE, potassium_mg=0), nutrients=NUTR)
+    assert t is None

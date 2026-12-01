@@ -1,0 +1,303 @@
+{
+  "meal_budget_share": 0.3333333333333333,
+  "n_cases": 240,
+  "cases_by_stratum": {
+    "htn0dm0ckd0": 30,
+    "htn0dm0ckd1": 30,
+    "htn0dm1ckd0": 30,
+    "htn0dm1ckd1": 30,
+    "htn1dm0ckd0": 30,
+    "htn1dm0ckd1": 30,
+    "htn1dm1ckd0": 30,
+    "htn1dm1ckd1": 30
+  },
+  "before": {
+    "worst_case_all_at_ceiling_over_meal_budget": {
+      "sodium_mg": {
+        "n": 1,
+        "pct": 0.4
+      },
+      "potassium_mg": {
+        "n": 238,
+        "pct": 99.2
+      },
+      "protein_g": {
+        "n": 224,
+        "pct": 93.3
+      },
+      "carbs_g": {
+        "n": 174,
+        "pct": 72.5
+      },
+      "phosphorus_mg": {
+        "n": 232,
+        "pct": 96.7
+      }
+    },
+    "worst_case_any_nutrient_over_meal_budget": {
+      "n": 240,
+      "pct": 100.0
+    },
+    "worst_case_over_DAILY_budget": {
+      "sodium_mg": {
+        "n": 0,
+        "pct": 0.0
+      },
+      "potassium_mg": {
+        "n": 95,
+        "pct": 39.6
+      },
+      "protein_g": {
+        "n": 61,
+        "pct": 25.4
+      },
+      "carbs_g": {
+        "n": 31,
+        "pct": 12.9
+      },
+      "phosphorus_mg": {
+        "n": 35,
+        "pct": 14.6
+      }
+    },
+    "worst_case_any_nutrient_over_DAILY_budget": {
+      "n": 134,
+      "pct": 55.8
+    },
+    "worst_case_median_ratio_to_meal_budget": {
+      "sodium_mg": 0.26,
+      "potassium_mg": 2.7,
+      "protein_g": 2.15,
+      "carbs_g": 1.58,
+      "phosphorus_mg": 1.97
+    },
+    "old_template_over_meal_budget": {
+      "sodium_mg": {
+        "n": 0,
+        "pct": 0.0
+      },
+      "potassium_mg": {
+        "n": 196,
+        "pct": 81.7
+      },
+      "protein_g": {
+        "n": 129,
+        "pct": 53.8
+      },
+      "carbs_g": {
+        "n": 83,
+        "pct": 34.6
+      },
+      "phosphorus_mg": {
+        "n": 112,
+        "pct": 46.7
+      }
+    },
+    "old_template_any_nutrient_over_meal_budget": {
+      "n": 221,
+      "pct": 92.1
+    },
+    "by_stratum_worst_any_over_meal": {
+      "htn0dm0ckd0": 1.0,
+      "htn0dm0ckd1": 1.0,
+      "htn0dm1ckd0": 1.0,
+      "htn0dm1ckd1": 1.0,
+      "htn1dm0ckd0": 1.0,
+      "htn1dm0ckd1": 1.0,
+      "htn1dm1ckd0": 1.0,
+      "htn1dm1ckd1": 1.0
+    }
+  },
+  "after": {
+    "status_counts": {
+      "template_fallback": 240
+    },
+    "greedy_drafts_rejected_by_nutrient": {
+      "sodium_mg": {
+        "n": 1,
+        "pct": 0.4
+      },
+      "potassium_mg": {
+        "n": 238,
+        "pct": 99.2
+      },
+      "protein_g": {
+        "n": 224,
+        "pct": 93.3
+      },
+      "carbs_g": {
+        "n": 174,
+        "pct": 72.5
+      },
+      "phosphorus_mg": {
+        "n": 232,
+        "pct": 96.7
+      }
+    },
+    "delivered_recipes": 240,
+    "delivered_over_meal_budget_independent_recount": {
+      "sodium_mg": 0,
+      "potassium_mg": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "phosphorus_mg": 0
+    },
+    "delivered_over_ingredient_ceiling": 0,
+    "delivered_unknown_names": 0,
+    "delivered_median_utilisation_of_meal_budget": {
+      "sodium_mg": 0.08,
+      "potassium_mg": 1.0,
+      "protein_g": 0.72,
+      "carbs_g": 0.48,
+      "phosphorus_mg": 0.67
+    },
+    "delivered_median_n_ingredients": 6.0,
+    "infeasible_no_recipe": 0
+  },
+  "caveat": "Synthetic profiles; adversarial stand-in model (always at every ceiling), so the 'after' arm exercises rejection and the scaled template fallback, not a real LLM's compliance. Totals use IFCT values for listed quantities only; amounts implied in the cooking steps, cooking losses and oil/pepper/water are not counted. The per-meal share (1/3 of the daily budget) is a design parameter.",
+  "scenarios": [
+    {
+      "scenario": "CKD+HTN+DM, potassium- and carbohydrate-dense staples only",
+      "ingredients": "Bengal gram, whole (Kabuli chana); Rajmah (Kidney beans); Potato (Aloo); Banana, ripe; Dates, dry; Rice, milled (white)",
+      "http": 200,
+      "status": "template_fallback",
+      "llm_calls": 3,
+      "rejected_nutrients": [
+        "carbs_g",
+        "phosphorus_mg",
+        "potassium_mg",
+        "protein_g"
+      ],
+      "delivered_totals": {
+        "carbs_g": 49.89,
+        "phosphorus_mg": 114.18,
+        "potassium_mg": 548.06,
+        "protein_g": 6.72,
+        "sodium_mg": 12.36
+      },
+      "meal_budget": {
+        "carbs_g": 50.0,
+        "phosphorus_mg": 266.67,
+        "potassium_mg": 666.67,
+        "protein_g": 14.0,
+        "sodium_mg": 500.0
+      },
+      "error": ""
+    },
+    {
+      "scenario": "CKD+HTN+DM, protein/phosphorus-dense only",
+      "ingredients": "Soybean; Paneer (Cottage cheese); Egg, whole, boiled; Chicken, breast; Almonds (Badam); Black gram dal (Urad dal)",
+      "http": 200,
+      "status": "template_fallback",
+      "llm_calls": 3,
+      "rejected_nutrients": [
+        "phosphorus_mg",
+        "potassium_mg",
+        "protein_g"
+      ],
+      "delivered_totals": {
+        "carbs_g": 6.73,
+        "phosphorus_mg": 209.06,
+        "potassium_mg": 321.24,
+        "protein_g": 13.95,
+        "sodium_mg": 44.17
+      },
+      "meal_budget": {
+        "carbs_g": 50.0,
+        "phosphorus_mg": 266.67,
+        "potassium_mg": 666.67,
+        "protein_g": 14.0,
+        "sodium_mg": 500.0
+      },
+      "error": ""
+    },
+    {
+      "scenario": "CKD+HTN+DM, single high-K ingredient",
+      "ingredients": "Dates, dry",
+      "http": 200,
+      "status": "verified",
+      "llm_calls": 1,
+      "rejected_nutrients": [],
+      "delivered_totals": {
+        "carbs_g": 39.33,
+        "phosphorus_mg": 32.55,
+        "potassium_mg": 344.4,
+        "protein_g": 1.29,
+        "sodium_mg": 5.78
+      },
+      "meal_budget": {
+        "carbs_g": 50.0,
+        "phosphorus_mg": 266.67,
+        "potassium_mg": 666.67,
+        "protein_g": 14.0,
+        "sodium_mg": 500.0
+      },
+      "error": ""
+    },
+    {
+      "scenario": "Healthy, many ingredients (sum pressure)",
+      "ingredients": "Rice, milled (white); Wheat flour, atta; Potato (Aloo); Bengal gram dal (Chana dal); Paneer (Cottage cheese); Banana, ripe; Milk, cow (whole); Peas, dry (Matar); Groundnut (Moongphali/Peanut); Sweet potato (Shakarkand)",
+      "http": 200,
+      "status": "template_fallback",
+      "llm_calls": 3,
+      "rejected_nutrients": [
+        "carbs_g",
+        "phosphorus_mg",
+        "potassium_mg",
+        "protein_g"
+      ],
+      "delivered_totals": {
+        "carbs_g": 73.61,
+        "phosphorus_mg": 359.91,
+        "potassium_mg": 1006.64,
+        "protein_g": 18.63,
+        "sodium_mg": 52.92
+      },
+      "meal_budget": {
+        "carbs_g": 91.67,
+        "phosphorus_mg": 416.67,
+        "potassium_mg": 1566.67,
+        "protein_g": 18.67,
+        "sodium_mg": 766.67
+      },
+      "error": ""
+    },
+    {
+      "scenario": "CKD+HTN+DM, low-potassium vegetables and rice (feasible)",
+      "ingredients": "Bottle gourd (Lauki); Cabbage; Cucumber; Rice, milled (white)",
+      "http": 200,
+      "status": "template_fallback",
+      "llm_calls": 3,
+      "rejected_nutrients": [
+        "carbs_g",
+        "potassium_mg"
+      ],
+      "delivered_totals": {
+        "carbs_g": 40.46,
+        "phosphorus_mg": 116.61,
+        "potassium_mg": 418.68,
+        "protein_g": 5.86,
+        "sodium_mg": 33.36
+      },
+      "meal_budget": {
+        "carbs_g": 50.0,
+        "phosphorus_mg": 266.67,
+        "potassium_mg": 666.67,
+        "protein_g": 14.0,
+        "sodium_mg": 500.0
+      },
+      "error": ""
+    },
+    {
+      "scenario": "CKD+HTN+DM, every ingredient excluded (dairy + no meat/fish + egg)",
+      "ingredients": "Paneer (Cottage cheese); Milk, cow (whole); Chicken, breast; Egg, whole, boiled",
+      "http": 422,
+      "status": "no_recipe",
+      "llm_calls": 0,
+      "rejected_nutrients": [],
+      "delivered_totals": null,
+      "meal_budget": null,
+      "error": "No ingredient is permitted for this patient (all are excluded, marked Avoid or not found), so no recipe can be generated."
+    }
+  ]
+}

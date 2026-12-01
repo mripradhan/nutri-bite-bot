@@ -1,0 +1,286 @@
+{
+  "xgboost_variant": "xgb_raw (Table 6 configuration)",
+  "best_iterations": {
+    "sodium_sensitivity": 67,
+    "potassium_sensitivity": 116,
+    "protein_restriction": 115,
+    "carb_sensitivity": 158
+  },
+  "attribution": {
+    "sodium_sensitivity": {
+      "n_patients": 1000,
+      "tabnet_attention": {
+        "k1": {
+          "mean_drop_top": 0.1259,
+          "mean_drop_random": 0.019,
+          "pct_patients_top_gt_random": 80.3
+        },
+        "k2": {
+          "mean_drop_top": 0.1761,
+          "mean_drop_random": 0.0382,
+          "pct_patients_top_gt_random": 87.4
+        },
+        "k3": {
+          "mean_drop_top": 0.203,
+          "mean_drop_random": 0.0569,
+          "pct_patients_top_gt_random": 90.8
+        },
+        "stability_top3_jaccard_mean": 0.945,
+        "stability_top1_same_pct": 94.8
+      },
+      "xgboost_treeshap": {
+        "k1": {
+          "mean_drop_top": 0.1326,
+          "mean_drop_random": 0.0176,
+          "pct_patients_top_gt_random": 90.2
+        },
+        "k2": {
+          "mean_drop_top": 0.1804,
+          "mean_drop_random": 0.0365,
+          "pct_patients_top_gt_random": 91.8
+        },
+        "k3": {
+          "mean_drop_top": 0.1944,
+          "mean_drop_random": 0.0565,
+          "pct_patients_top_gt_random": 91.5
+        },
+        "stability_top3_jaccard_mean": 0.88,
+        "stability_top1_same_pct": 93.5
+      }
+    },
+    "potassium_sensitivity": {
+      "n_patients": 1000,
+      "tabnet_attention": {
+        "k1": {
+          "mean_drop_top": 0.0488,
+          "mean_drop_random": 0.0067,
+          "pct_patients_top_gt_random": 85.8
+        },
+        "k2": {
+          "mean_drop_top": 0.0637,
+          "mean_drop_random": 0.0146,
+          "pct_patients_top_gt_random": 80.3
+        },
+        "k3": {
+          "mean_drop_top": 0.0703,
+          "mean_drop_random": 0.021,
+          "pct_patients_top_gt_random": 80.4
+        },
+        "stability_top3_jaccard_mean": 0.945,
+        "stability_top1_same_pct": 95.8
+      },
+      "xgboost_treeshap": {
+        "k1": {
+          "mean_drop_top": 0.0424,
+          "mean_drop_random": 0.0047,
+          "pct_patients_top_gt_random": 76.8
+        },
+        "k2": {
+          "mean_drop_top": 0.049,
+          "mean_drop_random": 0.0115,
+          "pct_patients_top_gt_random": 72.1
+        },
+        "k3": {
+          "mean_drop_top": 0.0537,
+          "mean_drop_random": 0.0159,
+          "pct_patients_top_gt_random": 70.7
+        },
+        "stability_top3_jaccard_mean": 0.805,
+        "stability_top1_same_pct": 90.6
+      }
+    },
+    "protein_restriction": {
+      "n_patients": 1000,
+      "tabnet_attention": {
+        "k1": {
+          "mean_drop_top": 0.0559,
+          "mean_drop_random": 0.0142,
+          "pct_patients_top_gt_random": 61.4
+        },
+        "k2": {
+          "mean_drop_top": 0.0788,
+          "mean_drop_random": 0.0253,
+          "pct_patients_top_gt_random": 66.5
+        },
+        "k3": {
+          "mean_drop_top": 0.0911,
+          "mean_drop_random": 0.0386,
+          "pct_patients_top_gt_random": 69.6
+        },
+        "stability_top3_jaccard_mean": 0.928,
+        "stability_top1_same_pct": 91.9
+      },
+      "xgboost_treeshap": {
+        "k1": {
+          "mean_drop_top": 0.0534,
+          "mean_drop_random": 0.0116,
+          "pct_patients_top_gt_random": 65.8
+        },
+        "k2": {
+          "mean_drop_top": 0.078,
+          "mean_drop_random": 0.0219,
+          "pct_patients_top_gt_random": 68.5
+        },
+        "k3": {
+          "mean_drop_top": 0.0987,
+          "mean_drop_random": 0.0329,
+          "pct_patients_top_gt_random": 74.2
+        },
+        "stability_top3_jaccard_mean": 0.764,
+        "stability_top1_same_pct": 79.6
+      }
+    },
+    "carb_sensitivity": {
+      "n_patients": 1000,
+      "tabnet_attention": {
+        "k1": {
+          "mean_drop_top": 0.0557,
+          "mean_drop_random": 0.0075,
+          "pct_patients_top_gt_random": 68.4
+        },
+        "k2": {
+          "mean_drop_top": 0.0884,
+          "mean_drop_random": 0.0165,
+          "pct_patients_top_gt_random": 76.8
+        },
+        "k3": {
+          "mean_drop_top": 0.0978,
+          "mean_drop_random": 0.0253,
+          "pct_patients_top_gt_random": 75.6
+        },
+        "stability_top3_jaccard_mean": 0.944,
+        "stability_top1_same_pct": 95.0
+      },
+      "xgboost_treeshap": {
+        "k1": {
+          "mean_drop_top": 0.0847,
+          "mean_drop_random": 0.0074,
+          "pct_patients_top_gt_random": 81.1
+        },
+        "k2": {
+          "mean_drop_top": 0.0998,
+          "mean_drop_random": 0.0132,
+          "pct_patients_top_gt_random": 80.2
+        },
+        "k3": {
+          "mean_drop_top": 0.1058,
+          "mean_drop_random": 0.024,
+          "pct_patients_top_gt_random": 78.5
+        },
+        "stability_top3_jaccard_mean": 0.871,
+        "stability_top1_same_pct": 92.9
+      }
+    }
+  },
+  "latency": {
+    "note": "single patient, all four targets, one CPU thread, 200 repetitions after 20 warm-up",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "tabnet_predict": {
+      "median_ms": 21.75,
+      "p95_ms": 24.59
+    },
+    "tabnet_predict_plus_attention": {
+      "median_ms": 44.03,
+      "p95_ms": 47.48
+    },
+    "xgboost_predict": {
+      "median_ms": 7.98,
+      "p95_ms": 8.74
+    },
+    "xgboost_predict_plus_treeshap": {
+      "median_ms": 50.32,
+      "p95_ms": 54.82
+    },
+    "serialized_size_bytes": {
+      "tabnet_dir": 872584,
+      "xgboost_json": 18481068
+    },
+    "xgboost_trees_per_target": {
+      "sodium_sensitivity": 204,
+      "potassium_sensitivity": 351,
+      "protein_restriction": 348,
+      "carb_sensitivity": 477
+    }
+  },
+  "ceilings": {
+    "n_patients": 3000,
+    "n_ingredients": 101,
+    "within_tolerance": 0.25,
+    "vs_oracle_nutrient_bound_pairs": {
+      "tabnet": {
+        "n_pairs": 190749,
+        "median_ratio": 1.0,
+        "mean_abs_log2_ratio": 0.264,
+        "pct_within_25pct": 79.0,
+        "pct_more_permissive_gt_25pct": 19.6,
+        "pct_more_restrictive_lt_25pct": 1.4,
+        "pct_same_portion_label": 89.8,
+        "pct_label_looser": 8.0,
+        "pct_allowed_where_ref_avoid": 0.0
+      },
+      "xgboost": {
+        "n_pairs": 190749,
+        "median_ratio": 1.0,
+        "mean_abs_log2_ratio": 0.262,
+        "pct_within_25pct": 79.2,
+        "pct_more_permissive_gt_25pct": 19.8,
+        "pct_more_restrictive_lt_25pct": 1.0,
+        "pct_same_portion_label": 90.2,
+        "pct_label_looser": 8.1,
+        "pct_allowed_where_ref_avoid": 0.0
+      },
+      "rules": {
+        "n_pairs": 190749,
+        "median_ratio": 1.0,
+        "mean_abs_log2_ratio": 0.614,
+        "pct_within_25pct": 50.8,
+        "pct_more_permissive_gt_25pct": 8.5,
+        "pct_more_restrictive_lt_25pct": 40.7,
+        "pct_same_portion_label": 77.2,
+        "pct_label_looser": 3.6,
+        "pct_allowed_where_ref_avoid": 0.0
+      },
+      "constant": {
+        "n_pairs": 190749,
+        "median_ratio": 0.931,
+        "mean_abs_log2_ratio": 0.477,
+        "pct_within_25pct": 44.1,
+        "pct_more_permissive_gt_25pct": 13.1,
+        "pct_more_restrictive_lt_25pct": 42.9,
+        "pct_same_portion_label": 74.0,
+        "pct_label_looser": 3.7,
+        "pct_allowed_where_ref_avoid": 0.0
+      }
+    },
+    "xgboost_vs_tabnet_pairs_bound_in_either": {
+      "n_pairs": 182691,
+      "median_ratio": 1.0,
+      "mean_abs_log2_ratio": 0.019,
+      "pct_within_25pct": 99.7,
+      "pct_more_permissive_gt_25pct": 0.3,
+      "pct_more_restrictive_lt_25pct": 0.0,
+      "pct_same_portion_label": 98.6,
+      "pct_label_looser": 0.9,
+      "pct_allowed_where_ref_avoid": 0.0
+    },
+    "paired_closer_to_oracle": {
+      "tabnet_closer_pct": 18.4,
+      "xgboost_closer_pct": 29.8,
+      "tie_pct": 51.8
+    },
+    "diff_pct_within_xgb_minus_tabnet": {
+      "point": 0.2,
+      "ci95_patient_bootstrap": [
+        0.01,
+        0.4
+      ]
+    },
+    "severity_correlation_tabnet_xgb": {
+      "sodium_sensitivity": 0.952,
+      "potassium_sensitivity": 0.954,
+      "protein_restriction": 0.877,
+      "carb_sensitivity": 0.965
+    }
+  },
+  "caveat": "The oracle ceilings use observed outcome levels, themselves proxies; closeness to them is not clinical validity. Deletion and noise tests measure faithfulness to the model and stability, not clinical correctness of the explanations."
+}

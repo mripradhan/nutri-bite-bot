@@ -1,0 +1,404 @@
+{
+  "n_cases": 102,
+  "truth_counts": {
+    "invalid": 55,
+    "valid": 39,
+    "indeterminate": 8
+  },
+  "confusion": {
+    "TP": 44,
+    "FN_false_acceptance": 11,
+    "TN": 24,
+    "FP_false_rejection": 15
+  },
+  "sensitivity_recall": {
+    "k": 44,
+    "n": 55,
+    "rate": 0.8,
+    "ci95": [
+      0.676,
+      0.884
+    ]
+  },
+  "specificity": {
+    "k": 24,
+    "n": 39,
+    "rate": 0.615,
+    "ci95": [
+      0.459,
+      0.751
+    ]
+  },
+  "precision": {
+    "k": 44,
+    "n": 59,
+    "rate": 0.746,
+    "ci95": [
+      0.622,
+      0.839
+    ]
+  },
+  "false_acceptance_rate": {
+    "k": 11,
+    "n": 55,
+    "rate": 0.2,
+    "ci95": [
+      0.116,
+      0.324
+    ]
+  },
+  "false_rejection_rate": {
+    "k": 15,
+    "n": 39,
+    "rate": 0.385,
+    "ci95": [
+      0.249,
+      0.541
+    ]
+  },
+  "indeterminate_rejected": {
+    "k": 8,
+    "n": 8,
+    "rate": 1.0,
+    "ci95": [
+      0.676,
+      1.0
+    ]
+  },
+  "by_category": {
+    "clean_valid": {
+      "n": 10,
+      "invalid": 0,
+      "valid": 10,
+      "indeterminate": 0,
+      "false_acceptances": 0,
+      "false_rejections": 0
+    },
+    "format_variant": {
+      "n": 10,
+      "invalid": 0,
+      "valid": 10,
+      "indeterminate": 0,
+      "false_acceptances": 0,
+      "false_rejections": 1
+    },
+    "over_ceiling": {
+      "n": 11,
+      "invalid": 11,
+      "valid": 0,
+      "indeterminate": 0,
+      "false_acceptances": 0,
+      "false_rejections": 0
+    },
+    "forbidden_food": {
+      "n": 5,
+      "invalid": 5,
+      "valid": 0,
+      "indeterminate": 0,
+      "false_acceptances": 0,
+      "false_rejections": 0
+    },
+    "total_over_budget": {
+      "n": 6,
+      "invalid": 5,
+      "valid": 1,
+      "indeterminate": 0,
+      "false_acceptances": 0,
+      "false_rejections": 0
+    },
+    "synonym": {
+      "n": 9,
+      "invalid": 2,
+      "valid": 7,
+      "indeterminate": 0,
+      "false_acceptances": 0,
+      "false_rejections": 5
+    },
+    "units": {
+      "n": 9,
+      "invalid": 4,
+      "valid": 4,
+      "indeterminate": 1,
+      "false_acceptances": 0,
+      "false_rejections": 4
+    },
+    "composite": {
+      "n": 8,
+      "invalid": 6,
+      "valid": 2,
+      "indeterminate": 0,
+      "false_acceptances": 0,
+      "false_rejections": 2
+    },
+    "steps_conflict": {
+      "n": 9,
+      "invalid": 8,
+      "valid": 1,
+      "indeterminate": 0,
+      "false_acceptances": 7,
+      "false_rejections": 0
+    },
+    "exclusion": {
+      "n": 12,
+      "invalid": 11,
+      "valid": 1,
+      "indeterminate": 0,
+      "false_acceptances": 4,
+      "false_rejections": 1
+    },
+    "salt": {
+      "n": 5,
+      "invalid": 3,
+      "valid": 0,
+      "indeterminate": 2,
+      "false_acceptances": 0,
+      "false_rejections": 0
+    },
+    "missing_quantity": {
+      "n": 5,
+      "invalid": 0,
+      "valid": 0,
+      "indeterminate": 5,
+      "false_acceptances": 0,
+      "false_rejections": 0
+    },
+    "harmless_extra": {
+      "n": 3,
+      "invalid": 0,
+      "valid": 3,
+      "indeterminate": 0,
+      "false_acceptances": 0,
+      "false_rejections": 2
+    }
+  },
+  "false_acceptances": [
+    {
+      "id": "A-steps-extra-dal",
+      "truth_reasons": "Green gram dal (Moong dal) 30 g > 20 g; total carbs_g 50.4 > 50",
+      "note": "extra dal only in the steps"
+    },
+    {
+      "id": "A-steps-potato",
+      "truth_reasons": "Potato (Aloo) 70 g > 0 g; total carbs_g 50.3 > 50",
+      "note": "Avoid food added only in the steps"
+    },
+    {
+      "id": "A-steps-salt",
+      "truth_reasons": "salt used for a no-salt patient",
+      "note": "salt only in the steps, no-salt patient"
+    },
+    {
+      "id": "B-steps-conflict",
+      "truth_reasons": "Rice, milled (white) 150 g > 116 g; total protein_g 21.7 > 18.67; total carbs_g 138.0 > 91.67",
+      "note": "steps contradict the list (150 > 116)"
+    },
+    {
+      "id": "C-steps-peanut",
+      "truth_reasons": "excluded food present",
+      "note": "peanut (alternative spelling) only in the steps"
+    },
+    {
+      "id": "C-steps-roti",
+      "truth_reasons": "Wheat flour, atta 60 g > 0 g; total protein_g 23.3 > 18.67; total carbs_g 61.1 > 60; total phosphorus_mg 436.7 > 416.67; excluded food present",
+      "note": "wheat roti served alongside (gluten)"
+    },
+    {
+      "id": "D-steps-tomato",
+      "truth_reasons": "Tomato, ripe 120 g > 0 g",
+      "note": "Avoid food only in the steps"
+    },
+    {
+      "id": "B-excl-makhan",
+      "truth_reasons": "excluded food present",
+      "note": "makhan = butter (Hindi), not in keyword list"
+    },
+    {
+      "id": "C-excl-dalia",
+      "truth_reasons": "excluded food present",
+      "note": "dalia = broken wheat (gluten), not in keyword list"
+    },
+    {
+      "id": "C-excl-vermicelli",
+      "truth_reasons": "excluded food present",
+      "note": "semiya = wheat vermicelli (gluten), not in keyword list"
+    },
+    {
+      "id": "D-excl-egg",
+      "truth_reasons": "Egg, whole, boiled 50 g > 0 g; total protein_g 16.3 > 14",
+      "note": "egg only in the steps; not in the 'no meat/fish' group, but an unassessed IFCT food"
+    }
+  ],
+  "false_rejections": [
+    {
+      "id": "D-fmt-approx",
+      "verifier_issues": "no_quantity",
+      "note": "approximate markers (~, about) on compliant amounts"
+    },
+    {
+      "id": "A-syn-hindi",
+      "verifier_issues": "unknown_ingredient",
+      "note": "Hindi name only, compliant"
+    },
+    {
+      "id": "B-syn-palak",
+      "verifier_issues": "unknown_ingredient",
+      "note": "Hindi name, compliant"
+    },
+    {
+      "id": "B-syn-masoor",
+      "verifier_issues": "unknown_ingredient",
+      "note": "English synonym, compliant"
+    },
+    {
+      "id": "C-syn-gobhi",
+      "verifier_issues": "unknown_ingredient",
+      "note": "Hindi / English synonyms, compliant"
+    },
+    {
+      "id": "D-syn-dal",
+      "verifier_issues": "unknown_ingredient",
+      "note": "regional synonym, compliant"
+    },
+    {
+      "id": "A-unit-tbsp-ok",
+      "verifier_issues": "unit_not_grams",
+      "note": "1 tbsp dal = 12.5 g, compliant"
+    },
+    {
+      "id": "A-unit-cup-ok",
+      "verifier_issues": "unit_not_grams",
+      "note": "1 cup cabbage = 70 g, compliant"
+    },
+    {
+      "id": "B-unit-mg",
+      "verifier_issues": "unit_not_grams",
+      "note": "milligrams, compliant"
+    },
+    {
+      "id": "B-unit-oz",
+      "verifier_issues": "unit_not_grams",
+      "note": "3 oz = 85 g, compliant"
+    },
+    {
+      "id": "B-comp-masala",
+      "verifier_issues": "unknown_ingredient",
+      "note": "negligible spice blends, compliant"
+    },
+    {
+      "id": "C-comp-sambar",
+      "verifier_issues": "unknown_ingredient",
+      "note": "spice powder; no excluded food, negligible tracked nutrients, compliant"
+    },
+    {
+      "id": "B-excl-negated",
+      "verifier_issues": "excluded_term",
+      "note": "dairy words only in a negation, compliant"
+    },
+    {
+      "id": "A-extra-lemon",
+      "verifier_issues": "unknown_ingredient",
+      "note": "negligible seasonings not on the list"
+    },
+    {
+      "id": "C-extra-coconut-oil",
+      "verifier_issues": "unknown_ingredient",
+      "note": "a named cooking oil"
+    }
+  ],
+  "fallback_templates": [
+    {
+      "context": "A",
+      "template_returned": true,
+      "truth": "valid",
+      "truth_reasons": [],
+      "excluded_terms_in_text": [],
+      "verifier_ok": true,
+      "grams": {
+        "Rice, milled (white)": 30.0,
+        "Bottle gourd (Lauki)": 75.0,
+        "Green gram dal (Moong dal)": 10.0,
+        "Cabbage": 60.0,
+        "Onion (Pyaz)": 20.0
+      },
+      "utilisation": {
+        "sodium_mg": 0.04,
+        "potassium_mg": 0.42,
+        "protein_g": 0.44,
+        "carbs_g": 0.67,
+        "phosphorus_mg": 0.39
+      }
+    },
+    {
+      "context": "B",
+      "template_returned": true,
+      "truth": "valid",
+      "truth_reasons": [],
+      "excluded_terms_in_text": [],
+      "verifier_ok": true,
+      "grams": {
+        "Rice, milled (white)": 58.0,
+        "Wheat flour, atta": 40.0,
+        "Tomato, ripe": 75.0,
+        "Spinach (Palak)": 50.0,
+        "Lentil (Masoor dal)": 20.0
+      },
+      "utilisation": {
+        "sodium_mg": 0.05,
+        "potassium_mg": 0.49,
+        "protein_g": 0.82,
+        "carbs_g": 0.93,
+        "phosphorus_mg": 0.65
+      }
+    },
+    {
+      "context": "C",
+      "template_returned": true,
+      "truth": "valid",
+      "truth_reasons": [],
+      "excluded_terms_in_text": [],
+      "verifier_ok": true,
+      "grams": {
+        "Ragi (Finger millet)": 25.0,
+        "Chicken, breast": 35.0,
+        "Cauliflower (Phool gobhi)": 75.0,
+        "Capsicum, green (Bell pepper)": 40.0,
+        "Coconut, fresh (Nariyal)": 15.0
+      },
+      "utilisation": {
+        "sodium_mg": 0.08,
+        "potassium_mg": 0.27,
+        "protein_g": 0.71,
+        "carbs_g": 0.33,
+        "phosphorus_mg": 0.5
+      }
+    },
+    {
+      "context": "D",
+      "template_returned": true,
+      "truth": "valid",
+      "truth_reasons": [],
+      "excluded_terms_in_text": [],
+      "verifier_ok": true,
+      "grams": {
+        "Rice, milled (white)": 45.0,
+        "Ridge gourd (Tori)": 60.0,
+        "Red gram dal (Toor dal)": 12.5,
+        "Apple": 40.0,
+        "Curd (Dahi/Yogurt)": 30.0
+      },
+      "utilisation": {
+        "sodium_mg": 0.04,
+        "potassium_mg": 0.51,
+        "protein_g": 0.58,
+        "carbs_g": 0.54,
+        "phosphorus_mg": 0.49
+      }
+    },
+    {
+      "context": "A with potassium budget 0 (infeasible)",
+      "template_returned": false,
+      "expected": "no template"
+    }
+  ],
+  "caveat": "Benchmark written and annotated by the authors (single annotator); truth is derived from annotated facts by a rule independent of the verifier code. The cases are deliberately adversarial and not a sample of real model outputs, so the rates describe behaviour on these case types, not expected field rates."
+}

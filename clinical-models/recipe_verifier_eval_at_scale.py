@@ -172,6 +172,9 @@ def audit_recipe(client, model: str, recipe_md: str, usable: list) -> dict:
 
 
 def run(args):
+    global OUT
+    if args.out_dir:
+        OUT = Path(args.out_dir).resolve()
     deployed = load_app()
     tag = "MOCK_" if args.mock else ""
     if args.mock:
@@ -200,6 +203,16 @@ def run(args):
 
     cases = json.loads(CASES_PATH.read_text(encoding="utf-8"))["cases"]
     random.Random(2026).shuffle(cases)
+    if args.per_stratum:
+        # balanced subset: the first N cases of each HTN/DM/CKD stratum in the seeded shuffle order
+        seen, picked = {}, []
+        for c in cases:
+            p = c["patient"]
+            k = (p["has_htn"], p["has_dm"], p["has_ckd"])
+            if seen.get(k, 0) < args.per_stratum:
+                seen[k] = seen.get(k, 0) + 1
+                picked.append(c)
+        cases = picked
     if args.limit:
         cases = cases[: args.limit]
     OUT.mkdir(parents=True, exist_ok=True)
@@ -236,6 +249,15 @@ def run(args):
                             "first_n_over": first["n_over"],
                             "delivered_n_quantities": sum(1 for r in body["adherence"] if r["matched"]),
                             "delivered_n_over": sum(1 for r in body["adherence"] if r["violated"])})
+                tot, mb = v.get("recipe_totals"), v.get("meal_budget")
+                if tot and mb:
+                    rec["delivered_totals_over_budget"] = sorted(n for n in mb if tot.get(n, 0) > mb[n] + 1e-9)
+                    rec["first_total_rejection"] = "recipe_total_over_budget" in first["issues"]
+                    rec["rejected_issue_types_all_attempts"] = sorted({i for c in calls if not c["ok"] for i in c["issues"]})
+                if args.save_recipes:
+                    rec.update({"recipe": body["recipe"], "recipe_totals": tot, "meal_budget": mb,
+                                "portions_used": [{k: r.get(k) for k in ("ingredient", "label", "max_grams")}
+                                                  for r in body["portions_used"]]})
                 if args.audit and v["status"] != "template_fallback":
                     usable = [{"ingredient": r["ingredient"], "max_grams": r["max_grams"]} for r in body["portions_used"]
                               if r["label"] in ("Allowed", "Half Portion") and r["max_grams"] > 0]
@@ -306,6 +328,14 @@ def summarize(tag: str, model: str, is_mock: bool, stopped: bool = False):
                                         "extraction_errors": sum(1 for r in ok if r.get("audit") and r["audit"]["error"]),
                                         "upper95": round(float(__import__("scipy.stats", fromlist=["beta"]).beta.ppf(0.95, qo + 1, qn - qo)), 4) if qn else None,
                                         "note": "model-mediated second opinion; never used to accept a recipe"}
+    tr = [r for r in ok if "first_total_rejection" in r]
+    if tr:
+        summary["recipe_level_totals"] = {
+            "cases_with_totals_check": len(tr),
+            "first_draft_rejected_for_totals": sum(1 for r in tr if r["first_total_rejection"]),
+            "first_draft_rejected_for_totals_ci95": wilson(sum(1 for r in tr if r["first_total_rejection"]), len(tr)),
+            "delivered_recipes_over_meal_budget": sum(1 for r in tr if r["delivered_totals_over_budget"]),
+            "note": "per-meal budget = MEAL_BUDGET_SHARE x daily budget; totals from IFCT for listed quantities"}
     (OUT / f"{tag}summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
 
@@ -319,7 +349,13 @@ def main():
     ap.add_argument("--limit", type=int)
     ap.add_argument("--sleep", type=float, default=3.0, help="seconds between cases (Groq rate limits)")
     ap.add_argument("--fresh", action="store_true", help="discard an existing case log instead of resuming")
+    ap.add_argument("--out-dir", help="write the case log and summary here instead of reports/recipe_verifier_eval")
+    ap.add_argument("--per-stratum", type=int, help="balanced subset: first N cases of each HTN/DM/CKD stratum")
+    ap.add_argument("--save-recipes", action="store_true", help="store recipe text, totals and ceilings per case")
     args = ap.parse_args()
+    if args.out_dir and args.summarize:
+        global OUT
+        OUT = Path(args.out_dir).resolve()
     if args.run:
         run(args)
     elif args.summarize:

@@ -548,11 +548,25 @@ RECIPE_LLM_MODEL = "openai/gpt-oss-120b"
 # constant because clinical-models/recipe_adherence_eval.py reads it.
 RECIPE_ADHERENCE_TOLERANCE = 0.0
 RECIPE_MAX_ATTEMPTS = 3
+# Share of the patient's daily nutrient budget that one generated recipe (one meal) may use
+# in total, summed over all its ingredients. 1/3 = three equal main meals; a design
+# parameter, not a clinically fitted value.
+MEAL_BUDGET_SHARE = 1.0 / 3.0
+
+
+def _meal_budget(daily_budget: dict) -> dict:
+    return {n: round(float(v) * MEAL_BUDGET_SHARE, 2) for n, v in daily_budget.items()
+            if n in recipe_verifier.TOTAL_NUTRIENTS}
+
+
+def _nutrient_table(names: list) -> dict:
+    return {n: ENGINE.ifct.get_nutrients_per_100g(n) for n in names}
 
 
 def _build_recipe_messages(patient_flags: dict, usable: list, forbidden: list,
                            equipment: str, cuisine: str, time_limit: str,
-                           clinical_warnings: list, feedback: str = "") -> list:
+                           clinical_warnings: list, feedback: str = "",
+                           meal_budget: dict = None) -> list:
     """Prompt for the recipe-writing call; requires the fixed ingredient-line format that
     recipe_verifier parses."""
     ingredient_lines = []
@@ -584,6 +598,10 @@ def _build_recipe_messages(patient_flags: dict, usable: list, forbidden: list,
         (", plus water, black pepper and oil. Do NOT add salt." if no_salt
          else ", plus water, salt, black pepper and oil.") + "\n"
         "3. Do not use any ingredient listed under DO NOT USE.\n"
+        "3a. The WHOLE recipe must also stay within the per-meal nutrient totals given; "
+        "using every ingredient at its maximum will usually exceed them, so use smaller "
+        "amounts. " + ("" if no_salt else "If you use salt, write it as '- Salt: <number> g'. ")
+        + "\n"
         "4. Output Markdown with: a Title, a one-line description, then a section headed "
         "'## Ingredients' where EVERY line is exactly '- <exact ingredient name as listed>: "
         "<number> g' (grams only, no cups or spoons, no sub-bullets), then a section headed "
@@ -594,6 +612,9 @@ def _build_recipe_messages(patient_flags: dict, usable: list, forbidden: list,
         "Patient Clinical Context:\n" + "\n".join(clinical_context) + "\n\n"
         "Allowed ingredients with gram ceilings (use exact names):\n" + "\n".join(ingredient_lines) + "\n\n"
         + ("DO NOT USE: " + ", ".join(forbidden) + "\n\n" if forbidden else "")
+        + ("Per-meal nutrient totals for the WHOLE recipe (sum over all ingredients):\n"
+           + "\n".join(f"- {n}: at most {v:g}" for n, v in meal_budget.items()) + "\n\n"
+           if meal_budget else "")
         + f"Available Equipment: {equipment}\nCuisine Preference: {cuisine}\n"
         f"Time Constraint: {time_limit}\n\n"
         + (f"Your previous attempt was rejected by an automatic check: {feedback}. "
@@ -675,20 +696,26 @@ def generate_recipe():
         # Forbidden ingredients get a ceiling of 0 so any use is a recorded violation.
         checked = allowed + [{"ingredient": n, "max_grams": 0.0} for n in forbidden]
         restrict_salt = flags["has_htn"] or flags["has_ckd"]
+        # Recipe-level check: the sum of each nutrient over all listed ingredients must fit
+        # the per-meal share of the daily budget, not only each ingredient's own ceiling.
+        meal_budget = _meal_budget(portion_result["daily_budget"])
+        nutrients = _nutrient_table([a["ingredient"] for a in allowed])
+        vkw = dict(groups=groups, terms=terms, restrict_salt=restrict_salt,
+                   meal_budget=meal_budget, nutrients=nutrients)
 
         recipe, result, status, feedback, attempts = None, None, "template_fallback", "", 0
         last_issues = []
         for attempts in range(1, RECIPE_MAX_ATTEMPTS + 1):
             completion = groq_client.chat.completions.create(
                 messages=_build_recipe_messages(flags, usable, avoid_names, equipment, cuisine,
-                                                time_limit, clinical_warnings, feedback),
+                                                time_limit, clinical_warnings, feedback,
+                                                meal_budget),
                 model=RECIPE_LLM_MODEL,
                 max_tokens=900,
                 temperature=0.6 if attempts == 1 else 0.3,
             )
             candidate = completion.choices[0].message.content or ""
-            check = recipe_verifier.verify_recipe(candidate, checked, groups=groups, terms=terms,
-                                                  restrict_salt=restrict_salt)
+            check = recipe_verifier.verify_recipe(candidate, checked, **vkw)
             if check["ok"]:
                 recipe, result = candidate, check
                 status = "verified" if attempts == 1 else "verified_after_regeneration"
@@ -698,12 +725,15 @@ def generate_recipe():
             app.logger.warning(f"Recipe attempt {attempts} rejected: {feedback}")
 
         if recipe is None:
-            recipe = recipe_verifier.build_template_recipe(allowed)
+            recipe = recipe_verifier.build_template_recipe(allowed, meal_budget=meal_budget,
+                                                           nutrients=nutrients)
             if recipe is None:
-                return jsonify({"error": "Could not produce a verified recipe: every permitted "
-                                          "ingredient has a ceiling too small to cook with."}), 422
-            result = recipe_verifier.verify_recipe(recipe, checked, groups=groups, terms=terms,
-                                                   restrict_salt=restrict_salt)
+                return jsonify({"error": "Could not produce a verified recipe: no combination of "
+                                          "the permitted ingredients fits both the per-ingredient "
+                                          "ceilings and the per-meal nutrient totals (infeasible "
+                                          "constraints).",
+                                "meal_budget": meal_budget, "portions_used": recs}), 422
+            result = recipe_verifier.verify_recipe(recipe, checked, **vkw)
             if not result["ok"]:  # the template must itself pass; refuse rather than return it
                 return jsonify({"error": "Template recipe failed verification; no recipe returned."}), 500
 
@@ -722,8 +752,12 @@ def generate_recipe():
                 "status": status,
                 "attempts": attempts,
                 "rejected_issues": [] if status == "verified" else last_issues,
-                "note": ("Verified quantities are those written in the ingredient list; amounts "
-                         "implied only in the cooking steps are not checked."),
+                "recipe_totals": result["totals"],
+                "meal_budget": meal_budget,
+                "meal_budget_share": MEAL_BUDGET_SHARE,
+                "note": ("Verified: each listed quantity against its gram ceiling, and the "
+                         "recipe's nutrient totals against the per-meal budget. Amounts implied "
+                         "only in the cooking steps are not checked."),
             },
             "exclusions": {"groups": groups, "terms": terms,
                            "excluded_ingredients": portion_result["excluded"]},
