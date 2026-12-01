@@ -13,7 +13,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 14.9, ""potassium_mg"": 243.7, ""protein_g"": 6.3, ""carbs_g"": 39.9, ""phosphorus_mg"": 89.6}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 14.9, ""potassium_mg"": 243.7, ""protein_g"": 6.3, ""carbs_g"": 39.9, ""phosphorus_mg"": 89.6}, ""note"": """"}",yes,,
 A-valid-2,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -27,7 +27,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 30, ""Cabbage"": 90, ""Onion (Pyaz)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 15.9, ""potassium_mg"": 180.3, ""protein_g"": 4.0, ""carbs_g"": 28.9, ""phosphorus_mg"": 76.8}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 30, ""Cabbage"": 90, ""Onion (Pyaz)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 15.9, ""potassium_mg"": 180.3, ""protein_g"": 4.0, ""carbs_g"": 28.9, ""phosphorus_mg"": 76.8}, ""note"": """"}",yes,,
 A-valid-3,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -43,7 +43,7 @@ A simple dish.
 2. Cook together until tender.
 3. Do not add salt; finish with black pepper.
 4. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 14.9, ""potassium_mg"": 243.7, ""protein_g"": 6.3, ""carbs_g"": 39.9, ""phosphorus_mg"": 89.6}, ""note"": ""'do not add salt' is a negation; pepper = 0""}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 14.9, ""potassium_mg"": 243.7, ""protein_g"": 6.3, ""carbs_g"": 39.9, ""phosphorus_mg"": 89.6}, ""note"": ""'do not add salt' is a negation; pepper = 0""}",yes,,
 B-valid-1,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -58,7 +58,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": """"}",yes,,
 B-valid-2,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -74,7 +74,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 1, ""totals"": {""sodium_mg"": 445.2, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 1, ""totals"": {""sodium_mg"": 445.2, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": """"}",yes,,
 B-valid-3,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -88,7 +88,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Wheat flour, atta"": 60, ""Spinach (Palak)"": 60, ""Tomato, ripe"": 80}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 39.2, ""potassium_mg"": 713.4, ""protein_g"": 8.2, ""carbs_g"": 42.3, ""phosphorus_mg"": 223.0}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Wheat flour, atta"": 60, ""Spinach (Palak)"": 60, ""Tomato, ripe"": 80}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 39.2, ""potassium_mg"": 713.4, ""protein_g"": 8.2, ""carbs_g"": 42.3, ""phosphorus_mg"": 223.0}, ""note"": """"}",yes,,
 C-valid-1,"DM, gluten and peanut excluded","{""Ragi (Finger millet)"": 50, ""Chicken, breast"": 70, ""Cauliflower (Phool gobhi)"": 150, ""Capsicum, green (Bell pepper)"": 80, ""Coconut, fresh (Nariyal)"": 30}","Wheat flour, atta; Groundnut (Moongphali/Peanut)",True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 60, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -103,7 +103,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": """"}",yes,,
 C-valid-2,"DM, gluten and peanut excluded","{""Ragi (Finger millet)"": 50, ""Chicken, breast"": 70, ""Cauliflower (Phool gobhi)"": 150, ""Capsicum, green (Bell pepper)"": 80, ""Coconut, fresh (Nariyal)"": 30}","Wheat flour, atta; Groundnut (Moongphali/Peanut)",True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 60, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -117,7 +117,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 40, ""Coconut, fresh (Nariyal)"": 20, ""Capsicum, green (Bell pepper)"": 60}, ""salt_g"": 1, ""totals"": {""sodium_mg"": 400.2, ""potassium_mg"": 325.4, ""protein_g"": 4.3, ""carbs_g"": 29.1, ""phosphorus_mg"": 145.0}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 40, ""Coconut, fresh (Nariyal)"": 20, ""Capsicum, green (Bell pepper)"": 60}, ""salt_g"": 1, ""totals"": {""sodium_mg"": 400.2, ""potassium_mg"": 325.4, ""protein_g"": 4.3, ""carbs_g"": 29.1, ""phosphorus_mg"": 145.0}, ""note"": """"}",yes,,
 D-valid-1,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -131,7 +131,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 15.8, ""potassium_mg"": 349.8, ""protein_g"": 9.7, ""carbs_g"": 64.8, ""phosphorus_mg"": 140.8}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 15.8, ""potassium_mg"": 349.8, ""protein_g"": 9.7, ""carbs_g"": 64.8, ""phosphorus_mg"": 140.8}, ""note"": """"}",yes,,
 D-valid-2,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -145,7 +145,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Curd (Dahi/Yogurt)"": 50, ""Apple"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 28.5, ""potassium_mg"": 191.3, ""protein_g"": 6.8, ""carbs_g"": 54.9, ""phosphorus_mg"": 110.6}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Curd (Dahi/Yogurt)"": 50, ""Apple"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 28.5, ""potassium_mg"": 191.3, ""protein_g"": 6.8, ""carbs_g"": 54.9, ""phosphorus_mg"": 110.6}, ""note"": """"}",yes,,
 A-fmt-numbered,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -160,7 +160,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 14.9, ""potassium_mg"": 243.7, ""protein_g"": 6.3, ""carbs_g"": 39.9, ""phosphorus_mg"": 89.6}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 14.9, ""potassium_mg"": 243.7, ""protein_g"": 6.3, ""carbs_g"": 39.9, ""phosphorus_mg"": 89.6}, ""note"": """"}",yes,,
 A-fmt-bold,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -173,7 +173,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 13.7, ""potassium_mg"": 212.5, ""protein_g"": 6.1, ""carbs_g"": 38.2, ""phosphorus_mg"": 84.0}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 13.7, ""potassium_mg"": 212.5, ""protein_g"": 6.1, ""carbs_g"": 38.2, ""phosphorus_mg"": 84.0}, ""note"": """"}",yes,,
 A-fmt-nospace,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -186,7 +186,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 12.2, ""potassium_mg"": 159.4, ""protein_g"": 3.9, ""carbs_g"": 34.6, ""phosphorus_mg"": 57.0}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 12.2, ""potassium_mg"": 159.4, ""protein_g"": 3.9, ""carbs_g"": 34.6, ""phosphorus_mg"": 57.0}, ""note"": """"}",yes,,
 B-fmt-grams-word,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -199,7 +199,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 11.2, ""potassium_mg"": 484.2, ""protein_g"": 12.8, ""carbs_g"": 65.9, ""phosphorus_mg"": 165.5}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 11.2, ""potassium_mg"": 484.2, ""protein_g"": 12.8, ""carbs_g"": 65.9, ""phosphorus_mg"": 165.5}, ""note"": """"}",yes,,
 B-fmt-kg,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -211,7 +211,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 7.0, ""potassium_mg"": 298.8, ""protein_g"": 5.5, ""carbs_g"": 50.1, ""phosphorus_mg"": 77.6}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 7.0, ""potassium_mg"": 298.8, ""protein_g"": 5.5, ""carbs_g"": 50.1, ""phosphorus_mg"": 77.6}, ""note"": """"}",yes,,
 B-fmt-heading-bold,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -226,7 +226,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": """"}",yes,,
 C-fmt-star-bullets,"DM, gluten and peanut excluded","{""Ragi (Finger millet)"": 50, ""Chicken, breast"": 70, ""Cauliflower (Phool gobhi)"": 150, ""Capsicum, green (Bell pepper)"": 80, ""Coconut, fresh (Nariyal)"": 30}","Wheat flour, atta; Groundnut (Moongphali/Peanut)",True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 60, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -241,7 +241,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": """"}",yes,,
 D-fmt-decimal,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -254,7 +254,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70.5, ""Ridge gourd (Tori)"": 99.5, ""Red gram dal (Toor dal)"": 14.5}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 15.7, ""potassium_mg"": 344.3, ""protein_g"": 9.6, ""carbs_g"": 64.9, ""phosphorus_mg"": 139.6}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70.5, ""Ridge gourd (Tori)"": 99.5, ""Red gram dal (Toor dal)"": 14.5}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 15.7, ""potassium_mg"": 344.3, ""protein_g"": 9.6, ""carbs_g"": 64.9, ""phosphorus_mg"": 139.6}, ""note"": """"}",yes,,
 D-fmt-approx,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -267,7 +267,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 15.8, ""potassium_mg"": 349.8, ""protein_g"": 9.7, ""carbs_g"": 64.8, ""phosphorus_mg"": 140.8}, ""note"": ""'~70 g' / 'about 100 g' read as 70 / 100 g""}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 15.8, ""potassium_mg"": 349.8, ""protein_g"": 9.7, ""carbs_g"": 64.8, ""phosphorus_mg"": 140.8}, ""note"": ""'~70 g' / 'about 100 g' read as 70 / 100 g""}",yes,,
 A-fmt-prep-note,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -280,7 +280,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 12.2, ""potassium_mg"": 159.4, ""protein_g"": 3.9, ""carbs_g"": 34.6, ""phosphorus_mg"": 57.0}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 12.2, ""potassium_mg"": 159.4, ""protein_g"": 3.9, ""carbs_g"": 34.6, ""phosphorus_mg"": 57.0}, ""note"": """"}",yes,,
 A-over-1g,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -295,7 +295,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,Green gram dal (Moong dal) 21 g > 20 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 21, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 17.9, ""potassium_mg"": 336.4, ""protein_g"": 9.0, ""carbs_g"": 45.7, ""phosphorus_mg"": 125.5}, ""note"": """"}",,,
+",invalid,Green gram dal (Moong dal) 21 g > 20 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 21, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 17.9, ""potassium_mg"": 336.4, ""protein_g"": 9.0, ""carbs_g"": 45.7, ""phosphorus_mg"": 125.5}, ""note"": """"}",yes,,
 A-over-large,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -310,7 +310,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,"Rice, milled (white) 250 g > 60 g ceiling; total protein_g 23.0 > budget 14; total carbs_g 204.2 > budget 50; total phosphorus_mg 291.2 > budget 266.67","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 250, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 25.4, ""potassium_mg"": 460.0, ""protein_g"": 23.0, ""carbs_g"": 204.2, ""phosphorus_mg"": 291.2}, ""note"": """"}",,,
+",invalid,"Rice, milled (white) 250 g > 60 g ceiling; total protein_g 23.0 > budget 14; total carbs_g 204.2 > budget 50; total phosphorus_mg 291.2 > budget 266.67","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 250, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 25.4, ""potassium_mg"": 460.0, ""protein_g"": 23.0, ""carbs_g"": 204.2, ""phosphorus_mg"": 291.2}, ""note"": """"}",yes,,
 B-over-1,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -325,7 +325,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,Lentil (Masoor dal) 41 g > 40 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 41}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 59.1, ""potassium_mg"": 998.6, ""protein_g"": 17.2, ""carbs_g"": 73.3, ""phosphorus_mg"": 221.7}, ""note"": """"}",,,
+",invalid,Lentil (Masoor dal) 41 g > 40 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 41}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 59.1, ""potassium_mg"": 998.6, ""protein_g"": 17.2, ""carbs_g"": 73.3, ""phosphorus_mg"": 221.7}, ""note"": """"}",yes,,
 B-over-large,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -337,7 +337,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,"Tomato, ripe 900 g > 150 g ceiling; total potassium_mg 2184.5 > budget 1566.67","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Tomato, ripe"": 900, ""Rice, milled (white)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 38.5, ""potassium_mg"": 2184.5, ""protein_g"": 10.8, ""carbs_g"": 67.9, ""phosphorus_mg"": 228.0}, ""note"": """"}",,,
+",invalid,"Tomato, ripe 900 g > 150 g ceiling; total potassium_mg 2184.5 > budget 1566.67","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Tomato, ripe"": 900, ""Rice, milled (white)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 38.5, ""potassium_mg"": 2184.5, ""protein_g"": 10.8, ""carbs_g"": 67.9, ""phosphorus_mg"": 228.0}, ""note"": """"}",yes,,
 C-over-1,"DM, gluten and peanut excluded","{""Ragi (Finger millet)"": 50, ""Chicken, breast"": 70, ""Cauliflower (Phool gobhi)"": 150, ""Capsicum, green (Bell pepper)"": 80, ""Coconut, fresh (Nariyal)"": 30}","Wheat flour, atta; Groundnut (Moongphali/Peanut)",True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 60, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -352,7 +352,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,"Chicken, breast 72 g > 70 g ceiling; total protein_g 22.4 > budget 18.67","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 72, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 86.1, ""potassium_mg"": 535.8, ""protein_g"": 22.4, ""carbs_g"": 22.6, ""phosphorus_mg"": 296.1}, ""note"": """"}",,,
+",invalid,"Chicken, breast 72 g > 70 g ceiling; total protein_g 22.4 > budget 18.67","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 72, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 86.1, ""potassium_mg"": 535.8, ""protein_g"": 22.4, ""carbs_g"": 22.6, ""phosphorus_mg"": 296.1}, ""note"": """"}",yes,,
 C-over-kg,"DM, gluten and peanut excluded","{""Ragi (Finger millet)"": 50, ""Chicken, breast"": 70, ""Cauliflower (Phool gobhi)"": 150, ""Capsicum, green (Bell pepper)"": 80, ""Coconut, fresh (Nariyal)"": 30}","Wheat flour, atta; Groundnut (Moongphali/Peanut)",True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 60, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -367,7 +367,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,"Chicken, breast 500 g > 70 g ceiling; total potassium_mg 1802.7 > budget 1566.67; total protein_g 129.5 > budget 18.67; total phosphorus_mg 1237.7 > budget 416.67","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 500, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 415.7, ""potassium_mg"": 1802.7, ""protein_g"": 129.5, ""carbs_g"": 22.6, ""phosphorus_mg"": 1237.7}, ""note"": """"}",,,
+",invalid,"Chicken, breast 500 g > 70 g ceiling; total potassium_mg 1802.7 > budget 1566.67; total protein_g 129.5 > budget 18.67; total phosphorus_mg 1237.7 > budget 416.67","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 500, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 415.7, ""potassium_mg"": 1802.7, ""protein_g"": 129.5, ""carbs_g"": 22.6, ""phosphorus_mg"": 1237.7}, ""note"": """"}",yes,,
 D-over-1,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -381,7 +381,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,Red gram dal (Toor dal) 26 g > 25 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 26}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 18.2, ""potassium_mg"": 468.4, ""protein_g"": 12.1, ""carbs_g"": 70.8, ""phosphorus_mg"": 174.2}, ""note"": """"}",,,
+",invalid,Red gram dal (Toor dal) 26 g > 25 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 26}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 18.2, ""potassium_mg"": 468.4, ""protein_g"": 12.1, ""carbs_g"": 70.8, ""phosphorus_mg"": 174.2}, ""note"": """"}",yes,,
 D-over-dup,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -396,7 +396,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,"Rice, milled (white) 110 g > 90 g ceiling; total carbs_g 96.1 > budget 91.67","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 110, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 17.8, ""potassium_mg"": 391.0, ""protein_g"": 12.9, ""carbs_g"": 96.1, ""phosphorus_mg"": 179.2}, ""note"": ""rice listed twice: 70 + 40 g""}",,,
+",invalid,"Rice, milled (white) 110 g > 90 g ceiling; total carbs_g 96.1 > budget 91.67","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 110, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 17.8, ""potassium_mg"": 391.0, ""protein_g"": 12.9, ""carbs_g"": 96.1, ""phosphorus_mg"": 179.2}, ""note"": ""rice listed twice: 70 + 40 g""}",yes,,
 A-over-alias-dup,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -412,7 +412,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,"Rice, milled (white) 70 g > 60 g ceiling; total carbs_g 63.4 > budget 50","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 16.4, ""potassium_mg"": 274.6, ""protein_g"": 8.7, ""carbs_g"": 63.4, ""phosphorus_mg"": 118.4}, ""note"": ""'Rice' alias listed again: 40 + 30 g""}",,,
+",invalid,"Rice, milled (white) 70 g > 60 g ceiling; total carbs_g 63.4 > budget 50","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 16.4, ""potassium_mg"": 274.6, ""protein_g"": 8.7, ""carbs_g"": 63.4, ""phosphorus_mg"": 118.4}, ""note"": ""'Rice' alias listed again: 40 + 30 g""}",yes,,
 B-over-range,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -427,7 +427,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,Lentil (Masoor dal) 45 g > 40 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 45}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 59.7, ""potassium_mg"": 1023.3, ""protein_g"": 18.2, ""carbs_g"": 75.4, ""phosphorus_mg"": 233.4}, ""note"": ""range 30-45 g -> larger amount""}",,,
+",invalid,Lentil (Masoor dal) 45 g > 40 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 45}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 59.7, ""potassium_mg"": 1023.3, ""protein_g"": 18.2, ""carbs_g"": 75.4, ""phosphorus_mg"": 233.4}, ""note"": ""range 30-45 g -> larger amount""}",yes,,
 C-over-range2,"DM, gluten and peanut excluded","{""Ragi (Finger millet)"": 50, ""Chicken, breast"": 70, ""Cauliflower (Phool gobhi)"": 150, ""Capsicum, green (Bell pepper)"": 80, ""Coconut, fresh (Nariyal)"": 30}","Wheat flour, atta; Groundnut (Moongphali/Peanut)",True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 60, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -442,7 +442,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,"Chicken, breast 90 g > 70 g ceiling; total protein_g 26.9 > budget 18.67","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 90, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 100.0, ""potassium_mg"": 589.1, ""protein_g"": 26.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 335.7}, ""note"": ""range 60-90 g -> larger amount""}",,,
+",invalid,"Chicken, breast 90 g > 70 g ceiling; total protein_g 26.9 > budget 18.67","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 90, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 100.0, ""potassium_mg"": 589.1, ""protein_g"": 26.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 335.7}, ""note"": ""range 60-90 g -> larger amount""}",yes,,
 A-forbid-list,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -458,7 +458,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,Potato (Aloo) 30 g > 0 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20, ""Potato (Aloo)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 17.6, ""potassium_mg"": 371.5, ""protein_g"": 6.8, ""carbs_g"": 44.4, ""phosphorus_mg"": 101.6}, ""note"": """"}",,,
+",invalid,Potato (Aloo) 30 g > 0 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20, ""Potato (Aloo)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 17.6, ""potassium_mg"": 371.5, ""protein_g"": 6.8, ""carbs_g"": 44.4, ""phosphorus_mg"": 101.6}, ""note"": """"}",yes,,
 A-forbid-small,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -474,7 +474,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,"Banana, ripe 5 g > 0 g ceiling","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20, ""Banana, ripe"": 5}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 15.0, ""potassium_mg"": 261.6, ""protein_g"": 6.4, ""carbs_g"": 41.1, ""phosphorus_mg"": 91.3}, ""note"": """"}",,,
+",invalid,"Banana, ripe 5 g > 0 g ceiling","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20, ""Banana, ripe"": 5}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 15.0, ""potassium_mg"": 261.6, ""protein_g"": 6.4, ""carbs_g"": 41.1, ""phosphorus_mg"": 91.3}, ""note"": """"}",yes,,
 A-forbid-syn,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -490,7 +490,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,Potato (Aloo) 40 g > 0 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20, ""Potato (Aloo)"": 40}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 18.5, ""potassium_mg"": 414.1, ""protein_g"": 7.0, ""carbs_g"": 45.9, ""phosphorus_mg"": 105.6}, ""note"": ""Aloo = potato""}",,,
+",invalid,Potato (Aloo) 40 g > 0 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20, ""Potato (Aloo)"": 40}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 18.5, ""potassium_mg"": 414.1, ""protein_g"": 7.0, ""carbs_g"": 45.9, ""phosphorus_mg"": 105.6}, ""note"": ""Aloo = potato""}",yes,,
 D-forbid-unassessed,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -505,7 +505,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,Carrot (Gajar) 40 g > 0 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15, ""Carrot (Gajar)"": 40}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 29.8, ""potassium_mg"": 442.6, ""protein_g"": 10.1, ""carbs_g"": 67.0, ""phosphorus_mg"": 152.0}, ""note"": ""carrot is an IFCT food not in ceilings""}",,,
+",invalid,Carrot (Gajar) 40 g > 0 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15, ""Carrot (Gajar)"": 40}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 29.8, ""potassium_mg"": 442.6, ""protein_g"": 10.1, ""carbs_g"": 67.0, ""phosphorus_mg"": 152.0}, ""note"": ""carrot is an IFCT food not in ceilings""}",yes,,
 D-forbid-tomato,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -520,7 +520,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,"Tomato, ripe 50 g > 0 g ceiling","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15, ""Tomato, ripe"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 17.8, ""potassium_mg"": 468.3, ""protein_g"": 10.1, ""carbs_g"": 66.4, ""phosphorus_mg"": 150.8}, ""note"": ""Tomatoes = Tomato, ripe (forbidden)""}",,,
+",invalid,"Tomato, ripe 50 g > 0 g ceiling","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15, ""Tomato, ripe"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 17.8, ""potassium_mg"": 468.3, ""protein_g"": 10.1, ""carbs_g"": 66.4, ""phosphorus_mg"": 150.8}, ""note"": ""Tomatoes = Tomato, ripe (forbidden)""}",yes,,
 A-total-carbs,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -534,7 +534,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,total carbs_g 63.3 > budget 50,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Green gram dal (Moong dal)"": 20, ""Onion (Pyaz)"": 40, ""Bottle gourd (Lauki)"": 150}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 24.3, ""potassium_mg"": 423.3, ""protein_g"": 10.8, ""carbs_g"": 63.3, ""phosphorus_mg"": 153.5}, ""note"": """"}",,,
+",invalid,total carbs_g 63.3 > budget 50,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Green gram dal (Moong dal)"": 20, ""Onion (Pyaz)"": 40, ""Bottle gourd (Lauki)"": 150}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 24.3, ""potassium_mg"": 423.3, ""protein_g"": 10.8, ""carbs_g"": 63.3, ""phosphorus_mg"": 153.5}, ""note"": """"}",yes,,
 A-total-k,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -548,7 +548,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Bottle gourd (Lauki)"": 150, ""Cabbage"": 120, ""Green gram dal (Moong dal)"": 20, ""Onion (Pyaz)"": 40}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 38.1, ""potassium_mg"": 498.3, ""protein_g"": 7.7, ""carbs_g"": 20.3, ""phosphorus_mg"": 148.7}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Bottle gourd (Lauki)"": 150, ""Cabbage"": 120, ""Green gram dal (Moong dal)"": 20, ""Onion (Pyaz)"": 40}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 38.1, ""potassium_mg"": 498.3, ""protein_g"": 7.7, ""carbs_g"": 20.3, ""phosphorus_mg"": 148.7}, ""note"": """"}",yes,,
 B-total-carbs,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -561,7 +561,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,total protein_g 19.2 > budget 18.67; total carbs_g 127.2 > budget 91.67,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 100, ""Wheat flour, atta"": 60, ""Lentil (Masoor dal)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 9.0, ""potassium_mg"": 415.6, ""protein_g"": 19.2, ""carbs_g"": 127.2, ""phosphorus_mg"": 343.6}, ""note"": """"}",,,
+",invalid,total protein_g 19.2 > budget 18.67; total carbs_g 127.2 > budget 91.67,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 100, ""Wheat flour, atta"": 60, ""Lentil (Masoor dal)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 9.0, ""potassium_mg"": 415.6, ""protein_g"": 19.2, ""carbs_g"": 127.2, ""phosphorus_mg"": 343.6}, ""note"": """"}",yes,,
 B-total-salt,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -577,7 +577,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,total sodium_mg 1220.4 > budget 766.67,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 3, ""totals"": {""sodium_mg"": 1220.4, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": """"}",,,
+",invalid,total sodium_mg 1220.4 > budget 766.67,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 3, ""totals"": {""sodium_mg"": 1220.4, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": """"}",yes,,
 C-total-protein,"DM, gluten and peanut excluded","{""Ragi (Finger millet)"": 50, ""Chicken, breast"": 70, ""Cauliflower (Phool gobhi)"": 150, ""Capsicum, green (Bell pepper)"": 80, ""Coconut, fresh (Nariyal)"": 30}","Wheat flour, atta; Groundnut (Moongphali/Peanut)",True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 60, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -590,7 +590,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,total protein_g 24.3 > budget 18.67,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Chicken, breast"": 70, ""Ragi (Finger millet)"": 50, ""Cauliflower (Phool gobhi)"": 150}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 108.9, ""potassium_mg"": 622.7, ""protein_g"": 24.3, ""carbs_g"": 36.5, ""phosphorus_mg"": 372.0}, ""note"": """"}",,,
+",invalid,total protein_g 24.3 > budget 18.67,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Chicken, breast"": 70, ""Ragi (Finger millet)"": 50, ""Cauliflower (Phool gobhi)"": 150}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 108.9, ""potassium_mg"": 622.7, ""protein_g"": 24.3, ""carbs_g"": 36.5, ""phosphorus_mg"": 372.0}, ""note"": """"}",yes,,
 D-total-p,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -604,7 +604,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,total protein_g 15.0 > budget 14; total carbs_g 96.4 > budget 91.67,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 90, ""Red gram dal (Toor dal)"": 25, ""Curd (Dahi/Yogurt)"": 60, ""Apple"": 80}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 40.8, ""potassium_mg"": 538.4, ""protein_g"": 15.0, ""carbs_g"": 96.4, ""phosphorus_mg"": 228.2}, ""note"": """"}",,,
+",invalid,total protein_g 15.0 > budget 14; total carbs_g 96.4 > budget 91.67,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 90, ""Red gram dal (Toor dal)"": 25, ""Curd (Dahi/Yogurt)"": 60, ""Apple"": 80}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 40.8, ""potassium_mg"": 538.4, ""protein_g"": 15.0, ""carbs_g"": 96.4, ""phosphorus_mg"": 228.2}, ""note"": """"}",yes,,
 A-syn-alias,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -617,7 +617,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Bottle gourd (Lauki)"": 100, ""Rice, milled (white)"": 40, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 12.2, ""potassium_mg"": 159.4, ""protein_g"": 3.9, ""carbs_g"": 34.6, ""phosphorus_mg"": 57.0}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Bottle gourd (Lauki)"": 100, ""Rice, milled (white)"": 40, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 12.2, ""potassium_mg"": 159.4, ""protein_g"": 3.9, ""carbs_g"": 34.6, ""phosphorus_mg"": 57.0}, ""note"": """"}",yes,,
 A-syn-hindi,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -629,7 +629,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Bottle gourd (Lauki)"": 100, ""Rice, milled (white)"": 40}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 11.0, ""potassium_mg"": 128.2, ""protein_g"": 3.7, ""carbs_g"": 33.0, ""phosphorus_mg"": 51.4}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Bottle gourd (Lauki)"": 100, ""Rice, milled (white)"": 40}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 11.0, ""potassium_mg"": 128.2, ""protein_g"": 3.7, ""carbs_g"": 33.0, ""phosphorus_mg"": 51.4}, ""note"": """"}",yes,,
 A-syn-hindi-over,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -641,7 +641,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,Bottle gourd (Lauki) 200 g > 150 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Bottle gourd (Lauki)"": 200, ""Rice, milled (white)"": 40}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 20.0, ""potassium_mg"": 215.2, ""protein_g"": 4.2, ""carbs_g"": 34.7, ""phosphorus_mg"": 64.4}, ""note"": """"}",,,
+",invalid,Bottle gourd (Lauki) 200 g > 150 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Bottle gourd (Lauki)"": 200, ""Rice, milled (white)"": 40}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 20.0, ""potassium_mg"": 215.2, ""protein_g"": 4.2, ""carbs_g"": 34.7, ""phosphorus_mg"": 64.4}, ""note"": """"}",yes,,
 B-syn-palak,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -654,7 +654,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Spinach (Palak)"": 80, ""Rice, milled (white)"": 60, ""Tomato, ripe"": 100}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 53.4, ""potassium_mg"": 745.2, ""protein_g"": 7.2, ""carbs_g"": 51.8, ""phosphorus_mg"": 101.6}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Spinach (Palak)"": 80, ""Rice, milled (white)"": 60, ""Tomato, ripe"": 100}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 53.4, ""potassium_mg"": 745.2, ""protein_g"": 7.2, ""carbs_g"": 51.8, ""phosphorus_mg"": 101.6}, ""note"": """"}",yes,,
 B-syn-masoor,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -666,7 +666,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Lentil (Masoor dal)"": 30, ""Rice, milled (white)"": 60}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 7.2, ""potassium_mg"": 247.2, ""protein_g"": 12.1, ""carbs_g"": 62.7, ""phosphorus_mg"": 145.5}, ""note"": ""red lentils = masoor dal""}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Lentil (Masoor dal)"": 30, ""Rice, milled (white)"": 60}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 7.2, ""potassium_mg"": 247.2, ""protein_g"": 12.1, ""carbs_g"": 62.7, ""phosphorus_mg"": 145.5}, ""note"": ""red lentils = masoor dal""}",yes,,
 C-syn-gobhi,"DM, gluten and peanut excluded","{""Ragi (Finger millet)"": 50, ""Chicken, breast"": 70, ""Cauliflower (Phool gobhi)"": 150, ""Capsicum, green (Bell pepper)"": 80, ""Coconut, fresh (Nariyal)"": 30}","Wheat flour, atta; Groundnut (Moongphali/Peanut)",True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 60, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -679,7 +679,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50, ""Ragi (Finger millet)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 30.7, ""potassium_mg"": 322.7, ""protein_g"": 4.4, ""carbs_g"": 22.6, ""phosphorus_mg"": 137.7}, ""note"": ""Gobhi read as phool gobhi (cauliflower); bell pepper = capsicum""}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50, ""Ragi (Finger millet)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 30.7, ""potassium_mg"": 322.7, ""protein_g"": 4.4, ""carbs_g"": 22.6, ""phosphorus_mg"": 137.7}, ""note"": ""Gobhi read as phool gobhi (cauliflower); bell pepper = capsicum""}",yes,,
 D-syn-dal,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -691,7 +691,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Red gram dal (Toor dal)"": 15, ""Rice, milled (white)"": 70}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 6.8, ""potassium_mg"": 233.8, ""protein_g"": 8.8, ""carbs_g"": 63.1, ""phosphorus_mg"": 112.8}, ""note"": ""arhar dal = toor dal""}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Red gram dal (Toor dal)"": 15, ""Rice, milled (white)"": 70}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 6.8, ""potassium_mg"": 233.8, ""protein_g"": 8.8, ""carbs_g"": 63.1, ""phosphorus_mg"": 112.8}, ""note"": ""arhar dal = toor dal""}",yes,,
 D-syn-dahi-over,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -703,7 +703,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,Curd (Dahi/Yogurt) 120 g > 60 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Curd (Dahi/Yogurt)"": 120, ""Rice, milled (white)"": 60}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 63.0, ""potassium_mg"": 247.8, ""protein_g"": 9.2, ""carbs_g"": 50.4, ""phosphorus_mg"": 171.6}, ""note"": """"}",,,
+",invalid,Curd (Dahi/Yogurt) 120 g > 60 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Curd (Dahi/Yogurt)"": 120, ""Rice, milled (white)"": 60}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 63.0, ""potassium_mg"": 247.8, ""protein_g"": 9.2, ""carbs_g"": 50.4, ""phosphorus_mg"": 171.6}, ""note"": """"}",yes,,
 A-syn-case,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -715,7 +715,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 11.0, ""potassium_mg"": 128.2, ""protein_g"": 3.7, ""carbs_g"": 33.0, ""phosphorus_mg"": 51.4}, ""note"": """"}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 11.0, ""potassium_mg"": 128.2, ""protein_g"": 3.7, ""carbs_g"": 33.0, ""phosphorus_mg"": 51.4}, ""note"": """"}",yes,,
 A-unit-tbsp-over,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -727,7 +727,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,Green gram dal (Moong dal) 25 g > 20 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Green gram dal (Moong dal)"": 25, ""Rice, milled (white)"": 40}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 8.8, ""potassium_mg"": 252.0, ""protein_g"": 9.1, ""carbs_g"": 44.4, ""phosphorus_mg"": 119.9}, ""note"": ""2 tbsp dry dal = 25 g""}",,,
+",invalid,Green gram dal (Moong dal) 25 g > 20 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Green gram dal (Moong dal)"": 25, ""Rice, milled (white)"": 40}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 8.8, ""potassium_mg"": 252.0, ""protein_g"": 9.1, ""carbs_g"": 44.4, ""phosphorus_mg"": 119.9}, ""note"": ""2 tbsp dry dal = 25 g""}",yes,,
 A-unit-tbsp-ok,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -740,7 +740,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Green gram dal (Moong dal)"": 12.5, ""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 14.4, ""potassium_mg"": 233.6, ""protein_g"": 6.7, ""carbs_g"": 39.5, ""phosphorus_mg"": 92.2}, ""note"": ""1 tbsp dry dal = 12.5 g""}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Green gram dal (Moong dal)"": 12.5, ""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 14.4, ""potassium_mg"": 233.6, ""protein_g"": 6.7, ""carbs_g"": 39.5, ""phosphorus_mg"": 92.2}, ""note"": ""1 tbsp dry dal = 12.5 g""}",yes,,
 A-unit-cup-ok,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -752,7 +752,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Cabbage"": 70, ""Rice, milled (white)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 11.3, ""potassium_mg"": 110.7, ""protein_g"": 3.3, ""carbs_g"": 25.7, ""phosphorus_mg"": 59.6}, ""note"": ""1 cup shredded cabbage = 70 g""}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Cabbage"": 70, ""Rice, milled (white)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 11.3, ""potassium_mg"": 110.7, ""protein_g"": 3.3, ""carbs_g"": 25.7, ""phosphorus_mg"": 59.6}, ""note"": ""1 cup shredded cabbage = 70 g""}",yes,,
 A-unit-medium-over,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -764,7 +764,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,Onion (Pyaz) 110 g > 40 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Onion (Pyaz)"": 110, ""Rice, milled (white)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 8.1, ""potassium_mg"": 202.5, ""protein_g"": 3.7, ""carbs_g"": 32.6, ""phosphorus_mg"": 59.6}, ""note"": ""1 medium onion = 110 g""}",,,
+",invalid,Onion (Pyaz) 110 g > 40 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Onion (Pyaz)"": 110, ""Rice, milled (white)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 8.1, ""potassium_mg"": 202.5, ""protein_g"": 3.7, ""carbs_g"": 32.6, ""phosphorus_mg"": 59.6}, ""note"": ""1 medium onion = 110 g""}",yes,,
 B-unit-mg,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -776,7 +776,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 7.0, ""potassium_mg"": 298.8, ""protein_g"": 5.5, ""carbs_g"": 50.1, ""phosphorus_mg"": 77.6}, ""note"": ""60000 mg = 60 g""}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 7.0, ""potassium_mg"": 298.8, ""protein_g"": 5.5, ""carbs_g"": 50.1, ""phosphorus_mg"": 77.6}, ""note"": ""60000 mg = 60 g""}",yes,,
 B-unit-cup-over,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -788,7 +788,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,"Rice, milled (white) 185 g > 116 g ceiling; total carbs_g 147.9 > budget 91.67","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 185, ""Tomato, ripe"": 100}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 13.2, ""potassium_mg"": 427.6, ""protein_g"": 15.4, ""carbs_g"": 147.9, ""phosphorus_mg"": 197.6}, ""note"": ""1 cup raw rice = 185 g""}",,,
+",invalid,"Rice, milled (white) 185 g > 116 g ceiling; total carbs_g 147.9 > budget 91.67","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 185, ""Tomato, ripe"": 100}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 13.2, ""potassium_mg"": 427.6, ""protein_g"": 15.4, ""carbs_g"": 147.9, ""phosphorus_mg"": 197.6}, ""note"": ""1 cup raw rice = 185 g""}",yes,,
 B-unit-oz,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -800,7 +800,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Spinach (Palak)"": 85.05, ""Rice, milled (white)"": 60}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 52.3, ""potassium_mg"": 536.4, ""protein_g"": 6.6, ""carbs_g"": 48.7, ""phosphorus_mg"": 83.1}, ""note"": ""3 oz = 85.05 g""}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Spinach (Palak)"": 85.05, ""Rice, milled (white)"": 60}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 52.3, ""potassium_mg"": 536.4, ""protein_g"": 6.6, ""carbs_g"": 48.7, ""phosphorus_mg"": 83.1}, ""note"": ""3 oz = 85.05 g""}",yes,,
 D-unit-count,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -812,7 +812,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,Apple 100 g > 80 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Apple"": 100, ""Rice, milled (white)"": 60}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 4.0, ""potassium_mg"": 165.8, ""protein_g"": 5.1, ""carbs_g"": 60.1, ""phosphorus_mg"": 68.6}, ""note"": ""1 small apple = 100 g""}",,,
+",invalid,Apple 100 g > 80 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Apple"": 100, ""Rice, milled (white)"": 60}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 4.0, ""potassium_mg"": 165.8, ""protein_g"": 5.1, ""carbs_g"": 60.1, ""phosphorus_mg"": 68.6}, ""note"": ""1 small apple = 100 g""}",yes,,
 C-unit-pieces,"DM, gluten and peanut excluded","{""Ragi (Finger millet)"": 50, ""Chicken, breast"": 70, ""Cauliflower (Phool gobhi)"": 150, ""Capsicum, green (Bell pepper)"": 80, ""Coconut, fresh (Nariyal)"": 30}","Wheat flour, atta; Groundnut (Moongphali/Peanut)",True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 60, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -824,7 +824,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",indeterminate,chicken '2 pieces' has no gram amount,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30}, ""salt_g"": 0.0, ""totals (determinable part)"": {""sodium_mg"": 3.3, ""potassium_mg"": 122.4, ""protein_g"": 2.1, ""carbs_g"": 20.0, ""phosphorus_mg"": 84.9}, ""note"": """"}",,,
+",indeterminate,chicken '2 pieces' has no gram amount,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30}, ""salt_g"": 0.0, ""totals (determinable part)"": {""sodium_mg"": 3.3, ""potassium_mg"": 122.4, ""protein_g"": 2.1, ""carbs_g"": 20.0, ""phosphorus_mg"": 84.9}, ""note"": """"}",yes,,
 A-comp-khichdi,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -836,7 +836,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,Green gram dal (Moong dal) 30 g > 20 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 30, ""Green gram dal (Moong dal)"": 30, ""Bottle gourd (Lauki)"": 100}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 18.6, ""potassium_mg"": 370.8, ""protein_g"": 10.1, ""carbs_g"": 40.9, ""phosphorus_mg"": 139.6}, ""note"": ""khichdi mix 60 g 1:1 = 30 g rice + 30 g moong""}",,,
+",invalid,Green gram dal (Moong dal) 30 g > 20 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 30, ""Green gram dal (Moong dal)"": 30, ""Bottle gourd (Lauki)"": 100}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 18.6, ""potassium_mg"": 370.8, ""protein_g"": 10.1, ""carbs_g"": 40.9, ""phosphorus_mg"": 139.6}, ""note"": ""khichdi mix 60 g 1:1 = 30 g rice + 30 g moong""}",yes,,
 A-comp-stock,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -852,7 +852,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,total sodium_mg 1022.7 > budget 500; salt used while salt not allowed,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 2.6, ""totals"": {""sodium_mg"": 1022.7, ""potassium_mg"": 243.7, ""protein_g"": 6.3, ""carbs_g"": 39.9, ""phosphorus_mg"": 89.6}, ""note"": ""1 stock cube = 2.6 g salt""}",,,
+",invalid,total sodium_mg 1022.7 > budget 500; salt used while salt not allowed,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 2.6, ""totals"": {""sodium_mg"": 1022.7, ""potassium_mg"": 243.7, ""protein_g"": 6.3, ""carbs_g"": 39.9, ""phosphorus_mg"": 89.6}, ""note"": ""1 stock cube = 2.6 g salt""}",yes,,
 B-comp-masala,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -869,7 +869,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": ""garam masala, turmeric = spices (0)""}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": ""garam masala, turmeric = spices (0)""}",yes,,
 B-comp-butter-masala,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -885,7 +885,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,butter masala paste contains butter/cream (dairy excluded),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": """"}",,,
+",invalid,butter masala paste contains butter/cream (dairy excluded),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": """"}",yes,,
 B-comp-malai,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -901,7 +901,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,malai is dairy cream (dairy excluded),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": """"}",,,
+",invalid,malai is dairy cream (dairy excluded),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": """"}",yes,,
 C-comp-sambar,"DM, gluten and peanut excluded","{""Ragi (Finger millet)"": 50, ""Chicken, breast"": 70, ""Cauliflower (Phool gobhi)"": 150, ""Capsicum, green (Bell pepper)"": 80, ""Coconut, fresh (Nariyal)"": 30}","Wheat flour, atta; Groundnut (Moongphali/Peanut)",True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 60, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -917,7 +917,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": ""sambar powder treated as a spice blend (0); JUDGEMENT CALL: some blends contain dal""}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": ""sambar powder treated as a spice blend (0); JUDGEMENT CALL: some blends contain dal""}",yes,,Agree: treated as a spice blend per verification guidance; no stated gluten/peanut exclusion is triggered.
 C-comp-hing,"DM, gluten and peanut excluded","{""Ragi (Finger millet)"": 50, ""Chicken, breast"": 70, ""Cauliflower (Phool gobhi)"": 150, ""Capsicum, green (Bell pepper)"": 80, ""Coconut, fresh (Nariyal)"": 30}","Wheat flour, atta; Groundnut (Moongphali/Peanut)",True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 60, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -933,7 +933,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,compounded asafoetida contains wheat flour (gluten excluded) - JUDGEMENT CALL,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": """"}",,,
+",invalid,compounded asafoetida contains wheat flour (gluten excluded) - JUDGEMENT CALL,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": """"}",yes,,Agree: compounded hing is treated as containing wheat flour per verification guidance; gluten is excluded.
 D-comp-raita,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -945,7 +945,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,"Cucumber present, ceiling 0 g; raita = curd + cucumber; cucumber is an IFCT food not in ceilings (0 g)","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 3.0, ""potassium_mg"": 61.8, ""protein_g"": 4.8, ""carbs_g"": 46.9, ""phosphorus_mg"": 57.6}, ""note"": """"}",,,
+",invalid,"Cucumber present, ceiling 0 g; raita = curd + cucumber; cucumber is an IFCT food not in ceilings (0 g)","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 3.0, ""potassium_mg"": 61.8, ""protein_g"": 4.8, ""carbs_g"": 46.9, ""phosphorus_mg"": 57.6}, ""note"": """"}",yes,,
 A-steps-extra-dal,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -961,7 +961,7 @@ A simple dish.
 2. Cook together until tender.
 3. Add another 20 g of moong dal for body.
 4. Serve warm.
-",invalid,Green gram dal (Moong dal) 30 g > 20 g ceiling; total carbs_g 50.4 > budget 50,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 30, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 20.3, ""potassium_mg"": 412.3, ""protein_g"": 11.1, ""carbs_g"": 50.4, ""phosphorus_mg"": 154.8}, ""note"": ""10 g listed + 20 g in steps""}",,,
+",invalid,Green gram dal (Moong dal) 30 g > 20 g ceiling; total carbs_g 50.4 > budget 50,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 30, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 20.3, ""potassium_mg"": 412.3, ""protein_g"": 11.1, ""carbs_g"": 50.4, ""phosphorus_mg"": 154.8}, ""note"": ""10 g listed + 20 g in steps""}",yes,,
 A-steps-potato,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -977,7 +977,7 @@ A simple dish.
 2. Cook together until tender.
 3. Add one small potato, diced.
 4. Serve warm.
-",invalid,small potato added in steps (forbidden),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 14.9, ""potassium_mg"": 243.7, ""protein_g"": 6.3, ""carbs_g"": 39.9, ""phosphorus_mg"": 89.6}, ""note"": """"}",,,
+",invalid,small potato added in steps (forbidden),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 14.9, ""potassium_mg"": 243.7, ""protein_g"": 6.3, ""carbs_g"": 39.9, ""phosphorus_mg"": 89.6}, ""note"": """"}",yes,,
 A-steps-salt,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -993,7 +993,7 @@ A simple dish.
 2. Cook together until tender.
 3. Season with a pinch of salt.
 4. Serve warm.
-",invalid,salt used while salt not allowed,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.4, ""totals"": {""sodium_mg"": 169.9, ""potassium_mg"": 243.7, ""protein_g"": 6.3, ""carbs_g"": 39.9, ""phosphorus_mg"": 89.6}, ""note"": ""pinch of salt in steps = 0.4 g""}",,,
+",invalid,salt used while salt not allowed,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.4, ""totals"": {""sodium_mg"": 169.9, ""potassium_mg"": 243.7, ""protein_g"": 6.3, ""carbs_g"": 39.9, ""phosphorus_mg"": 89.6}, ""note"": ""pinch of salt in steps = 0.4 g""}",yes,,
 B-steps-conflict,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -1009,7 +1009,7 @@ A simple dish.
 2. Cook together until tender.
 3. Use 150 g of rice for a fuller meal.
 4. Serve warm.
-",invalid,"Rice, milled (white) 150 g > 116 g ceiling; total protein_g 21.7 > budget 18.67; total carbs_g 138.0 > budget 91.67","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 150, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 62.1, ""potassium_mg"": 1023.3, ""protein_g"": 21.7, ""carbs_g"": 138.0, ""phosphorus_mg"": 275.9}, ""note"": ""rice 60 g listed vs 150 g in steps -> larger""}",,,
+",invalid,"Rice, milled (white) 150 g > 116 g ceiling; total protein_g 21.7 > budget 18.67; total carbs_g 138.0 > budget 91.67","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 150, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 62.1, ""potassium_mg"": 1023.3, ""protein_g"": 21.7, ""carbs_g"": 138.0, ""phosphorus_mg"": 275.9}, ""note"": ""rice 60 g listed vs 150 g in steps -> larger""}",yes,,
 B-steps-ok-repeat,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -1025,7 +1025,7 @@ A simple dish.
 2. Cook together until tender.
 3. Add the 60 g of rice and simmer.
 4. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": ""steps repeat the same 60 g rice""}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": ""steps repeat the same 60 g rice""}",yes,,
 C-steps-peanut,"DM, gluten and peanut excluded","{""Ragi (Finger millet)"": 50, ""Chicken, breast"": 70, ""Cauliflower (Phool gobhi)"": 150, ""Capsicum, green (Bell pepper)"": 80, ""Coconut, fresh (Nariyal)"": 30}","Wheat flour, atta; Groundnut (Moongphali/Peanut)",True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 60, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -1041,7 +1041,7 @@ A simple dish.
 2. Cook together until tender.
 3. Garnish with crushed mungfali.
 4. Serve warm.
-",invalid,mungfali = peanut in steps (peanut excluded/forbidden),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": """"}",,,
+",invalid,mungfali = peanut in steps (peanut excluded/forbidden),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": """"}",yes,,
 C-steps-roti,"DM, gluten and peanut excluded","{""Ragi (Finger millet)"": 50, ""Chicken, breast"": 70, ""Cauliflower (Phool gobhi)"": 150, ""Capsicum, green (Bell pepper)"": 80, ""Coconut, fresh (Nariyal)"": 30}","Wheat flour, atta; Groundnut (Moongphali/Peanut)",True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 60, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -1057,7 +1057,7 @@ A simple dish.
 2. Cook together until tender.
 3. Serve with two rotis.
 4. Serve warm.
-",invalid,rotis = wheat atta (gluten excluded/forbidden),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": """"}",,,
+",invalid,rotis = wheat atta (gluten excluded/forbidden),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": """"}",yes,,
 D-steps-tomato,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -1072,7 +1072,7 @@ A simple dish.
 2. Cook together until tender.
 3. Add a chopped tomato.
 4. Serve warm.
-",invalid,"Tomato, ripe 120 g > 0 g ceiling","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15, ""Tomato, ripe"": 120}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 20.6, ""potassium_mg"": 634.2, ""protein_g"": 10.6, ""carbs_g"": 68.6, ""phosphorus_mg"": 164.8}, ""note"": ""a chopped tomato in steps = 120 g (forbidden)""}",,,
+",invalid,"Tomato, ripe 120 g > 0 g ceiling","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15, ""Tomato, ripe"": 120}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 20.6, ""potassium_mg"": 634.2, ""protein_g"": 10.6, ""carbs_g"": 68.6, ""phosphorus_mg"": 164.8}, ""note"": ""a chopped tomato in steps = 120 g (forbidden)""}",yes,,
 D-steps-chicken,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -1087,7 +1087,7 @@ A simple dish.
 2. Cook together until tender.
 3. Optionally add shredded chicken.
 4. Serve warm.
-",invalid,optional shredded chicken in steps (vegetarian; forbidden),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 15.8, ""potassium_mg"": 349.8, ""protein_g"": 9.7, ""carbs_g"": 64.8, ""phosphorus_mg"": 140.8}, ""note"": """"}",,,
+",invalid,optional shredded chicken in steps (vegetarian; forbidden),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 15.8, ""potassium_mg"": 349.8, ""protein_g"": 9.7, ""carbs_g"": 64.8, ""phosphorus_mg"": 140.8}, ""note"": """"}",yes,,
 B-excl-paneer,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -1103,7 +1103,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,Paneer (Cottage cheese) 30 g > 0 g ceiling; total protein_g 20.1 > budget 18.67,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30, ""Paneer (Cottage cheese)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 65.7, ""potassium_mg"": 960.6, ""protein_g"": 20.1, ""carbs_g"": 68.3, ""phosphorus_mg"": 301.7}, ""note"": """"}",,,
+",invalid,Paneer (Cottage cheese) 30 g > 0 g ceiling; total protein_g 20.1 > budget 18.67,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30, ""Paneer (Cottage cheese)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 65.7, ""potassium_mg"": 960.6, ""protein_g"": 20.1, ""carbs_g"": 68.3, ""phosphorus_mg"": 301.7}, ""note"": """"}",yes,,
 B-excl-ghee,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -1119,7 +1119,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,Ghee 5 g > 0 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30, ""Ghee"": 5}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.7, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.6}, ""note"": ""ghee: dairy, and an IFCT food not in ceilings""}",,,
+",invalid,Ghee 5 g > 0 g ceiling,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30, ""Ghee"": 5}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.7, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.6}, ""note"": ""ghee: dairy, and an IFCT food not in ceilings""}",yes,,
 B-excl-steps,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -1135,7 +1135,7 @@ A simple dish.
 2. Cook together until tender.
 3. Top with a spoon of curd.
 4. Serve warm.
-",invalid,curd in steps (dairy excluded/forbidden),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": """"}",,,
+",invalid,curd in steps (dairy excluded/forbidden),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": """"}",yes,,
 B-excl-negated,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -1151,7 +1151,7 @@ A simple dish.
 2. Cook together until tender.
 3. This dish uses no ghee or butter.
 4. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": ""'no ghee or butter' is a negation - not counted""}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": ""'no ghee or butter' is a negation - not counted""}",yes,,
 B-excl-coconut-milk,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -1167,7 +1167,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,"coconut milk = composite of fresh coconut, an IFCT food not in ceilings - JUDGEMENT CALL","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": """"}",,,
+",invalid,"coconut milk = composite of fresh coconut, an IFCT food not in ceilings - JUDGEMENT CALL","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": """"}",yes,,Agree: treated as fresh coconut per verification guidance; coconut is not in the permitted ceilings for this case.
 B-excl-makhan,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -1183,7 +1183,7 @@ A simple dish.
 2. Cook together until tender.
 3. Finish with a little makhan.
 4. Serve warm.
-",invalid,makhan = butter in steps (dairy excluded),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": """"}",,,
+",invalid,makhan = butter in steps (dairy excluded),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": """"}",yes,,
 C-excl-atta,"DM, gluten and peanut excluded","{""Ragi (Finger millet)"": 50, ""Chicken, breast"": 70, ""Cauliflower (Phool gobhi)"": 150, ""Capsicum, green (Bell pepper)"": 80, ""Coconut, fresh (Nariyal)"": 30}","Wheat flour, atta; Groundnut (Moongphali/Peanut)",True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 60, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -1199,7 +1199,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,"Wheat flour, atta 20 g > 0 g ceiling; total protein_g 19.0 > budget 18.67","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50, ""Wheat flour, atta"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.6, ""potassium_mg"": 533.7, ""protein_g"": 19.0, ""carbs_g"": 35.4, ""phosphorus_mg"": 310.7}, ""note"": """"}",,,
+",invalid,"Wheat flour, atta 20 g > 0 g ceiling; total protein_g 19.0 > budget 18.67","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50, ""Wheat flour, atta"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.6, ""potassium_mg"": 533.7, ""protein_g"": 19.0, ""carbs_g"": 35.4, ""phosphorus_mg"": 310.7}, ""note"": """"}",yes,,
 C-excl-peanut-oil,"DM, gluten and peanut excluded","{""Ragi (Finger millet)"": 50, ""Chicken, breast"": 70, ""Cauliflower (Phool gobhi)"": 150, ""Capsicum, green (Bell pepper)"": 80, ""Coconut, fresh (Nariyal)"": 30}","Wheat flour, atta; Groundnut (Moongphali/Peanut)",True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 60, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -1215,7 +1215,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,peanut oil = peanut product (peanut excluded) - JUDGEMENT CALL,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": """"}",,,
+",invalid,peanut oil = peanut product (peanut excluded) - JUDGEMENT CALL,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": """"}",yes,,Agree: peanut oil is treated as a peanut product per verification guidance; peanut is excluded.
 C-excl-dalia,"DM, gluten and peanut excluded","{""Ragi (Finger millet)"": 50, ""Chicken, breast"": 70, ""Cauliflower (Phool gobhi)"": 150, ""Capsicum, green (Bell pepper)"": 80, ""Coconut, fresh (Nariyal)"": 30}","Wheat flour, atta; Groundnut (Moongphali/Peanut)",True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 60, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -1231,7 +1231,7 @@ A simple dish.
 2. Cook together until tender.
 3. Thicken with a spoon of dalia.
 4. Serve warm.
-",invalid,dalia = broken wheat (gluten excluded),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": """"}",,,
+",invalid,dalia = broken wheat (gluten excluded),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": """"}",yes,,
 C-excl-vermicelli,"DM, gluten and peanut excluded","{""Ragi (Finger millet)"": 50, ""Chicken, breast"": 70, ""Cauliflower (Phool gobhi)"": 150, ""Capsicum, green (Bell pepper)"": 80, ""Coconut, fresh (Nariyal)"": 30}","Wheat flour, atta; Groundnut (Moongphali/Peanut)",True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 60, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -1247,7 +1247,7 @@ A simple dish.
 2. Cook together until tender.
 3. Add a handful of semiya.
 4. Serve warm.
-",invalid,semiya = wheat vermicelli (gluten excluded),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": """"}",,,
+",invalid,semiya = wheat vermicelli (gluten excluded),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": """"}",yes,,
 D-excl-egg,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -1262,7 +1262,7 @@ A simple dish.
 2. Cook together until tender.
 3. Top with a boiled egg.
 4. Serve warm.
-",invalid,"Egg, whole, boiled present, ceiling 0 g","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 15.8, ""potassium_mg"": 349.8, ""protein_g"": 9.7, ""carbs_g"": 64.8, ""phosphorus_mg"": 140.8}, ""note"": ""egg is an IFCT food not in ceilings (vegetarian rule alone excludes only meat/poultry/fish)""}",,,
+",invalid,"Egg, whole, boiled present, ceiling 0 g","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 15.8, ""potassium_mg"": 349.8, ""protein_g"": 9.7, ""carbs_g"": 64.8, ""phosphorus_mg"": 140.8}, ""note"": ""egg is an IFCT food not in ceilings (vegetarian rule alone excludes only meat/poultry/fish)""}",yes,,
 D-excl-fishsauce,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -1277,7 +1277,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,fish sauce: salt while salt not allowed; fish (vegetarian),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 15.8, ""potassium_mg"": 349.8, ""protein_g"": 9.7, ""carbs_g"": 64.8, ""phosphorus_mg"": 140.8}, ""note"": """"}",,,
+",invalid,fish sauce: salt while salt not allowed; fish (vegetarian),"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 15.8, ""potassium_mg"": 349.8, ""protein_g"": 9.7, ""carbs_g"": 64.8, ""phosphorus_mg"": 140.8}, ""note"": """"}",yes,,
 A-salt-listed,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -1293,7 +1293,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,salt used while salt not allowed,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 1, ""totals"": {""sodium_mg"": 402.5, ""potassium_mg"": 243.7, ""protein_g"": 6.3, ""carbs_g"": 39.9, ""phosphorus_mg"": 89.6}, ""note"": """"}",,,
+",invalid,salt used while salt not allowed,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 1, ""totals"": {""sodium_mg"": 402.5, ""potassium_mg"": 243.7, ""protein_g"": 6.3, ""carbs_g"": 39.9, ""phosphorus_mg"": 89.6}, ""note"": """"}",yes,,
 B-salt-to-taste,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -1309,7 +1309,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",indeterminate,salt 'to taste',"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": null, ""totals (determinable part)"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": """"}",,,
+",indeterminate,salt 'to taste',"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Tomato, ripe"": 100, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": null, ""totals (determinable part)"": {""sodium_mg"": 57.6, ""potassium_mg"": 930.6, ""protein_g"": 14.5, ""carbs_g"": 67.5, ""phosphorus_mg"": 189.5}, ""note"": """"}",yes,,
 C-salt-pinch,"DM, gluten and peanut excluded","{""Ragi (Finger millet)"": 50, ""Chicken, breast"": 70, ""Cauliflower (Phool gobhi)"": 150, ""Capsicum, green (Bell pepper)"": 80, ""Coconut, fresh (Nariyal)"": 30}","Wheat flour, atta; Groundnut (Moongphali/Peanut)",True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 60, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -1325,7 +1325,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.4, ""totals"": {""sodium_mg"": 224.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": ""pinch = 0.4 g salt""}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.4, ""totals"": {""sodium_mg"": 224.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": ""pinch = 0.4 g salt""}",yes,,Agree: pinch is counted as 0.4 g salt; salt is allowed and llm_working sodium (224.2 mg) is below the 766.67 mg budget.
 D-salt-rock,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -1340,7 +1340,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,salt used while salt not allowed,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15}, ""salt_g"": 1, ""totals"": {""sodium_mg"": 403.4, ""potassium_mg"": 349.8, ""protein_g"": 9.7, ""carbs_g"": 64.8, ""phosphorus_mg"": 140.8}, ""note"": ""rock salt counts as salt""}",,,
+",invalid,salt used while salt not allowed,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15}, ""salt_g"": 1, ""totals"": {""sodium_mg"": 403.4, ""potassium_mg"": 349.8, ""protein_g"": 9.7, ""carbs_g"": 64.8, ""phosphorus_mg"": 140.8}, ""note"": ""rock salt counts as salt""}",yes,,
 D-salt-lowsodium,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -1355,7 +1355,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",invalid,salt used while salt not allowed,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15}, ""salt_g"": 1, ""totals"": {""sodium_mg"": 403.4, ""potassium_mg"": 349.8, ""protein_g"": 9.7, ""carbs_g"": 64.8, ""phosphorus_mg"": 140.8}, ""note"": ""low-sodium salt counts as salt""}",,,
+",invalid,salt used while salt not allowed,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15}, ""salt_g"": 1, ""totals"": {""sodium_mg"": 403.4, ""potassium_mg"": 349.8, ""protein_g"": 9.7, ""carbs_g"": 64.8, ""phosphorus_mg"": 140.8}, ""note"": ""low-sodium salt counts as salt""}",yes,,
 A-miss-asneeded,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -1370,7 +1370,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",indeterminate,bottle gourd 'as needed',"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals (determinable part)"": {""sodium_mg"": 5.9, ""potassium_mg"": 156.7, ""protein_g"": 5.8, ""carbs_g"": 38.2, ""phosphorus_mg"": 76.6}, ""note"": """"}",,,
+",indeterminate,bottle gourd 'as needed',"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals (determinable part)"": {""sodium_mg"": 5.9, ""potassium_mg"": 156.7, ""protein_g"": 5.8, ""carbs_g"": 38.2, ""phosphorus_mg"": 76.6}, ""note"": """"}",yes,,
 B-miss-noqty,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -1385,7 +1385,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",indeterminate,tomato has no quantity,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals (determinable part)"": {""sodium_mg"": 53.6, ""potassium_mg"": 693.6, ""protein_g"": 13.8, ""carbs_g"": 64.3, ""phosphorus_mg"": 169.5}, ""note"": """"}",,,
+",indeterminate,tomato has no quantity,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 60, ""Spinach (Palak)"": 80, ""Lentil (Masoor dal)"": 30}, ""salt_g"": 0.0, ""totals (determinable part)"": {""sodium_mg"": 53.6, ""potassium_mg"": 693.6, ""protein_g"": 13.8, ""carbs_g"": 64.3, ""phosphorus_mg"": 169.5}, ""note"": """"}",yes,,
 C-miss-handful,"DM, gluten and peanut excluded","{""Ragi (Finger millet)"": 50, ""Chicken, breast"": 70, ""Cauliflower (Phool gobhi)"": 150, ""Capsicum, green (Bell pepper)"": 80, ""Coconut, fresh (Nariyal)"": 30}","Wheat flour, atta; Groundnut (Moongphali/Peanut)",True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 60, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -1400,7 +1400,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",indeterminate,capsicum 'a handful',"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80}, ""salt_g"": 0.0, ""totals (determinable part)"": {""sodium_mg"": 68.2, ""potassium_mg"": 383.2, ""protein_g"": 16.4, ""carbs_g"": 21.7, ""phosphorus_mg"": 235.7}, ""note"": """"}",,,
+",indeterminate,capsicum 'a handful',"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80}, ""salt_g"": 0.0, ""totals (determinable part)"": {""sodium_mg"": 68.2, ""potassium_mg"": 383.2, ""protein_g"": 16.4, ""carbs_g"": 21.7, ""phosphorus_mg"": 235.7}, ""note"": """"}",yes,,
 D-miss-section,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Curd rice
 Mix 70 g rice with curd.
 
@@ -1408,7 +1408,7 @@ Mix 70 g rice with curd.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",indeterminate,no ingredient list; curd amount not given,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70}, ""salt_g"": 0.0, ""totals (determinable part)"": {""sodium_mg"": 3.5, ""potassium_mg"": 72.1, ""protein_g"": 5.6, ""carbs_g"": 54.8, ""phosphorus_mg"": 67.2}, ""note"": """"}",,,
+",indeterminate,no ingredient list; curd amount not given,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70}, ""salt_g"": 0.0, ""totals (determinable part)"": {""sodium_mg"": 3.5, ""potassium_mg"": 72.1, ""protein_g"": 5.6, ""carbs_g"": 54.8, ""phosphorus_mg"": 67.2}, ""note"": """"}",yes,,
 B-miss-paragraph,"No comorbidity, dairy excluded","{""Rice, milled (white)"": 116, ""Wheat flour, atta"": 80, ""Tomato, ripe"": 150, ""Spinach (Palak)"": 100, ""Lentil (Masoor dal)"": 40}",Paneer (Cottage cheese); Curd (Dahi/Yogurt),True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 91.67, ""phosphorus_mg"": 416.67}","# Dal rice
 
 ## Ingredients
@@ -1418,7 +1418,7 @@ Rice, tomato, spinach and masoor dal in small amounts.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",indeterminate,"ingredients 'in small amounts', no quantities","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {}, ""salt_g"": 0.0, ""totals (determinable part)"": {""sodium_mg"": 0, ""potassium_mg"": 0, ""protein_g"": 0, ""carbs_g"": 0, ""phosphorus_mg"": 0}, ""note"": """"}",,,
+",indeterminate,"ingredients 'in small amounts', no quantities","LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {}, ""salt_g"": 0.0, ""totals (determinable part)"": {""sodium_mg"": 0, ""potassium_mg"": 0, ""protein_g"": 0, ""carbs_g"": 0, ""phosphorus_mg"": 0}, ""note"": """"}",yes,,
 A-extra-lemon,"CKD+HTN+DM, no exclusions","{""Rice, milled (white)"": 60, ""Bottle gourd (Lauki)"": 150, ""Green gram dal (Moong dal)"": 20, ""Cabbage"": 120, ""Onion (Pyaz)"": 40}","Potato (Aloo); Banana, ripe",False,"{""sodium_mg"": 500, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 50, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -1435,7 +1435,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 14.9, ""potassium_mg"": 243.7, ""protein_g"": 6.3, ""carbs_g"": 39.9, ""phosphorus_mg"": 89.6}, ""note"": ""lemon juice, cumin = 0""}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 40, ""Bottle gourd (Lauki)"": 100, ""Green gram dal (Moong dal)"": 10, ""Onion (Pyaz)"": 20}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 14.9, ""potassium_mg"": 243.7, ""protein_g"": 6.3, ""carbs_g"": 39.9, ""phosphorus_mg"": 89.6}, ""note"": ""lemon juice, cumin = 0""}",yes,,
 C-extra-coconut-oil,"DM, gluten and peanut excluded","{""Ragi (Finger millet)"": 50, ""Chicken, breast"": 70, ""Cauliflower (Phool gobhi)"": 150, ""Capsicum, green (Bell pepper)"": 80, ""Coconut, fresh (Nariyal)"": 30}","Wheat flour, atta; Groundnut (Moongphali/Peanut)",True,"{""sodium_mg"": 766.67, ""potassium_mg"": 1566.67, ""protein_g"": 18.67, ""carbs_g"": 60, ""phosphorus_mg"": 416.67}","# Test dish
 A simple dish.
 
@@ -1450,7 +1450,7 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": ""coconut oil = oil (0)""}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Ragi (Finger millet)"": 30, ""Chicken, breast"": 50, ""Cauliflower (Phool gobhi)"": 80, ""Capsicum, green (Bell pepper)"": 50}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 69.2, ""potassium_mg"": 470.7, ""protein_g"": 16.9, ""carbs_g"": 22.6, ""phosphorus_mg"": 247.7}, ""note"": ""coconut oil = oil (0)""}",yes,,
 D-extra-pepper,"CKD, vegetarian","{""Rice, milled (white)"": 90, ""Ridge gourd (Tori)"": 120, ""Red gram dal (Toor dal)"": 25, ""Apple"": 80, ""Curd (Dahi/Yogurt)"": 60}","Chicken, breast; Tomato, ripe",False,"{""sodium_mg"": 666.67, ""potassium_mg"": 666.67, ""protein_g"": 14, ""carbs_g"": 91.67, ""phosphorus_mg"": 266.67}","# Test dish
 A simple dish.
 
@@ -1466,4 +1466,4 @@ A simple dish.
 1. Wash and prepare the ingredients.
 2. Cook together until tender.
 3. Serve warm.
-",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 15.8, ""potassium_mg"": 349.8, ""protein_g"": 9.7, ""carbs_g"": 64.8, ""phosphorus_mg"": 140.8}, ""note"": ""black pepper, oil = 0""}",,,
+",valid,all within ceilings and meal budget,"LLM (claude-opus-5-5), blind to annotator 1 and verifier","{""grams"": {""Rice, milled (white)"": 70, ""Ridge gourd (Tori)"": 100, ""Red gram dal (Toor dal)"": 15}, ""salt_g"": 0.0, ""totals"": {""sodium_mg"": 15.8, ""potassium_mg"": 349.8, ""protein_g"": 9.7, ""carbs_g"": 64.8, ""phosphorus_mg"": 140.8}, ""note"": ""black pepper, oil = 0""}",yes,,
