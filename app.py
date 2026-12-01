@@ -548,6 +548,8 @@ RECIPE_LLM_MODEL = "openai/gpt-oss-120b"
 # constant because clinical-models/recipe_adherence_eval.py reads it.
 RECIPE_ADHERENCE_TOLERANCE = 0.0
 RECIPE_MAX_ATTEMPTS = 3
+RECIPE_MAX_TOKENS = 3000
+RECIPE_REASONING_EFFORT = "medium"
 # Share of the patient's daily nutrient budget that one generated recipe (one meal) may use
 # in total, summed over all its ingredients. 1/3 = three equal main meals; a design
 # parameter, not a clinically fitted value.
@@ -598,10 +600,10 @@ def _build_recipe_messages(patient_flags: dict, usable: list, forbidden: list,
         (", plus water, black pepper and oil. Do NOT add salt." if no_salt
          else ", plus water, salt, black pepper and oil.") + "\n"
         "3. Do not use any ingredient listed under DO NOT USE.\n"
-        "3a. The WHOLE recipe must also stay within the per-meal nutrient totals given; "
-        "using every ingredient at its maximum will usually exceed them, so use smaller "
-        "amounts. " + ("" if no_salt else "If you use salt, write it as '- Salt: <number> g'. ")
-        + "\n"
+        "3a. The maxima already account for the whole meal's nutrient budget, so you may use "
+        "any amount up to each maximum. " + ("" if no_salt else "If you use salt, write it as "
+        "'- Salt: <number> g' and use at most 1 g. ") + "Do not add any ingredient, spice or "
+        "garnish that is not listed.\n"
         "4. Output Markdown with: a Title, a one-line description, then a section headed "
         "'## Ingredients' where EVERY line is exactly '- <exact ingredient name as listed>: "
         "<number> g' (grams only, no cups or spoons, no sub-bullets), then a section headed "
@@ -612,9 +614,7 @@ def _build_recipe_messages(patient_flags: dict, usable: list, forbidden: list,
         "Patient Clinical Context:\n" + "\n".join(clinical_context) + "\n\n"
         "Allowed ingredients with gram ceilings (use exact names):\n" + "\n".join(ingredient_lines) + "\n\n"
         + ("DO NOT USE: " + ", ".join(forbidden) + "\n\n" if forbidden else "")
-        + ("Per-meal nutrient totals for the WHOLE recipe (sum over all ingredients):\n"
-           + "\n".join(f"- {n}: at most {v:g}" for n, v in meal_budget.items()) + "\n\n"
-           if meal_budget else "")
+
         + f"Available Equipment: {equipment}\nCuisine Preference: {cuisine}\n"
         f"Time Constraint: {time_limit}\n\n"
         + (f"Your previous attempt was rejected by an automatic check: {feedback}. "
@@ -702,16 +702,29 @@ def generate_recipe():
         nutrients = _nutrient_table([a["ingredient"] for a in allowed])
         vkw = dict(groups=groups, terms=terms, restrict_salt=restrict_salt,
                    meal_budget=meal_budget, nutrients=nutrients)
+        # The model is given per-ingredient maxima scaled so that using all of them together
+        # fits the meal budget; it then never has to do nutrient arithmetic. The verifier
+        # still checks the original ceilings AND the recipe totals, so any genuinely
+        # compliant recipe passes.
+        joint = {a["ingredient"]: a for a in
+                 recipe_verifier.joint_feasible_ceilings(allowed, meal_budget, nutrients)}
+        usable_prompt = [{**r, "max_grams": joint[r["ingredient"]]["max_grams"]} for r in usable
+                         if joint[r["ingredient"]]["max_grams"] >= 1.0]
 
         recipe, result, status, feedback, attempts = None, None, "template_fallback", "", 0
         last_issues = []
-        for attempts in range(1, RECIPE_MAX_ATTEMPTS + 1):
+        # no ingredient survives the joint scaling -> skip the model; the template decides
+        for attempts in range(1, (RECIPE_MAX_ATTEMPTS if usable_prompt else 0) + 1):
             completion = groq_client.chat.completions.create(
-                messages=_build_recipe_messages(flags, usable, avoid_names, equipment, cuisine,
+                messages=_build_recipe_messages(flags, usable_prompt, avoid_names, equipment, cuisine,
                                                 time_limit, clinical_warnings, feedback,
                                                 meal_budget),
                 model=RECIPE_LLM_MODEL,
-                max_tokens=900,
+                # gpt-oss is a reasoning model: hidden reasoning tokens count toward
+                # max_tokens. At 900 the reasoning could use the whole budget and return an
+                # empty recipe; "low" effort plus 3000 tokens leaves room for the answer.
+                max_tokens=RECIPE_MAX_TOKENS,
+                reasoning_effort=RECIPE_REASONING_EFFORT,
                 temperature=0.6 if attempts == 1 else 0.3,
             )
             candidate = completion.choices[0].message.content or ""
@@ -755,6 +768,8 @@ def generate_recipe():
                 "recipe_totals": result["totals"],
                 "meal_budget": meal_budget,
                 "meal_budget_share": MEAL_BUDGET_SHARE,
+                "recipe_ceilings": [{"ingredient": k, "max_grams": v["max_grams"]} for k, v in joint.items()],
+                "joint_scale_factor": next(iter(joint.values()))["scale_factor"] if joint else None,
                 "note": ("Verified: each listed quantity against its gram ceiling, and the "
                          "recipe's nutrient totals against the per-meal budget. Amounts implied "
                          "only in the cooking steps are not checked."),

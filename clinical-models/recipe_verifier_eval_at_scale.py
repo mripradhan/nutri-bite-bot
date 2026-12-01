@@ -76,7 +76,7 @@ class GroqShim:
         self.tokens_used = 0
 
     def _create(self, **kw):
-        body = {k: kw[k] for k in ("model", "messages", "max_tokens", "temperature") if k in kw}
+        body = {k: kw[k] for k in ("model", "messages", "max_tokens", "temperature", "reasoning_effort") if k in kw}
         for attempt in range(6):
             try:
                 r = requests.post(GROQ_URL, headers={"Authorization": f"Bearer {self.key}"}, json=body, timeout=(10, 90))
@@ -190,11 +190,14 @@ def run(args):
 
     # record every verifier call the route makes (attempt 1, 2, ..., then the template check)
     calls = []
+    rejected_drafts = []
     real_verify = deployed.recipe_verifier.verify_recipe
 
     def recording_verify(text, allowed, **kw):
         res = real_verify(text, allowed, **kw)
         recs = res["records"]
+        if not res["ok"] and getattr(args, "save_recipes", False):
+            rejected_drafts.append({"text": text[:4000], "issues": res["issues"][:12]})
         calls.append({"ok": res["ok"], "issues": [i["type"] for i in res["issues"]],
                       "n_quantities": sum(1 for r in recs if r["matched"]),
                       "n_over": sum(1 for r in recs if r["violated"])})
@@ -228,6 +231,7 @@ def run(args):
             if case["id"] in done:
                 continue
             calls.clear()
+            rejected_drafts.clear()
             groups = [GROUP_MAP[g] for g in case["exclusions"]]
             resp = http.post("/api/generate-recipe", json={
                 "patient": case["patient"], "ingredients": case["ingredients"], "allergies": groups,
@@ -255,7 +259,10 @@ def run(args):
                     rec["first_total_rejection"] = "recipe_total_over_budget" in first["issues"]
                     rec["rejected_issue_types_all_attempts"] = sorted({i for c in calls if not c["ok"] for i in c["issues"]})
                 if args.save_recipes:
-                    rec.update({"recipe": body["recipe"], "recipe_totals": tot, "meal_budget": mb,
+                    rec.update({"rejected_drafts": list(rejected_drafts),
+                                "recipe_ceilings": v.get("recipe_ceilings"),
+                                "joint_scale_factor": v.get("joint_scale_factor"),
+                                "recipe": body["recipe"], "recipe_totals": tot, "meal_budget": mb,
                                 "portions_used": [{k: r.get(k) for k in ("ingredient", "label", "max_grams")}
                                                   for r in body["portions_used"]]})
                 if args.audit and v["status"] != "template_fallback":

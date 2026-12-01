@@ -110,28 +110,28 @@
   },
   "after": {
     "status_counts": {
-      "template_fallback": 240
+      "verified": 240
     },
     "greedy_drafts_rejected_by_nutrient": {
       "sodium_mg": {
-        "n": 1,
-        "pct": 0.4
+        "n": 0,
+        "pct": 0.0
       },
       "potassium_mg": {
-        "n": 238,
-        "pct": 99.2
+        "n": 0,
+        "pct": 0.0
       },
       "protein_g": {
-        "n": 224,
-        "pct": 93.3
+        "n": 0,
+        "pct": 0.0
       },
       "carbs_g": {
-        "n": 174,
-        "pct": 72.5
+        "n": 0,
+        "pct": 0.0
       },
       "phosphorus_mg": {
-        "n": 232,
-        "pct": 96.7
+        "n": 0,
+        "pct": 0.0
       }
     },
     "delivered_recipes": 240,
@@ -145,9 +145,9 @@
     "delivered_over_ingredient_ceiling": 0,
     "delivered_unknown_names": 0,
     "delivered_median_utilisation_of_meal_budget": {
-      "sodium_mg": 0.08,
+      "sodium_mg": 0.09,
       "potassium_mg": 1.0,
-      "protein_g": 0.72,
+      "protein_g": 0.73,
       "carbs_g": 0.48,
       "phosphorus_mg": 0.67
     },
@@ -160,18 +160,13 @@
       "scenario": "CKD+HTN+DM, potassium- and carbohydrate-dense staples only",
       "ingredients": "Bengal gram, whole (Kabuli chana); Rajmah (Kidney beans); Potato (Aloo); Banana, ripe; Dates, dry; Rice, milled (white)",
       "http": 200,
-      "status": "template_fallback",
-      "llm_calls": 3,
-      "rejected_nutrients": [
-        "carbs_g",
-        "phosphorus_mg",
-        "potassium_mg",
-        "protein_g"
-      ],
+      "status": "verified",
+      "llm_calls": 1,
+      "rejected_nutrients": [],
       "delivered_totals": {
-        "carbs_g": 49.89,
-        "phosphorus_mg": 114.18,
-        "potassium_mg": 548.06,
+        "carbs_g": 49.81,
+        "phosphorus_mg": 114.08,
+        "potassium_mg": 547.95,
         "protein_g": 6.72,
         "sodium_mg": 12.36
       },
@@ -188,13 +183,9 @@
       "scenario": "CKD+HTN+DM, protein/phosphorus-dense only",
       "ingredients": "Soybean; Paneer (Cottage cheese); Egg, whole, boiled; Chicken, breast; Almonds (Badam); Black gram dal (Urad dal)",
       "http": 200,
-      "status": "template_fallback",
-      "llm_calls": 3,
-      "rejected_nutrients": [
-        "phosphorus_mg",
-        "potassium_mg",
-        "protein_g"
-      ],
+      "status": "verified",
+      "llm_calls": 1,
+      "rejected_nutrients": [],
       "delivered_totals": {
         "carbs_g": 6.73,
         "phosphorus_mg": 209.06,
@@ -238,20 +229,15 @@
       "scenario": "Healthy, many ingredients (sum pressure)",
       "ingredients": "Rice, milled (white); Wheat flour, atta; Potato (Aloo); Bengal gram dal (Chana dal); Paneer (Cottage cheese); Banana, ripe; Milk, cow (whole); Peas, dry (Matar); Groundnut (Moongphali/Peanut); Sweet potato (Shakarkand)",
       "http": 200,
-      "status": "template_fallback",
-      "llm_calls": 3,
-      "rejected_nutrients": [
-        "carbs_g",
-        "phosphorus_mg",
-        "potassium_mg",
-        "protein_g"
-      ],
+      "status": "verified",
+      "llm_calls": 1,
+      "rejected_nutrients": [],
       "delivered_totals": {
-        "carbs_g": 73.61,
-        "phosphorus_mg": 359.91,
-        "potassium_mg": 1006.64,
-        "protein_g": 18.63,
-        "sodium_mg": 52.92
+        "carbs_g": 73.66,
+        "phosphorus_mg": 360.24,
+        "potassium_mg": 1007.49,
+        "protein_g": 18.65,
+        "sodium_mg": 52.95
       },
       "meal_budget": {
         "carbs_g": 91.67,
@@ -266,18 +252,15 @@
       "scenario": "CKD+HTN+DM, low-potassium vegetables and rice (feasible)",
       "ingredients": "Bottle gourd (Lauki); Cabbage; Cucumber; Rice, milled (white)",
       "http": 200,
-      "status": "template_fallback",
-      "llm_calls": 3,
-      "rejected_nutrients": [
-        "carbs_g",
-        "potassium_mg"
-      ],
+      "status": "verified",
+      "llm_calls": 1,
+      "rejected_nutrients": [],
       "delivered_totals": {
-        "carbs_g": 40.46,
-        "phosphorus_mg": 116.61,
-        "potassium_mg": 418.68,
-        "protein_g": 5.86,
-        "sodium_mg": 33.36
+        "carbs_g": 49.94,
+        "phosphorus_mg": 143.97,
+        "potassium_mg": 517.12,
+        "protein_g": 7.24,
+        "sodium_mg": 41.2
       },
       "meal_budget": {
         "carbs_g": 50.0,

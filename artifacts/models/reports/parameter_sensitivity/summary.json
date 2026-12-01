@@ -1,0 +1,163 @@
+{
+  "part2_meal_share": {
+    "rows": [
+      {
+        "meal_budget_share": 0.25,
+        "pct_all_at_ceiling_over_meal_budget": 100.0,
+        "template_median_max_utilisation": 0.998,
+        "template_median_share_of_permitted_foods_kept": 1.0,
+        "n_infeasible_no_recipe": 0,
+        "n_cases": 240
+      },
+      {
+        "meal_budget_share": 0.333,
+        "pct_all_at_ceiling_over_meal_budget": 100.0,
+        "template_median_max_utilisation": 0.999,
+        "template_median_share_of_permitted_foods_kept": 1.0,
+        "n_infeasible_no_recipe": 0,
+        "n_cases": 240
+      },
+      {
+        "meal_budget_share": 0.4,
+        "pct_all_at_ceiling_over_meal_budget": 100.0,
+        "template_median_max_utilisation": 0.999,
+        "template_median_share_of_permitted_foods_kept": 1.0,
+        "n_infeasible_no_recipe": 0,
+        "n_cases": 240
+      }
+    ]
+  },
+  "part1_sigmoid": {
+    "n_test_admissions": 1000,
+    "n_ingredients": 101,
+    "rows": [
+      {
+        "setting": "default",
+        "L": 0.42,
+        "K": 1.6,
+        "s0": 1.0,
+        "f(0)": 0.349,
+        "f(1)": 0.21,
+        "f(2)": 0.071,
+        "tabnet_median_ratio_to_default": 1.0,
+        "tabnet_pct_within25_of_default": 100.0,
+        "tabnet_pct_label_changed_vs_default": 0.0,
+        "tabnet_pct_within25_of_oracle": 78.6,
+        "tabnet_pct_more_permissive": 20.2,
+        "rules_pct_within25_of_oracle": 50.6,
+        "rules_pct_more_restrictive": 40.6,
+        "tabnet_minus_rules_within25": 28.0,
+        "n_pairs_vs_oracle": 63569
+      },
+      {
+        "setting": "L x0.8",
+        "L": 0.336,
+        "K": 1.6,
+        "s0": 1.0,
+        "f(0)": 0.28,
+        "f(1)": 0.168,
+        "f(2)": 0.056,
+        "tabnet_median_ratio_to_default": 0.8,
+        "tabnet_pct_within25_of_default": 100.0,
+        "tabnet_pct_label_changed_vs_default": 11.7,
+        "tabnet_pct_within25_of_oracle": 78.0,
+        "tabnet_pct_more_permissive": 20.7,
+        "rules_pct_within25_of_oracle": 50.4,
+        "rules_pct_more_restrictive": 40.6,
+        "tabnet_minus_rules_within25": 27.6,
+        "n_pairs_vs_oracle": 67954
+      },
+      {
+        "setting": "L x1.2",
+        "L": 0.504,
+        "K": 1.6,
+        "s0": 1.0,
+        "f(0)": 0.419,
+        "f(1)": 0.252,
+        "f(2)": 0.085,
+        "tabnet_median_ratio_to_default": 1.2,
+        "tabnet_pct_within25_of_default": 100.0,
+        "tabnet_pct_label_changed_vs_default": 4.6,
+        "tabnet_pct_within25_of_oracle": 78.3,
+        "tabnet_pct_more_permissive": 20.5,
+        "rules_pct_within25_of_oracle": 50.6,
+        "rules_pct_more_restrictive": 40.3,
+        "tabnet_minus_rules_within25": 27.7,
+        "n_pairs_vs_oracle": 58642
+      },
+      {
+        "setting": "K x0.8",
+        "L": 0.42,
+        "K": 1.28,
+        "s0": 1.0,
+        "f(0)": 0.329,
+        "f(1)": 0.21,
+        "f(2)": 0.091,
+        "tabnet_median_ratio_to_default": 0.941,
+        "tabnet_pct_within25_of_default": 100.0,
+        "tabnet_pct_label_changed_vs_default": 3.5,
+        "tabnet_pct_within25_of_oracle": 80.8,
+        "tabnet_pct_more_permissive": 18.1,
+        "rules_pct_within25_of_oracle": 52.9,
+        "rules_pct_more_restrictive": 39.0,
+        "tabnet_minus_rules_within25": 27.9,
+        "n_pairs_vs_oracle": 63649
+      },
+      {
+        "setting": "K x1.2",
+        "L": 0.42,
+        "K": 1.92,
+        "s0": 1.0,
+        "f(0)": 0.366,
+        "f(1)": 0.21,
+        "f(2)": 0.054,
+        "tabnet_median_ratio_to_default": 1.049,
+        "tabnet_pct_within25_of_default": 100.0,
+        "tabnet_pct_label_changed_vs_default": 3.2,
+        "tabnet_pct_within25_of_oracle": 77.3,
+        "tabnet_pct_more_permissive": 21.6,
+        "rules_pct_within25_of_oracle": 49.2,
+        "rules_pct_more_restrictive": 41.3,
+        "tabnet_minus_rules_within25": 28.1,
+        "n_pairs_vs_oracle": 63646
+      },
+      {
+        "setting": "s0 x0.8",
+        "L": 0.42,
+        "K": 1.6,
+        "s0": 0.8,
+        "f(0)": 0.329,
+        "f(1)": 0.177,
+        "f(2)": 0.054,
+        "tabnet_median_ratio_to_default": 0.918,
+        "tabnet_pct_within25_of_default": 100.0,
+        "tabnet_pct_label_changed_vs_default": 6.0,
+        "tabnet_pct_within25_of_oracle": 76.9,
+        "tabnet_pct_more_permissive": 21.5,
+        "rules_pct_within25_of_oracle": 50.3,
+        "rules_pct_more_restrictive": 40.4,
+        "tabnet_minus_rules_within25": 26.6,
+        "n_pairs_vs_oracle": 66903
+      },
+      {
+        "setting": "s0 x1.2",
+        "L": 0.42,
+        "K": 1.6,
+        "s0": 1.2,
+        "f(0)": 0.366,
+        "f(1)": 0.243,
+        "f(2)": 0.091,
+        "tabnet_median_ratio_to_default": 1.064,
+        "tabnet_pct_within25_of_default": 76.1,
+        "tabnet_pct_label_changed_vs_default": 3.4,
+        "tabnet_pct_within25_of_oracle": 80.7,
+        "tabnet_pct_more_permissive": 18.6,
+        "rules_pct_within25_of_oracle": 51.6,
+        "rules_pct_more_restrictive": 40.0,
+        "tabnet_minus_rules_within25": 29.1,
+        "n_pairs_vs_oracle": 60646
+      }
+    ]
+  },
+  "caveat": "Sensitivity to design parameters, not validation: the oracle is the observed proxy outcome, not a clinical reference. Parameters were varied one at a time."
+}

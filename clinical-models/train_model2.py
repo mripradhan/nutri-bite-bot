@@ -1092,8 +1092,12 @@ class Model1Integration:
 
         # Add phosphorus sensitivity based on CKD status (rule-derived)
         has_ckd = patient_data.get("has_ckd", 0) == 1
-        egfr = patient_data.get("egfr", 90)
-        
+        # A missing eGFR (None / NaN) gives no eGFR-based escalation, matching the key-absent
+        # default and the offline analyses (ceiling_sensitivity.phosphorus_entry); before this,
+        # None raised a TypeError for patients without a CKD flag.
+        egfr = patient_data.get("egfr")
+        egfr = 90.0 if egfr is None or (isinstance(egfr, float) and np.isnan(egfr)) else float(egfr)
+
         if has_ckd or egfr < 30:
             results["phosphorus_sensitivity"] = {
                 "label": "high",

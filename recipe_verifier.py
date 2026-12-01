@@ -115,6 +115,28 @@ def check_totals(totals: Dict[str, float], meal_budget: Dict[str, float],
     return issues
 
 
+def joint_feasible_ceilings(allowed: List[dict], meal_budget: Dict[str, float],
+                            nutrients: Dict[str, Dict[str, float]]) -> List[dict]:
+    """
+    Per-ingredient maxima that are jointly feasible: every ceiling is multiplied by one common
+    factor (<= 1), the largest for which using EVERY ingredient at its scaled maximum keeps
+    every nutrient total within the per-meal budget; values are rounded DOWN to 0.1 g. A recipe
+    that respects these maxima therefore also respects the recipe-level totals, so the language
+    model only has to obey per-ingredient limits (which it does reliably) rather than do the
+    nutrient arithmetic itself. Proportional scaling is a design choice: one nutrient-dense
+    ingredient shrinks every ingredient's share.
+    """
+    full = {a["ingredient"]: float(a["max_grams"]) for a in allowed}
+    totals = recipe_totals(full, nutrients)
+    factor = 1.0
+    for n in TOTAL_NUTRIENTS:
+        if n in meal_budget and totals[n] > 0:
+            factor = min(factor, float(meal_budget[n]) / totals[n])
+    factor = max(factor, 0.0)
+    return [{**a, "max_grams": int(float(a["max_grams"]) * factor * 10) / 10, "scale_factor": round(factor, 4)}
+            for a in allowed]
+
+
 def verify_recipe(text: str, allowed: List[dict], *, groups=(), terms=(),
                   restrict_salt: bool = False,
                   meal_budget: Optional[Dict[str, float]] = None,

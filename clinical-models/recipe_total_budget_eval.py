@@ -15,8 +15,10 @@ Part A  BEFORE (per-ingredient ceilings only). For each case, the share of cases
         Also reported against the full daily budget.
 
 Part B  AFTER. Every case is sent through the unmodified /api/generate-recipe route with an
-        adversarial stand-in "model" that always writes every permitted ingredient at its
-        ceiling, so every draft must be caught by the recipe-level check. Records, per case:
+        adversarial stand-in "model" that always writes every permitted ingredient at the
+        maximum it is GIVEN in the prompt. Since the route now gives jointly feasible maxima
+        (recipe_verifier.joint_feasible_ceilings), such drafts should pass the recipe-level
+        check; any that do not are caught by it and regenerated / templated. Records, per case:
         draft rejections by nutrient, whether a (scaled) template was delivered or the case
         was declared infeasible (HTTP 422), and the nutrient totals of what was delivered,
         checked again by an independent re-computation here (not by the verifier).

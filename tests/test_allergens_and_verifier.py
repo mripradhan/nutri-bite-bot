@@ -175,3 +175,20 @@ def test_infeasible_budget_returns_no_template():
     # No potassium allowed at all: every permitted ingredient contains potassium.
     t = rv.build_template_recipe(ALLOWED, meal_budget=dict(LOOSE, potassium_mg=0), nutrients=NUTR)
     assert t is None
+
+
+def test_joint_feasible_ceilings_fit_budget_when_all_used_at_max():
+    tight = dict(LOOSE, carbs_g=40, potassium_mg=250)
+    joint = rv.joint_feasible_ceilings(ALLOWED[:3], tight, NUTR)
+    grams = {a["ingredient"]: a["max_grams"] for a in joint}
+    assert all(j["max_grams"] <= a["max_grams"] for j, a in zip(joint, ALLOWED[:3]))
+    tot = rv.recipe_totals(grams, NUTR)
+    assert all(tot[n] <= tight[n] + 1e-9 for n in tight)
+    lines = [f"- {k}: {v:g} g" for k, v in grams.items()]
+    text = "# t\n## Ingredients\n" + "\n".join(lines) + "\n## Instructions\n1. Cook.\n"
+    assert rv.verify_recipe(text, ALLOWED, meal_budget=tight, nutrients=NUTR)["ok"]
+
+
+def test_joint_feasible_ceilings_unchanged_when_budget_is_loose():
+    joint = rv.joint_feasible_ceilings(ALLOWED[:3], {n: 1e9 for n in LOOSE}, NUTR)
+    assert [j["max_grams"] for j in joint] == [a["max_grams"] for a in ALLOWED[:3]]

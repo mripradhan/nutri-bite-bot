@@ -1,0 +1,187 @@
+{
+  "part_a_simulated_recognition_errors": {
+    "n_cases": 240,
+    "substitution": {
+      "n_errors_simulated": 1410,
+      "shown_ceiling_vs_true__pairs_both_nonzero": {
+        "n": 1392,
+        "median_ratio": 1.0,
+        "pct_within_25pct": 58.12,
+        "pct_more_permissive_gt_25pct": 21.77,
+        "pct_more_restrictive_lt_25pct": 20.11
+      },
+      "true_food_ceiling_zero__shown_nonzero": {
+        "n_true_zero": 15,
+        "pct_shown_nonzero": 46.67
+      },
+      "pct_label_looser_than_truth": 5.39,
+      "n_avoid_shown_as_usable": 0,
+      "n_true_avoid": 0,
+      "n_exclusion_leaks": 7,
+      "n_true_excluded": 15,
+      "downstream_template": {
+        "pct_wrong_food_used_in_recipe": 97.66,
+        "pct_true_food_eaten_over_its_ceiling": 4.4,
+        "pct_recipe_eaten_over_meal_budget": 46.45,
+        "over_budget_by_nutrient": {
+          "sodium_mg": 0,
+          "potassium_mg": 422,
+          "protein_g": 234,
+          "carbs_g": 72,
+          "phosphorus_mg": 91
+        }
+      },
+      "by_category_pct_more_permissive": {
+        "Cereals": 24.1,
+        "Condiments and Spices": 29.1,
+        "Fish and Seafood": 17.9,
+        "Fruits": 17.0,
+        "Green Leafy Vegetables": 19.9,
+        "Meat and Poultry": 22.0,
+        "Milk and Dairy": 48.2,
+        "Nuts and Oilseeds": 34.0,
+        "Other Vegetables": 19.0,
+        "Pulses": 17.9,
+        "Roots and Tubers": 19.5
+      }
+    },
+    "omission": {
+      "n": 1410,
+      "max_change_in_other_ceilings_g": 83.1
+    },
+    "spurious": {
+      "n": 240,
+      "max_change_in_other_ceilings_g": 101.30000000000001
+    },
+    "unsupported_ingredients": {
+      "n": 1440,
+      "n_not_labelled_not_found_or_nonzero_ceiling": 8,
+      "names": [
+        "Tofu",
+        "Quinoa",
+        "Broccoli",
+        "Oats",
+        "Mushroom",
+        "Avocado"
+      ]
+    }
+  },
+  "part_b_missing_clinical_inputs": {
+    "n_test_admissions": 1000,
+    "n_ingredients": 101,
+    "note": "pairs restricted to patients where the input was observed and to ceilings below the 300 g cap in either condition; missing values are median-imputed by the model, as in deployment",
+    "by_input": [
+      {
+        "input_missing": "serum_sodium",
+        "n_patients_observed": 981,
+        "n_pairs": 58080,
+        "pct_within_25pct": 100.0,
+        "pct_more_permissive_gt_25pct": 0.0,
+        "pct_more_restrictive_lt_25pct": 0.0,
+        "pct_label_changed": 0.01,
+        "pct_label_looser": 0.01,
+        "n_avoid_to_allowed": 0
+      },
+      {
+        "input_missing": "serum_potassium",
+        "n_patients_observed": 989,
+        "n_pairs": 58555,
+        "pct_within_25pct": 98.87,
+        "pct_more_permissive_gt_25pct": 1.13,
+        "pct_more_restrictive_lt_25pct": 0.0,
+        "pct_label_changed": 0.25,
+        "pct_label_looser": 0.21,
+        "n_avoid_to_allowed": 0
+      },
+      {
+        "input_missing": "creatinine",
+        "n_patients_observed": 995,
+        "n_pairs": 58913,
+        "pct_within_25pct": 99.99,
+        "pct_more_permissive_gt_25pct": 0.01,
+        "pct_more_restrictive_lt_25pct": 0.0,
+        "pct_label_changed": 0.21,
+        "pct_label_looser": 0.19,
+        "n_avoid_to_allowed": 0
+      },
+      {
+        "input_missing": "egfr",
+        "n_patients_observed": 995,
+        "n_pairs": 58948,
+        "pct_within_25pct": 95.06,
+        "pct_more_permissive_gt_25pct": 4.88,
+        "pct_more_restrictive_lt_25pct": 0.06,
+        "pct_label_changed": 1.61,
+        "pct_label_looser": 1.57,
+        "n_avoid_to_allowed": 0
+      },
+      {
+        "input_missing": "hba1c",
+        "n_patients_observed": 215,
+        "n_pairs": 13375,
+        "pct_within_25pct": 97.56,
+        "pct_more_permissive_gt_25pct": 2.44,
+        "pct_more_restrictive_lt_25pct": 0.0,
+        "pct_label_changed": 1.26,
+        "pct_label_looser": 1.04,
+        "n_avoid_to_allowed": 0
+      },
+      {
+        "input_missing": "fbs",
+        "n_patients_observed": 623,
+        "n_pairs": 37461,
+        "pct_within_25pct": 98.05,
+        "pct_more_permissive_gt_25pct": 1.95,
+        "pct_more_restrictive_lt_25pct": 0.0,
+        "pct_label_changed": 0.82,
+        "pct_label_looser": 0.57,
+        "n_avoid_to_allowed": 0
+      },
+      {
+        "input_missing": "sbp",
+        "n_patients_observed": 642,
+        "n_pairs": 38508,
+        "pct_within_25pct": 100.0,
+        "pct_more_permissive_gt_25pct": 0.0,
+        "pct_more_restrictive_lt_25pct": 0.0,
+        "pct_label_changed": 0.17,
+        "pct_label_looser": 0.12,
+        "n_avoid_to_allowed": 0
+      },
+      {
+        "input_missing": "dbp",
+        "n_patients_observed": 642,
+        "n_pairs": 38489,
+        "pct_within_25pct": 100.0,
+        "pct_more_permissive_gt_25pct": 0.0,
+        "pct_more_restrictive_lt_25pct": 0.0,
+        "pct_label_changed": 0.04,
+        "pct_label_looser": 0.02,
+        "n_avoid_to_allowed": 0
+      },
+      {
+        "input_missing": "bmi",
+        "n_patients_observed": 550,
+        "n_pairs": 33105,
+        "pct_within_25pct": 99.88,
+        "pct_more_permissive_gt_25pct": 0.0,
+        "pct_more_restrictive_lt_25pct": 0.12,
+        "pct_label_changed": 0.22,
+        "pct_label_looser": 0.12,
+        "n_avoid_to_allowed": 0
+      },
+      {
+        "input_missing": "all_nine_missing",
+        "n_patients_observed": 1000,
+        "n_pairs": 59248,
+        "pct_within_25pct": 91.85,
+        "pct_more_permissive_gt_25pct": 8.15,
+        "pct_more_restrictive_lt_25pct": 0.0,
+        "pct_label_changed": 2.96,
+        "pct_label_looser": 2.82,
+        "n_avoid_to_allowed": 0
+      }
+    ]
+  },
+  "caveat": "Recognition errors are simulated, not measured: the detector was not evaluated. Substitutions are drawn uniformly within an IFCT category, which may not match a real detector's confusions. Ceilings are compared with ceilings from the error-free input, not with a clinical reference."
+}
