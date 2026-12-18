@@ -76,6 +76,7 @@ def tabnet_table(manifest: dict) -> tuple[str, dict]:
               "batch / virtual batch": f"{cfg['batch_size']} / {cfg['virtual_batch_size']}",
               "max epochs / patience": f"{cfg['max_epochs']} / {cfg['patience']}",
               "early-stop metric": "balanced accuracy, CV fold 0",
+              "configuration selected by": "mean macro-F1 on CV fold 0 (tuning grid)",
               "class balance": "inverse-frequency sampler" if cfg["class_balance"] else "none",
               "seed": cfg["seed"]}
     # lambda_sparse and other library defaults live in each target's model_params.json
