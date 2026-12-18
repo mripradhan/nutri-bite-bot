@@ -1,0 +1,49 @@
+{
+  "tabnet": {},
+  "xgboost": {
+    "carb_sensitivity": {
+      "max_depth": 10,
+      "learning_rate": 0.014417162953770645,
+      "min_child_weight": 1.805401942273893,
+      "subsample": 0.752163476791359,
+      "colsample_bytree": 0.57362050998303,
+      "reg_lambda": 0.0023157072326106657,
+      "reg_alpha": 0.01268690829076327,
+      "class_balance": true,
+      "n_estimators": 2000
+    },
+    "potassium_sensitivity": {
+      "max_depth": 9,
+      "learning_rate": 0.013215708973201212,
+      "min_child_weight": 1.9585303863551473,
+      "subsample": 0.6940803785660465,
+      "colsample_bytree": 0.5871584561585635,
+      "reg_lambda": 9.203789904718555,
+      "reg_alpha": 0.14262842673643739,
+      "class_balance": true,
+      "n_estimators": 2000
+    },
+    "protein_restriction": {
+      "max_depth": 10,
+      "learning_rate": 0.0113721694404651,
+      "min_child_weight": 2.103135977100084,
+      "subsample": 0.5882698523997374,
+      "colsample_bytree": 0.80977728001822,
+      "reg_lambda": 0.009548925218058236,
+      "reg_alpha": 0.33828453073441717,
+      "class_balance": true,
+      "n_estimators": 2000
+    },
+    "sodium_sensitivity": {
+      "max_depth": 10,
+      "learning_rate": 0.014221527986264687,
+      "min_child_weight": 2.199687466542651,
+      "subsample": 0.8412083643203503,
+      "colsample_bytree": 0.6306590571614771,
+      "reg_lambda": 0.1504262375235558,
+      "reg_alpha": 0.03689399907924032,
+      "class_balance": true,
+      "n_estimators": 2000
+    }
+  }
+}
