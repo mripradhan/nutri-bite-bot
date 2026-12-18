@@ -1,0 +1,38 @@
+{
+  "_about": "Upper limits on the share of held-out patients (percent) whose ICE curve of the calibrated expected severity moves against the required direction, per model report (monotonicity_check.py). Set at the rate measured on 2026-12-18 plus 2 percentage points, so tests/test_monotonicity.py fails if a retrain makes monotonicity worse. Lower a limit when a model improves; add a label for every new report (e.g. the *_tuned models).",
+  "max_pct_patients_with_violation": {
+    "deployed_tabnet_legacy": {
+      "sodium_sensitivity/sbp": 26,
+      "sodium_sensitivity/dbp": 80,
+      "potassium_sensitivity/serum_potassium": 15,
+      "potassium_sensitivity/creatinine": 70,
+      "potassium_sensitivity/egfr": 18,
+      "protein_restriction/creatinine": 79,
+      "protein_restriction/egfr": 94,
+      "carb_sensitivity/hba1c": 18,
+      "carb_sensitivity/fbs": 25
+    },
+    "r4_tabnet": {
+      "sodium_sensitivity/sbp": 51,
+      "sodium_sensitivity/dbp": 87,
+      "potassium_sensitivity/serum_potassium": 46,
+      "potassium_sensitivity/creatinine": 62,
+      "potassium_sensitivity/egfr": 16,
+      "protein_restriction/creatinine": 67,
+      "protein_restriction/egfr": 100.0,
+      "carb_sensitivity/hba1c": 24,
+      "carb_sensitivity/fbs": 26
+    },
+    "r4_xgboost": {
+      "sodium_sensitivity/sbp": 9,
+      "sodium_sensitivity/dbp": 100.0,
+      "potassium_sensitivity/serum_potassium": 100.0,
+      "potassium_sensitivity/creatinine": 96,
+      "potassium_sensitivity/egfr": 100.0,
+      "protein_restriction/creatinine": 100.0,
+      "protein_restriction/egfr": 100.0,
+      "carb_sensitivity/hba1c": 82,
+      "carb_sensitivity/fbs": 100.0
+    }
+  }
+}

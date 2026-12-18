@@ -119,11 +119,24 @@ def main():
 
     df = load_frames(args.tag)
     train_df = df[df.split == "train"].reset_index(drop=True)  # test set is never loaded here
-    manifest = json.loads((args.model_dir.resolve() / "manifest.json").read_text())["config"]
+    full_manifest = json.loads((args.model_dir.resolve() / "manifest.json").read_text())
+    manifest = full_manifest["config"]
     cfg = ClinicalModelConfig(tag=args.tag, device=args.device,
                               **{k: v for k, v in manifest.items() if k not in ("tag",)})
     if args.targets:
         cfg.targets = tuple(args.targets)
+    # revision 4: tuned models carry one configuration per target (train_r4_models.py); older
+    # manifests have none, and then the shared config is used for every target as before
+    by_target = full_manifest.get("config_by_target")
+    cfgs = None
+    if by_target:
+        cfgs = {}
+        for t in cfg.targets:
+            c = ClinicalModelConfig(tag=args.tag, device=args.device,
+                                    **{k: v for k, v in by_target[t].items() if k not in ("tag",)})
+            c.targets = (t,)
+            cfgs[t] = c
+        print("Using per-target configurations from manifest config_by_target")
     print(f"Using deployed config from {args.model_dir.resolve()}/manifest.json: "
           f"batch_size={cfg.batch_size}, virtual_batch_size={cfg.virtual_batch_size}, lr={cfg.lr}")
 
@@ -134,7 +147,11 @@ def main():
     t0 = time.time()
     for r, fold, tr, va in repeated_folds(train_df, args.n_repeats, args.n_folds):
         tf0 = time.time()
-        rows.extend(run_fold(tr, va, cfg, r, fold))
+        if cfgs is None:
+            rows.extend(run_fold(tr, va, cfg, r, fold))
+        else:
+            for t in cfg.targets:
+                rows.extend(run_fold(tr, va, cfgs[t], r, fold))
         print(f"  repeat {r} fold {fold}: train {len(tr):,} val {len(va):,} ({time.time() - tf0:.0f}s, "
               f"elapsed {(time.time() - t0) / 60:.1f}min)")
 
@@ -145,6 +162,7 @@ def main():
 
     summary = {"n_repeats": args.n_repeats, "n_folds": args.n_folds, "targets": list(cfg.targets),
               "n_fits": args.n_repeats * args.n_folds, "config": cfg.summary(),
+              **({"config_by_target": {t: c.summary() for t, c in cfgs.items()}} if cfgs else {}),
               "per_target": summarize(results)}
     (out_dir / "repeated_cv_summary.json").write_text(json.dumps(summary, indent=2))
 

@@ -43,6 +43,9 @@ db_activity.txt
 !artifacts/models/reports/*.csv
 !artifacts/models/reports/evaluation/*.csv
 !artifacts/models/reports/robustness/*.csv
+# revision 4: aggregate HPO trial tables, fold scores, statistics and monotonicity reports
+!artifacts/models/reports/hpo/*.csv
+!artifacts/models/reports/monotonicity/*.csv
 # adherence rows are from synthetic profiles, not MIMIC patients, so they are shareable
 !artifacts/models/reports/recipe_adherence/*.csv
 !artifacts/models/reports/usecase_table.tex

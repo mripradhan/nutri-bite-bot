@@ -56,10 +56,17 @@ BINARY = {"sex_male", "has_htn", "has_dm", "has_ckd"}
 SEV = np.array([0.0, 1.0, 2.0])
 
 
-def fit_xgb(df):
-    params = json.loads((OUT / "gbm_params.json").read_text())["params"]["xgb_raw"]
+def fit_xgb(df, xgb_configs: Path | None = None):
+    """Default: the revision-3 Table 6 configuration. With xgb_configs (revision 4, hpo_search.py
+    best_configs.json): per-target tuned parameters, per-target constraints, native monotone constraints."""
     train_df = df[(df.split == "train") & (df.cv_fold != 0)]
     val_df = df[(df.split == "train") & (df.cv_fold == 0)]
+    if xgb_configs is not None:
+        from train_r4_models import fit_xgboost_per_target
+
+        configs = json.loads(Path(xgb_configs).read_text()).get("xgboost", {})
+        return fit_xgboost_per_target(train_df, val_df, configs)[0]
+    params = json.loads((OUT / "gbm_params.json").read_text())["params"]["xgb_raw"]
     return GBMStratifier("xgb_raw", params).fit(train_df, val_df)
 
 
@@ -275,6 +282,8 @@ def main():
     ap.add_argument("--n-attr", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--skip-ceilings", action="store_true")
+    ap.add_argument("--xgb-configs", type=Path,
+                    help="revision 4: hpo_search.py best_configs.json (tuned per-target XGBoost, per-target constraints)")
     args = ap.parse_args()
     from train_model2 import PortionControlModel
     with contextlib.redirect_stdout(io.StringIO()):
@@ -282,9 +291,11 @@ def main():
     predictor = engine.model1.predictor
     df = load_frames("v3.1")
     t0 = time.time()
-    gbm = fit_xgb(df)
+    gbm = fit_xgb(df, args.xgb_configs)
     print(f"xgb fitted ({time.time() - t0:.0f}s), best iterations {gbm.best_iter}")
-    res = {"xgboost_variant": "xgb_raw (Table 6 configuration)", "best_iterations": gbm.best_iter}
+    res = {"xgboost_variant": ("xgb_raw (Table 6 configuration)" if args.xgb_configs is None else
+                               f"xgb_raw, tuned per target ({args.xgb_configs.name}), per-target native monotone constraints"),
+           "best_iterations": gbm.best_iter}
     res["attribution"] = attribution(predictor, gbm, df, args.n_attr, args.seed)
     print(json.dumps(res["attribution"], indent=1))
     res["latency"] = latency(predictor, gbm, df)

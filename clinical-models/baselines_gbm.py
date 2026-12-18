@@ -59,15 +59,38 @@ DEFAULT_PARAMS = {"learning_rate": 0.05, "max_depth": 5, "min_child_weight": 10,
 TUNE_GRID = [{"max_depth": d, "learning_rate": lr, "min_child_weight": mcw}
              for d, lr, mcw in itertools.product((3, 5, 7), (0.05,), (10, 50))]
 EARLY_STOP = 30
+GBM_OPTS: dict = {}  # revision-4 GBMStratifier options set from the CLI; empty = revision-3 behaviour
 
 
 class GBMStratifier:
     """One XGBoost classifier per target; mirrors ClinicalRiskStratifier's preprocessing and calibration."""
 
-    def __init__(self, variant: str, params: dict, seed: int = 42, targets=TARGETS, n_jobs: int = -1):
+    def __init__(self, variant: str, params: dict, seed: int = 42, targets=TARGETS, n_jobs: int = -1,
+                 constraint_set: str = "legacy", native_monotone: bool = False, class_balance: bool = True,
+                 device: str = "cpu"):
+        """Defaults reproduce the revision-3 baseline exactly. Revision 4 options:
+        constraint_set   'legacy' (one shared direction vector) or 'per_target' (config/monotonic_constraints.json);
+                         used by the xgb_matched isotonic transform and by native_monotone
+        native_monotone  pass XGBoost's own monotone_constraints (per class score; see monotonicity_check.py
+                         for what this does and does not guarantee for the expected severity)
+        class_balance    inverse-frequency sample weights (False: unweighted, prior correction is then identity)
+        device           'cpu' or 'cuda'"""
         assert variant in VARIANTS
+        assert constraint_set in ("legacy", "per_target"), constraint_set
         self.variant, self.params, self.seed, self.targets, self.n_jobs = variant, params, seed, tuple(targets), n_jobs
+        self.constraint_set, self.native_monotone, self.class_balance, self.device = (
+            constraint_set, native_monotone, class_balance, device)
         self.models, self.mono, self.class_prior, self.best_iter = {}, {}, {}, {}
+
+    def constraints(self, target):
+        return build_monotonic_constraints(list(FEATURES), target if self.constraint_set == "per_target" else None)
+
+    def xgb_monotone(self, target):
+        """Direction of each model INPUT column. xgb_raw inputs are scaled raw features (direction as in the table);
+        xgb_matched inputs of constrained features are isotonic fits of the outcome, which rise with risk
+        whatever the raw direction, so every constrained column becomes +1."""
+        c = self.constraints(target)
+        return tuple(abs(v) for v in c) if self.variant == "xgb_matched" else tuple(c)
 
     def _base(self, df):
         return self.scaler.transform(self.imputer.transform(df[list(FEATURES)]))
@@ -80,27 +103,32 @@ class GBMStratifier:
         assert not set(train_df.subject_id) & set(val_df.subject_id), "patient overlap between train and validation"
         self.imputer = SimpleImputer(strategy="median").fit(train_df[list(FEATURES)])
         self.scaler = StandardScaler().fit(self.imputer.transform(train_df[list(FEATURES)]))
-        constraints = build_monotonic_constraints(list(FEATURES))
         for target in self.targets:
             tr, va = train_df[train_df[target].notna()], val_df[val_df[target].notna()]
             y = tr[target].astype(int).to_numpy()
             y_val = va[target].astype(int).to_numpy()
-            self.mono[target] = MonotonicFeatureTransformer(list(FEATURES), constraints).fit(self._base(tr), y)
+            self.mono[target] = MonotonicFeatureTransformer(list(FEATURES), self.constraints(target)).fit(self._base(tr), y)
 
             # inverse-frequency weights -> balanced training, same idea as TabNet's sampler; the
             # calibration factor is derived exactly as in ClinicalRiskStratifier.fit
             counts = np.bincount(y, minlength=3).astype(float)
-            w = (1.0 / counts)[y] * len(y) / 3
-            w_val = (1.0 / np.bincount(y_val, minlength=3).clip(1))[y_val]
+            if self.class_balance:
+                w = (1.0 / counts)[y] * len(y) / 3
+                w_val = (1.0 / np.bincount(y_val, minlength=3).clip(1))[y_val]
+            else:
+                w, w_val = np.ones(len(y)), np.ones(len(y_val))
             true_prior = counts / counts.sum()
             effective = np.bincount(y, weights=w, minlength=3)
             effective = effective / effective.sum()
             factor = np.divide(true_prior, effective, out=np.zeros(3), where=effective > 0)
             self.class_prior[target] = factor / factor.sum()
 
+            extra = {"monotone_constraints": self.xgb_monotone(target)} if self.native_monotone else {}
+            if self.device != "cpu":
+                extra["device"] = self.device
             model = XGBClassifier(objective="multi:softprob", num_class=3, tree_method="hist",
                                   eval_metric="mlogloss", early_stopping_rounds=EARLY_STOP,
-                                  random_state=self.seed, n_jobs=self.n_jobs, **self.params)
+                                  random_state=self.seed, n_jobs=self.n_jobs, **extra, **self.params)
             model.fit(self._x(tr, target), y, sample_weight=w,
                       eval_set=[(self._x(va, target), y_val)], sample_weight_eval_set=[w_val], verbose=False)
             self.models[target] = model
@@ -109,6 +137,38 @@ class GBMStratifier:
 
     def decision(self, df, target):
         return self.models[target].predict_proba(self._x(df, target))
+
+    def save(self, model_dir: Path, manifest: dict, check_df: pd.DataFrame) -> None:
+        """Write the portable artifact set (model1_artifacts layout, backend 'xgboost'), reload it
+        with XGBoostPredictor and check it reproduces in-memory predictions. xgb_raw only: the
+        deployed predictor applies the isotonic maps of preprocessing.json, which xgb_raw does not use."""
+        from model1_artifacts import ARTIFACT_SCHEMA_VERSION, XGBoostPredictor, save_xgboost
+
+        if self.variant != "xgb_raw":
+            raise ValueError("only the xgb_raw variant is deployable")
+        model_dir = Path(model_dir)
+        model_dir.mkdir(parents=True, exist_ok=True)
+        prep = {"feature_names": list(FEATURES),
+                "imputer_median": self.imputer.statistics_.tolist(),
+                "scaler_mean": self.scaler.mean_.tolist(),
+                "scaler_scale": self.scaler.scale_.tolist(),
+                "monotonic": {t: {} for t in self.targets},  # no input transform for xgb_raw
+                "class_prior": {t: p.tolist() for t, p in self.class_prior.items()}}
+        (model_dir / "preprocessing.json").write_text(json.dumps(prep))
+        for target, model in self.models.items():
+            save_xgboost(model, model_dir, target)
+        manifest = {**manifest, "schema_version": ARTIFACT_SCHEMA_VERSION, "backend": "xgboost"}
+        (model_dir / "manifest.json").write_text(json.dumps(manifest, indent=2, default=str))
+
+        predictor = XGBoostPredictor(model_dir)
+        sample = check_df.sample(n=min(500, len(check_df)), random_state=0)
+        X = sample[predictor.feature_names].to_numpy(dtype=float)
+        for target in self.targets:
+            want = self.decision(sample, target)
+            got = predictor.predict_proba_matrix(X, target)
+            if not np.allclose(want, got, atol=1e-4):
+                raise RuntimeError(f"Saved XGBoost artifacts do not reproduce in-memory predictions for {target}")
+        print(f"  ✓ XGBoost artifacts written to {model_dir} and verified against in-memory predictions")
 
     def evaluate(self, df):
         y_true, y_pred, y_proba = {}, {}, {}
@@ -128,7 +188,7 @@ def tune(train_df, val_df, variant, targets):
     rows = []
     for g in TUNE_GRID:
         params = {**DEFAULT_PARAMS, **g}
-        strat = GBMStratifier(variant, params, targets=targets).fit(train_df, val_df)
+        strat = GBMStratifier(variant, params, targets=targets, **GBM_OPTS).fit(train_df, val_df)
         y_true, y_pred, y_proba = strat.evaluate(val_df)
         f1 = float(np.mean([metrics(y_true[t], y_pred[t], y_proba[t])["f1_macro"] for t in targets]))
         rows.append({**g, "mean_f1_macro": f1})
@@ -179,7 +239,7 @@ def run_test(args, params_by_variant):
     fitted = {}
     for v in VARIANTS:
         t0 = time.time()
-        fitted[v] = GBMStratifier(v, params_by_variant[v], targets=args.targets).fit(train_df, val_df)
+        fitted[v] = GBMStratifier(v, params_by_variant[v], targets=args.targets, **GBM_OPTS).fit(train_df, val_df)
         print(f"fit {v} ({time.time() - t0:.0f}s), best iterations {fitted[v].best_iter}")
 
     summary = {"params": params_by_variant, "n_boot": args.n_boot, "targets": {}}
@@ -224,7 +284,7 @@ def run_cv(args, params_by_variant):
     rows, t0 = [], time.time()
     for r, fold, tr, va in repeated_folds(train_df, args.n_repeats, args.n_folds):
         for v in VARIANTS:
-            strat = GBMStratifier(v, params_by_variant[v], targets=args.targets).fit(tr, va)
+            strat = GBMStratifier(v, params_by_variant[v], targets=args.targets, **GBM_OPTS).fit(tr, va)
             y_true, y_pred, y_proba = strat.evaluate(va)
             for t in args.targets:
                 rows.append({"repeat": r, "fold": fold, "target": t, "arm": v, "n": int(len(y_true[t])),
@@ -275,7 +335,12 @@ def main():
     ap.add_argument("--n-folds", type=int, default=5)
     ap.add_argument("--tune", action="store_true", help="select params on CV fold 0 and write gbm_params.json")
     ap.add_argument("--params", type=Path, default=OUT_DIR / "gbm_params.json")
+    ap.add_argument("--constraints", choices=["legacy", "per_target"], default="legacy",
+                    help="revision 4: monotonic direction table (xgb_matched transform / native constraints)")
+    ap.add_argument("--native-monotone", action="store_true", help="revision 4: XGBoost monotone_constraints")
+    ap.add_argument("--device", default="cpu", help="XGBoost device (cpu / cuda)")
     args = ap.parse_args()
+    GBM_OPTS.update(constraint_set=args.constraints, native_monotone=args.native_monotone, device=args.device)
 
     params = {v: DEFAULT_PARAMS for v in VARIANTS}
     if args.tune:

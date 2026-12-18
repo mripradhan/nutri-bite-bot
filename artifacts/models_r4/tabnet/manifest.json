@@ -1,0 +1,304 @@
+{
+  "created_utc": "2026-12-18T17:14:31+00:00",
+  "git": {
+    "commit": "d29a666e6e61cd8d838291327940ccc0ec247ed0",
+    "clinical_models_dirty": true
+  },
+  "data": {
+    "source": "MIMIC-IV v3.1 (PhysioNet credentialed access)",
+    "cohort_content_sha256": "5fc64aafbf57e55a022f84a3af4ff5be4e815d9743568a127c048d2aebe4a783",
+    "split_content_sha256": "fed818f8004c580bd48fe662619ac910f6cba2994453c204380a06118d45afc7",
+    "n_train_admissions": 238418,
+    "n_val_admissions": 59205,
+    "n_test_admissions": 74663,
+    "label_definitions": {
+      "baseline_window_hours": 24,
+      "min_los_hours_for_inpatient_outcomes": 48,
+      "hba1c_lookback_days": 90,
+      "omr_lookback_days": 365,
+      "followup_bp_window_days": [
+        30,
+        365
+      ],
+      "fbs": "first morning (04:00-07:59) plasma glucose within the baseline window; fasting proxy",
+      "egfr": "CKD-EPI 2021 race-free creatinine equation",
+      "potassium_sensitivity": "max serum K after baseline: <=5.0 low, 5.1-5.5 moderate, >5.5 high",
+      "protein_restriction": "KDIGO AKI vs baseline creatinine: stage1 moderate, stage2+ high",
+      "carb_sensitivity": "max glucose after baseline: <=180 low, 181-250 moderate, >250 high",
+      "sodium_sensitivity": "mean outpatient SBP 30-365 d post-discharge: <=140 low, 141-160 moderate, >160 high",
+      "plausible_ranges": {
+        "sodium": [
+          100,
+          180
+        ],
+        "potassium": [
+          1.5,
+          10
+        ],
+        "creatinine": [
+          0.1,
+          25
+        ],
+        "glucose": [
+          20,
+          2000
+        ],
+        "hba1c": [
+          3,
+          20
+        ],
+        "sbp": [
+          50,
+          300
+        ],
+        "dbp": [
+          20,
+          200
+        ],
+        "bmi": [
+          10,
+          80
+        ]
+      },
+      "small_cell_suppression": "counts below 10 reported as '<10'"
+    },
+    "eligibility": {
+      "n_admissions_before": 545848,
+      "n_excluded_no_baseline_chemistry": 173562
+    }
+  },
+  "features": [
+    "age",
+    "sex_male",
+    "has_htn",
+    "has_dm",
+    "has_ckd",
+    "serum_sodium",
+    "serum_potassium",
+    "creatinine",
+    "egfr",
+    "hba1c",
+    "fbs",
+    "sbp",
+    "dbp",
+    "bmi"
+  ],
+  "targets": [
+    "sodium_sensitivity",
+    "potassium_sensitivity",
+    "protein_restriction",
+    "carb_sensitivity"
+  ],
+  "revision": 4,
+  "trained_on_device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "backend": "tabnet",
+  "config": {
+    "tag": "v3.1",
+    "seed": 42,
+    "n_d": 16,
+    "n_a": 16,
+    "n_steps": 5,
+    "gamma": 1.3,
+    "mask_type": "sparsemax",
+    "weight_decay": 1e-05,
+    "lr": 0.02,
+    "batch_size": 4096,
+    "virtual_batch_size": 256,
+    "max_epochs": 100,
+    "patience": 10,
+    "class_balance": true,
+    "india_weights": false,
+    "synthetic": false,
+    "lambda_sparse": 0.001,
+    "monotonic": true,
+    "step_size": 50,
+    "scheduler_gamma": 0.9,
+    "constraint_set": "per_target"
+  },
+  "config_by_target": {
+    "sodium_sensitivity": {
+      "tag": "v3.1",
+      "seed": 42,
+      "n_d": 16,
+      "n_a": 16,
+      "n_steps": 5,
+      "gamma": 1.3,
+      "mask_type": "sparsemax",
+      "weight_decay": 1e-05,
+      "lr": 0.02,
+      "batch_size": 4096,
+      "virtual_batch_size": 256,
+      "max_epochs": 100,
+      "patience": 10,
+      "class_balance": true,
+      "india_weights": false,
+      "synthetic": false,
+      "lambda_sparse": 0.001,
+      "monotonic": true,
+      "step_size": 50,
+      "scheduler_gamma": 0.9,
+      "constraint_set": "per_target"
+    },
+    "potassium_sensitivity": {
+      "tag": "v3.1",
+      "seed": 42,
+      "n_d": 16,
+      "n_a": 16,
+      "n_steps": 5,
+      "gamma": 1.3,
+      "mask_type": "sparsemax",
+      "weight_decay": 1e-05,
+      "lr": 0.02,
+      "batch_size": 4096,
+      "virtual_batch_size": 256,
+      "max_epochs": 100,
+      "patience": 10,
+      "class_balance": true,
+      "india_weights": false,
+      "synthetic": false,
+      "lambda_sparse": 0.001,
+      "monotonic": true,
+      "step_size": 50,
+      "scheduler_gamma": 0.9,
+      "constraint_set": "per_target"
+    },
+    "protein_restriction": {
+      "tag": "v3.1",
+      "seed": 42,
+      "n_d": 16,
+      "n_a": 16,
+      "n_steps": 5,
+      "gamma": 1.3,
+      "mask_type": "sparsemax",
+      "weight_decay": 1e-05,
+      "lr": 0.02,
+      "batch_size": 4096,
+      "virtual_batch_size": 256,
+      "max_epochs": 100,
+      "patience": 10,
+      "class_balance": true,
+      "india_weights": false,
+      "synthetic": false,
+      "lambda_sparse": 0.001,
+      "monotonic": true,
+      "step_size": 50,
+      "scheduler_gamma": 0.9,
+      "constraint_set": "per_target"
+    },
+    "carb_sensitivity": {
+      "tag": "v3.1",
+      "seed": 42,
+      "n_d": 16,
+      "n_a": 16,
+      "n_steps": 5,
+      "gamma": 1.3,
+      "mask_type": "sparsemax",
+      "weight_decay": 1e-05,
+      "lr": 0.02,
+      "batch_size": 4096,
+      "virtual_batch_size": 256,
+      "max_epochs": 100,
+      "patience": 10,
+      "class_balance": true,
+      "india_weights": false,
+      "synthetic": false,
+      "lambda_sparse": 0.001,
+      "monotonic": true,
+      "step_size": 50,
+      "scheduler_gamma": 0.9,
+      "constraint_set": "per_target"
+    }
+  },
+  "training": {
+    "sodium_sensitivity": {
+      "n_train_real": 129540,
+      "n_train_synthetic": 0,
+      "n_val": 32322,
+      "best_epoch": 24,
+      "best_val_balanced_accuracy": 0.5202621635355437,
+      "fit_seconds": 173.1
+    },
+    "potassium_sensitivity": {
+      "n_train_real": 158576,
+      "n_train_synthetic": 0,
+      "n_val": 39098,
+      "best_epoch": 18,
+      "best_val_balanced_accuracy": 0.4840473131446014,
+      "fit_seconds": 237.6
+    },
+    "protein_restriction": {
+      "n_train_real": 158120,
+      "n_train_synthetic": 0,
+      "n_val": 39018,
+      "best_epoch": 39,
+      "best_val_balanced_accuracy": 0.4935904156142614,
+      "fit_seconds": 429.2
+    },
+    "carb_sensitivity": {
+      "n_train_real": 157677,
+      "n_train_synthetic": 0,
+      "n_val": 38877,
+      "best_epoch": 21,
+      "best_val_balanced_accuracy": 0.5382542928836103,
+      "fit_seconds": 275.5
+    }
+  },
+  "metrics": {
+    "validation_fold0": {
+      "sodium_sensitivity": {
+        "n": 32322,
+        "accuracy": 0.5538951797537282,
+        "balanced_accuracy": 0.5202621635355437,
+        "precision_macro": 0.42091442080681557,
+        "recall_macro": 0.5202621635355437,
+        "f1_macro": 0.3903145795174266,
+        "f1_weighted": 0.6272299947861049,
+        "cohen_kappa": 0.1763930244109736,
+        "quadratic_kappa": 0.20777225413656786,
+        "auroc_ovr_macro": 0.749275971064904,
+        "log_loss": 0.5383732031244237
+      },
+      "potassium_sensitivity": {
+        "n": 39098,
+        "accuracy": 0.6356846897539516,
+        "balanced_accuracy": 0.4840473131446014,
+        "precision_macro": 0.41565121338248795,
+        "recall_macro": 0.4840473131446014,
+        "f1_macro": 0.412525213352178,
+        "f1_weighted": 0.698451077429892,
+        "cohen_kappa": 0.1663417724496552,
+        "quadratic_kappa": 0.2438894989710234,
+        "auroc_ovr_macro": 0.7274629907612784,
+        "log_loss": 0.46951728816882127
+      },
+      "protein_restriction": {
+        "n": 39018,
+        "accuracy": 0.5426469834435389,
+        "balanced_accuracy": 0.4935904156142614,
+        "precision_macro": 0.4173651225033432,
+        "recall_macro": 0.4935904156142614,
+        "f1_macro": 0.390133811471169,
+        "f1_weighted": 0.6161665724197374,
+        "cohen_kappa": 0.15485984259556385,
+        "quadratic_kappa": 0.08765318463616745,
+        "auroc_ovr_macro": 0.6852586816153446,
+        "log_loss": 0.5257603291108421
+      },
+      "carb_sensitivity": {
+        "n": 38877,
+        "accuracy": 0.6782930781696118,
+        "balanced_accuracy": 0.5382542928836103,
+        "precision_macro": 0.49508814493440617,
+        "recall_macro": 0.5382542928836103,
+        "f1_macro": 0.5078085476955516,
+        "f1_weighted": 0.7027606405684764,
+        "cohen_kappa": 0.3166706660789441,
+        "quadratic_kappa": 0.44049056096708594,
+        "auroc_ovr_macro": 0.7755244739719863,
+        "log_loss": 0.6090165212849663
+      }
+    },
+    "test": null
+  },
+  "schema_version": 3
+}

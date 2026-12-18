@@ -9,6 +9,11 @@ Layout (artifacts/models/):
                                         training class priors (for calibration)
     tabnet/<target>/model_params.json   TabNet architecture
     tabnet/<target>/network.pt          TabNet weights
+    xgboost/<target>/model.json         XGBoost booster (only when manifest "backend" is "xgboost")
+
+manifest.json may carry "backend": "tabnet" (the default when absent) or "xgboost" (revision 4,
+model-agnostic risk estimator). load_predictor() returns the matching predictor; both expose the
+same predict / predict_proba_matrix interface, so the portion engine does not depend on the backend.
 
 No joblib/sklearn objects are stored, so loading does not depend on the
 sklearn version. Every file is required: a missing artifact is an error.
@@ -83,8 +88,28 @@ def apply_monotonic(X: np.ndarray, feature_names: List[str], maps: Dict[str, Dic
     return X
 
 
+def artifact_backend(model_dir: Path) -> str:
+    """'tabnet' or 'xgboost' as recorded in model_dir/manifest.json (absent = 'tabnet', revisions 1-3)."""
+    manifest_path = Path(model_dir) / "manifest.json"
+    if not manifest_path.exists():
+        raise FileNotFoundError(f"Missing Model 1 artifact: {manifest_path}")
+    return json.loads(manifest_path.read_text()).get("backend", "tabnet")
+
+
+def load_predictor(model_dir: Path) -> "Model1Predictor":
+    """Predictor for whichever backend model_dir holds."""
+    backend = artifact_backend(model_dir)
+    if backend == "tabnet":
+        return Model1Predictor(model_dir)
+    if backend == "xgboost":
+        return XGBoostPredictor(model_dir)
+    raise ValueError(f"Unknown Model 1 backend {backend!r} in {model_dir}/manifest.json")
+
+
 class Model1Predictor:
     """Loads a complete Model 1 artifact set and produces per-target risk outputs."""
+
+    backend = "tabnet"
 
     def __init__(self, model_dir: Path):
         self.model_dir = Path(model_dir)
@@ -106,7 +131,23 @@ class Model1Predictor:
         missing = [t for t in TARGETS if t not in self.monotonic or t not in self.class_prior]
         if missing:
             raise ValueError(f"preprocessing.json is incomplete for: {missing}")
-        self.models = {t: load_tabnet(self.model_dir, t) for t in TARGETS}
+        found = self.manifest.get("backend", "tabnet")
+        if found != self.backend:
+            raise ValueError(f"{self.model_dir} holds a {found!r} model; use model1_artifacts.load_predictor()")
+        self.models = {t: self._load_model(t) for t in TARGETS}
+
+    # -- backend-specific parts (overridden by XGBoostPredictor) --------------------------------
+    def _load_model(self, target: str):
+        return load_tabnet(self.model_dir, target)
+
+    def _decision(self, X: np.ndarray, target: str) -> np.ndarray:
+        """Class scores in the 3-class layout for model-input rows X (float32)."""
+        return full_proba(self.models[target], X)
+
+    def _attribution(self, X: np.ndarray, target: str, pred: int) -> np.ndarray:
+        """Non-negative per-feature attribution for the single row X (TabNet: attention mask)."""
+        explain, _ = self.models[target].explain(X)
+        return explain[0]
 
     def predict_proba_matrix(self, X_raw: np.ndarray, target: str, calibrated: bool = False) -> np.ndarray:
         """Batch class probabilities for raw feature rows (columns in self.feature_names order, NaN = missing).
@@ -114,7 +155,7 @@ class Model1Predictor:
         calibrated=True: prior-corrected outcome probabilities."""
         X = np.where(np.isnan(X_raw), self.medians, X_raw)
         X = apply_monotonic((X - self.mean) / self.scale, self.feature_names, self.monotonic[target])
-        proba = full_proba(self.models[target], X.astype(np.float32))
+        proba = self._decision(X.astype(np.float32), target)
         return prior_correct(proba, self.class_prior[target]) if calibrated else proba
 
     def _scaled(self, patient: Dict[str, Any]) -> np.ndarray:
@@ -133,14 +174,13 @@ class Model1Predictor:
         """
         base = self._scaled(patient)
         out = {}
-        for target, model in self.models.items():
+        for target in self.models:
             X = apply_monotonic(base, self.feature_names, self.monotonic[target]).astype(np.float32)
-            decision = full_proba(model, X)[0]
+            decision = self._decision(X, target)[0]
             decision = decision / decision.sum()
             calibrated = prior_correct(decision, self.class_prior[target])
             pred = int(np.argmax(decision))
-            explain, _ = model.explain(X)
-            attr = explain[0]
+            attr = self._attribution(X, target, pred)
             attr = attr / attr.sum() if attr.sum() > 0 else np.zeros_like(attr)
             ranked = sorted(zip(self.feature_names, attr), key=lambda kv: kv[1], reverse=True)[:5]
             out[target] = {
@@ -152,3 +192,56 @@ class Model1Predictor:
                 "feature_attribution": {f: round(float(w), 4) for f, w in ranked},
             }
         return out
+
+
+# ── XGBoost backend (revision 4) ─────────────────────────────────────────────────────────────
+def _xgboost_dir(model_dir: Path, target: str) -> Path:
+    return Path(model_dir) / "xgboost" / target
+
+
+def save_xgboost(model, model_dir: Path, target: str) -> None:
+    out = _xgboost_dir(model_dir, target)
+    out.mkdir(parents=True, exist_ok=True)
+    booster = model.get_booster()
+    # XGBClassifier.predict_proba uses only the trees up to the early-stopping best iteration; a raw
+    # Booster uses every tree. Keep exactly the trees the fitted model predicts with.
+    best = getattr(model, "best_iteration", None)
+    if best is not None:
+        booster = booster[: best + 1]
+    booster.save_model(str(out / "model.json"))
+
+
+def load_xgboost(model_dir: Path, target: str):
+    import xgboost as xgb  # imported lazily: only needed when the xgboost backend is deployed
+
+    path = _xgboost_dir(model_dir, target) / "model.json"
+    if not path.exists():
+        raise FileNotFoundError(f"Missing Model 1 artifact: {path}")
+    booster = xgb.Booster()
+    booster.load_model(str(path))
+    booster.set_param({"nthread": 1, "device": "cpu"})
+    return booster
+
+
+class XGBoostPredictor(Model1Predictor):
+    """Same artifact layout and outputs as the TabNet predictor; per-patient attribution is
+    TreeSHAP |contribution| to the predicted class (XGBoost's built-in pred_contribs)."""
+
+    backend = "xgboost"
+
+    def _load_model(self, target: str):
+        return load_xgboost(self.model_dir, target)
+
+    def _decision(self, X: np.ndarray, target: str) -> np.ndarray:
+        import xgboost as xgb
+
+        proba = self.models[target].predict(xgb.DMatrix(X))
+        return np.asarray(proba, dtype=float).reshape(len(X), len(LABELS))
+
+    def _attribution(self, X: np.ndarray, target: str, pred: int) -> np.ndarray:
+        import xgboost as xgb
+
+        contribs = self.models[target].predict(xgb.DMatrix(X),
+                                               pred_contribs=True)
+        contribs = np.asarray(contribs).reshape(len(X), len(LABELS), len(self.feature_names) + 1)
+        return np.abs(contribs[0, pred, :-1])  # drop the bias column

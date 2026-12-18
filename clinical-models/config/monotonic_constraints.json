@@ -1,0 +1,58 @@
+{
+  "_about": "Per-target monotonic constraints (Revision 4, Reviewer 2 comment 2a). +1: a higher value of the feature may only raise the predicted risk of THIS target's outcome; -1: may only lower it; 0: unconstrained. A 0 is used wherever the physiology is ambiguous or indirect for the outcome the target actually measures (see 'outcome'). Read by train_model1.build_monotonic_constraints(features, target). The pre-revision-4 behaviour (one shared direction vector for all four targets, Supp. Table S4 of revision 3) is kept as constraint_set='legacy' so earlier artifacts still reproduce.",
+  "status": "DRAFT - pending clinician co-author review (clinician slot 1). Citations are the guideline/source the rationale rests on; the clinician confirms or replaces each one before the table is final.",
+  "targets": {
+    "sodium_sensitivity": {
+      "outcome": "mean outpatient SBP 30-365 d after discharge (<=140 / 141-160 / >160 mmHg)",
+      "constraints": {"sbp": 1, "dbp": 1},
+      "rationale": {
+        "sbp": "Baseline systolic pressure is the strongest predictor of later systolic pressure (tracking of blood pressure). Source: 2017 ACC/AHA High Blood Pressure Guideline.",
+        "dbp": "Diastolic pressure tracks with systolic pressure and later hypertension. Source: 2017 ACC/AHA High Blood Pressure Guideline.",
+        "serum_sodium": "0: plasma sodium reflects water balance, not sodium intake or salt sensitivity; no monotone relation to later SBP.",
+        "bmi": "0: obesity is associated with hypertension, but the relation to follow-up SBP in an inpatient cohort is confounded (weight loss in acute illness); left unconstrained.",
+        "creatinine": "0: indirect (CKD raises BP) and confounded by antihypertensive treatment.",
+        "egfr": "0: as creatinine."
+      }
+    },
+    "potassium_sensitivity": {
+      "outcome": "max serum K after the 24 h baseline window (<=5.0 / 5.1-5.5 / >5.5 mmol/L)",
+      "constraints": {"serum_potassium": 1, "creatinine": 1, "egfr": -1},
+      "rationale": {
+        "serum_potassium": "A higher baseline potassium leaves less margin before hyperkalaemia. Source: KDIGO 2024 CKD guideline (potassium management).",
+        "creatinine": "Reduced renal excretion of potassium is the main cause of hyperkalaemia; creatinine rises as GFR falls. Source: KDIGO 2024 CKD guideline.",
+        "egfr": "Lower GFR means lower potassium excretion. Source: KDIGO 2024 CKD guideline.",
+        "bmi": "0: no established monotone relation to hyperkalaemia.",
+        "serum_sodium": "0: no established monotone relation to hyperkalaemia.",
+        "hba1c": "0: hyperglycaemia can shift potassium out of cells, but the relation is not monotone in HbA1c and is confounded by insulin treatment.",
+        "fbs": "0: as hba1c."
+      }
+    },
+    "protein_restriction": {
+      "outcome": "KDIGO AKI stage vs baseline creatinine (none / stage 1 / stage 2+)",
+      "constraints": {"creatinine": 1, "egfr": -1},
+      "rationale": {
+        "creatinine": "Pre-existing reduced kidney function is the main susceptibility factor for AKI. Source: KDIGO 2012 Clinical Practice Guideline for Acute Kidney Injury (risk assessment).",
+        "egfr": "Lower baseline eGFR (CKD) increases AKI risk. Source: KDIGO 2012 AKI guideline.",
+        "serum_potassium": "0: a marker, not a cause, of reduced kidney function; the direction is already carried by creatinine/eGFR.",
+        "bmi": "0: obesity is reported as an AKI risk factor in some settings but not consistently; left unconstrained.",
+        "sbp": "0: both hypotension and hypertension are AKI risk factors (U-shaped), so no monotone direction.",
+        "dbp": "0: as sbp."
+      }
+    },
+    "carb_sensitivity": {
+      "outcome": "max glucose after the 24 h baseline window (<=180 / 181-250 / >250 mg/dL)",
+      "constraints": {"hba1c": 1, "fbs": 1},
+      "rationale": {
+        "hba1c": "HbA1c measures prior glycaemic control and predicts later hyperglycaemia. Source: ADA Standards of Care in Diabetes 2024, Section 2 (diagnosis) and Section 16 (hospital care).",
+        "fbs": "Fasting glucose predicts later glucose. Source: ADA Standards of Care in Diabetes 2024, Section 2.",
+        "bmi": "0: insulin resistance rises with BMI, but in-hospital hyperglycaemia is driven mainly by diabetes status, treatment and acute illness; left unconstrained.",
+        "serum_sodium": "0: no established monotone relation (hyperglycaemia lowers measured sodium, the reverse direction)."
+      }
+    }
+  },
+  "legacy": {
+    "_about": "Revision 1-3 behaviour: one direction vector applied to every target (Supp. Table S4, revision 3).",
+    "constraints": {"creatinine": 1, "serum_potassium": 1, "hba1c": 1, "fbs": 1, "sbp": 1, "dbp": 1, "bmi": 1,
+                    "serum_sodium": 1, "egfr": -1}
+  }
+}

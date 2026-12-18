@@ -82,6 +82,9 @@ class ClinicalModelConfig:
     weight_decay: float = 1e-5
     lambda_sparse: float = 1e-3   # pytorch-tabnet default; attention-mask sparsity penalty
     monotonic: bool = True        # per-target isotonic input transform (False = identity)
+    # which direction table the isotonic transform uses: "legacy" = one shared vector for all
+    # targets (revisions 1-3, the deployed model); "per_target" = config/monotonic_constraints.json
+    constraint_set: str = "legacy"
     step_size: int = 50           # StepLR: epochs between lr decays (deployed model stops at ~21-27 epochs)
     scheduler_gamma: float = 0.9
 
@@ -119,7 +122,8 @@ class ClinicalModelConfig:
     def summary(self) -> Dict[str, Any]:
         keys = ["tag", "seed", "n_d", "n_a", "n_steps", "gamma", "mask_type", "weight_decay", "lr",
                 "batch_size", "virtual_batch_size", "max_epochs", "patience", "class_balance",
-                "india_weights", "synthetic", "lambda_sparse", "monotonic", "step_size", "scheduler_gamma"]
+                "india_weights", "synthetic", "lambda_sparse", "monotonic", "step_size", "scheduler_gamma",
+                "constraint_set"]
         return {k: getattr(self, k) for k in keys}
 
 
@@ -524,12 +528,31 @@ class LabelGenerator:
 # Monotonic Constraints
 # ===============================
 
-def build_monotonic_constraints(features: List[str]) -> List[int]:
+CONSTRAINTS_PATH = Path(__file__).resolve().parent / "config" / "monotonic_constraints.json"
+CONSTRAINT_SETS = ("legacy", "per_target")
+
+
+def load_constraint_table(path: Path = CONSTRAINTS_PATH) -> Dict[str, Dict[str, int]]:
+    """target -> {feature: +1/-1} from config/monotonic_constraints.json (features not listed are 0)."""
+    table = json.loads(Path(path).read_text(encoding="utf-8"))
+    return {t: dict(v["constraints"]) for t, v in table["targets"].items()}
+
+
+def build_monotonic_constraints(features: List[str], target: Optional[str] = None) -> List[int]:
     """
-    +1 : higher value => higher dietary restriction risk
+    +1 : higher value => higher risk of this target's outcome
     -1 : higher value => lower risk
      0 : no constraint
+
+    target=None returns the legacy (revision 1-3) vector shared by every target, unchanged,
+    so earlier artifacts and analyses reproduce exactly. With a target, the per-target
+    physiology-justified directions in config/monotonic_constraints.json are used (revision 4).
     """
+    if target is not None:
+        table = load_constraint_table()
+        if target not in table:
+            raise KeyError(f"no monotonic constraints defined for target {target!r}")
+        return [int(table[target].get(f, 0)) for f in features]
     constraints = []
     for f in features:
         f_lower = f.lower()
@@ -1077,8 +1100,14 @@ class ClinicalRiskStratifier:
         # Shared preprocessing, fitted on real training rows only
         self.imputer = SimpleImputer(strategy="median").fit(train_df[list(FEATURES)])
         self.scaler = StandardScaler().fit(self.imputer.transform(train_df[list(FEATURES)]))
-        constraints = (build_monotonic_constraints(list(FEATURES)) if cfg.monotonic
-                       else [0] * len(FEATURES))  # all-zero constraints -> identity transform
+        if cfg.constraint_set not in CONSTRAINT_SETS:
+            raise ValueError(f"constraint_set must be one of {CONSTRAINT_SETS}, got {cfg.constraint_set!r}")
+
+        def constraints_for(target: str) -> List[int]:
+            if not cfg.monotonic:
+                return [0] * len(FEATURES)  # all-zero constraints -> identity transform
+            return build_monotonic_constraints(list(FEATURES),
+                                               target if cfg.constraint_set == "per_target" else None)
 
         india_w = cohort_data.india_weights(train_df) if cfg.india_weights else None
         synth = cohort_data.synthesize(train_df, seed=cfg.seed) if cfg.synthetic else None
@@ -1090,7 +1119,7 @@ class ClinicalRiskStratifier:
             X_real = self._base(tr)
             y_real = tr[target].astype(int).to_numpy()
 
-            mono = MonotonicFeatureTransformer(list(FEATURES), constraints).fit(X_real, y_real)
+            mono = MonotonicFeatureTransformer(list(FEATURES), constraints_for(target)).fit(X_real, y_real)
             self.mono[target] = mono
 
             X, y = X_real, y_real
@@ -1298,6 +1327,8 @@ def main():
     ap.add_argument("--scheduler-gamma", type=float)
     ap.add_argument("--seed", type=int)
     ap.add_argument("--no-monotonic", action="store_true", help="skip the isotonic input transform")
+    ap.add_argument("--constraints", choices=CONSTRAINT_SETS, default="legacy",
+                    help="monotonic direction table: legacy (revisions 1-3, deployed) or per_target (revision 4)")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--targets", nargs="+", choices=TARGETS)
     ap.add_argument("--model-dir", type=Path, help="artifact output dir (use a separate dir for ablations)")
@@ -1307,6 +1338,7 @@ def main():
                               india_weights=args.india_weights, class_balance=not args.no_class_balance)
     if args.no_monotonic:
         cfg.monotonic = False
+    cfg.constraint_set = args.constraints
     for name in ("lr", "batch_size", "virtual_batch_size", "max_epochs", "patience", "n_d", "n_a", "n_steps",
                  "gamma", "lambda_sparse", "step_size", "scheduler_gamma", "seed"):
         if getattr(args, name) is not None:

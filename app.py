@@ -22,6 +22,7 @@ import re
 import sys
 import base64
 import tempfile
+from pathlib import Path
 import requests as http_requests
 from difflib import get_close_matches
 
@@ -49,13 +50,27 @@ sys.path.insert(0, os.path.join(BASE_DIR, "clinical-models"))
 from model1_artifacts import TARGETS  # noqa: E402
 import allergens  # noqa: E402
 import recipe_verifier  # noqa: E402
-from train_model2 import PortionControlModel  # noqa: E402
+from train_model2 import Model2Config, PortionControlModel  # noqa: E402
+
+# ── pluggable risk estimator (Revision 4) ─────────────────────────
+# RISK_MODEL=tabnet|xgboost picks the backend; RISK_MODEL_DIR overrides where its artifacts
+# live. With neither set, the deployed TabNet in artifacts/models is served, exactly as before.
+RISK_MODEL = os.getenv("RISK_MODEL", "tabnet").strip().lower()
+_DEFAULT_RISK_DIRS = {
+    "tabnet": MODEL_DIR,
+    "xgboost": os.path.join(BASE_DIR, "artifacts", "models_r4", "xgboost"),
+}
+if RISK_MODEL not in _DEFAULT_RISK_DIRS:
+    raise RuntimeError(f"RISK_MODEL must be one of {sorted(_DEFAULT_RISK_DIRS)}, got {RISK_MODEL!r}")
+RISK_MODEL_DIR = os.path.abspath(os.getenv("RISK_MODEL_DIR") or _DEFAULT_RISK_DIRS[RISK_MODEL])
 
 # Model 2 (portion engine) owns the Model 1 predictor, so both endpoints and the
 # research code share one implementation. Requests use it statelessly (use_ledger=False).
-print("Loading Model 1 + Model 2 (portion engine) …")
-ENGINE = PortionControlModel()
+print(f"Loading Model 1 ({RISK_MODEL} from {RISK_MODEL_DIR}) + Model 2 (portion engine) …")
+ENGINE = PortionControlModel(Model2Config(model1_dir=Path(RISK_MODEL_DIR)))
 PREDICTOR = ENGINE.model1.predictor
+if PREDICTOR.backend != RISK_MODEL:
+    raise RuntimeError(f"RISK_MODEL={RISK_MODEL} but {RISK_MODEL_DIR} holds a {PREDICTOR.backend} model")
 TARGET_NAMES = list(TARGETS)
 FEATURE_NAMES = PREDICTOR.feature_names
 MODEL_MANIFEST = PREDICTOR.manifest
@@ -360,7 +375,7 @@ def model_info():
         "models": {
             target: {
                 "display_name": RISK_DESCRIPTIONS[target]["name"],
-                "type": "TabNetClassifier",
+                "type": "TabNetClassifier" if RISK_MODEL == "tabnet" else "XGBClassifier",
                 "classes": ["low", "moderate", "high"],
                 "features_used": list(FEATURE_NAMES),
                 "test_metrics": test.get(target),
@@ -379,8 +394,11 @@ def model_info():
         "data_source": MODEL_MANIFEST["data"]["source"],
         "feature_count": len(FEATURE_NAMES),
         "feature_names": list(FEATURE_NAMES),
-        "preprocessing": ["median imputation", "z-score scaling", "per-target isotonic monotonic transform"],
-        "model_backend": "TabNet (pytorch_tabnet), one model per target",
+        "preprocessing": (["median imputation", "z-score scaling", "per-target isotonic monotonic transform"]
+                          if RISK_MODEL == "tabnet" else
+                          ["median imputation", "z-score scaling", "native XGBoost monotone constraints"]),
+        "model_backend": ("TabNet (pytorch_tabnet), one model per target" if RISK_MODEL == "tabnet"
+                          else "XGBoost, one model per target"),
         "targets_note": "Targets are retrospective outcome-risk proxies, not measured dietary responses.",
         "disclaimer": DISCLAIMER,
     })

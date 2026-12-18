@@ -14,3 +14,11 @@ pyarrow         # parquet cohort/split files
 scipy           # Gaussian-copula synthetic rows (cohort_data.py)
 matplotlib      # confusion matrices, reliability and threshold-stability plots
 seaborn         # confusion-matrix heatmaps
+
+# Revision 4 (model comparison): equal-budget hyperparameter search and the XGBoost backend
+optuna==5.1.0
+xgboost==3.2.0
+# GPU training: requirements.txt installs the CPU build of torch. For the laptop GPU (CUDA 13 driver) replace it
+# with the same version's CUDA build, e.g.
+#   pip install --force-reinstall --no-deps https://download-r2.pytorch.org/whl/cu130/torch-2.12.0%2Bcu130-cp311-cp311-win_amd64.whl
+# (old pip versions crash streaming this ~1.9 GB wheel; download it with curl first and install the local file)

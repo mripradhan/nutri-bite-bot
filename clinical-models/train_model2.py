@@ -25,7 +25,7 @@ import warnings
 
 warnings.filterwarnings('ignore')
 
-from model1_artifacts import Model1Predictor
+from model1_artifacts import Model1Predictor, load_predictor
 from allergen_filter import AllergenFilter, ExclusionSet
 
 
@@ -995,7 +995,8 @@ class Model1Integration:
     def _load_models(self):
         """Load the complete Model1 artifact set; any missing artifact is an error."""
         try:
-            self.predictor = Model1Predictor(self.model_dir)
+            # backend (tabnet / xgboost) is read from the artifact manifest; TabNet when absent
+            self.predictor = load_predictor(self.model_dir)
             self.models = self.predictor.models
             self.feature_names = self.predictor.feature_names
             print(f"\u2713 Loaded Model1 components from {self.model_dir}")
