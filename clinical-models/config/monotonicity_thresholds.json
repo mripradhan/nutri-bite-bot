@@ -1,5 +1,5 @@
 {
-  "_about": "Upper limits on the share of held-out patients (percent) whose ICE curve of the calibrated expected severity moves against the required direction, per model report (monotonicity_check.py). Set at the rate measured on 2026-12-18 plus 2 percentage points, so tests/test_monotonicity.py fails if a retrain makes monotonicity worse. Lower a limit when a model improves; add a label for every new report (e.g. the *_tuned models).",
+  "_about": "Upper limits on the share of held-out patients (percent) whose ICE curve of the calibrated expected severity moves against the required direction, per model report (monotonicity_check.py). Set at the rate measured on 2026-12-18 plus 2 percentage points, so tests/test_monotonicity.py fails if a retrain makes monotonicity worse. Lower a limit when a model improves; add a label for every new report (e.g. the *_tuned models). r4_xgboost is the ordinal formulation, monotone by construction: its limit is exactly 0.",
   "max_pct_patients_with_violation": {
     "deployed_tabnet_legacy": {
       "sodium_sensitivity/sbp": 26,
@@ -24,15 +24,15 @@
       "carb_sensitivity/fbs": 26
     },
     "r4_xgboost": {
-      "sodium_sensitivity/sbp": 9,
-      "sodium_sensitivity/dbp": 100.0,
-      "potassium_sensitivity/serum_potassium": 100.0,
-      "potassium_sensitivity/creatinine": 96,
-      "potassium_sensitivity/egfr": 100.0,
-      "protein_restriction/creatinine": 100.0,
-      "protein_restriction/egfr": 100.0,
-      "carb_sensitivity/hba1c": 82,
-      "carb_sensitivity/fbs": 100.0
+      "sodium_sensitivity/sbp": 0.0,
+      "sodium_sensitivity/dbp": 0.0,
+      "potassium_sensitivity/serum_potassium": 0.0,
+      "potassium_sensitivity/creatinine": 0.0,
+      "potassium_sensitivity/egfr": 0.0,
+      "protein_restriction/creatinine": 0.0,
+      "protein_restriction/egfr": 0.0,
+      "carb_sensitivity/hba1c": 0.0,
+      "carb_sensitivity/fbs": 0.0
     }
   }
 }

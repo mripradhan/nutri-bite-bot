@@ -10,7 +10,8 @@ early stopping on CV fold 0, held-out test scored only with --evaluate-test.
 
 Configurations
   default      TabNet: the deployed configuration (artifacts/models/manifest.json "config");
-               XGBoost: the revision-3 tuned xgb_raw parameters (reports/evaluation/gbm_params.json).
+               XGBoost: the revision-3 tuned xgb_raw parameters (reports/evaluation/gbm_params.json),
+               in the ordinal formulation (two binary monotone models per target; see baselines_gbm).
                Constraint set per_target (config/monotonic_constraints.json); XGBoost also gets
                native monotone_constraints.
   --configs F  JSON {"tabnet": {target: {...}}, "xgboost": {target: {...}}} with per-target
@@ -121,7 +122,7 @@ def train_tabnet(df, configs: dict, constraint_set: str, out_dir: Path, tag: str
 
 # ── XGBoost ────────────────────────────────────────────────────────────────────────────────────
 def fit_xgboost_per_target(train_df, val_df, configs: dict, constraint_set: str = "per_target",
-                           native_monotone: bool = True, device: str = "cpu", seed: int = 42):
+                           native_monotone: bool = True, device: str = "cpu", seed: int = 42, ordinal: bool = True):
     """One xgb_raw GBMStratifier per target with its own parameters, merged into one object
     (imputer/scaler are fitted on the same training rows, so they are identical across targets)."""
     merged, params_by_target, info = None, {}, {}
@@ -131,24 +132,25 @@ def fit_xgboost_per_target(train_df, val_df, configs: dict, constraint_set: str 
         params_by_target[target] = {**params, "class_balance": class_balance}
         t0 = time.time()
         strat = GBMStratifier("xgb_raw", params, seed=seed, targets=[target], constraint_set=constraint_set,
-                              native_monotone=native_monotone, class_balance=class_balance, device=device).fit(
+                              native_monotone=native_monotone, class_balance=class_balance, device=device,
+                              ordinal=ordinal).fit(
             train_df, val_df)
         info[target] = {"best_iteration": strat.best_iter[target], "fit_seconds": round(time.time() - t0, 1)}
         print(f"[xgboost] {target}: best iteration {info[target]['best_iteration']} ({info[target]['fit_seconds']}s)")
         if merged is None:
             merged = strat
         else:
-            for attr in ("models", "mono", "class_prior", "best_iter"):
+            for attr in ("models", "mono", "class_prior", "best_iter", "ordinal_shift"):
                 getattr(merged, attr)[target] = getattr(strat, attr)[target]
     merged.targets = tuple(TARGETS)
     return merged, params_by_target, info
 
 
 def train_xgboost(df, configs: dict, constraint_set: str, out_dir: Path, tag: str, evaluate_test: bool,
-                  native_monotone: bool, device: str, seed: int):
+                  native_monotone: bool, device: str, seed: int, ordinal: bool = True):
     train_df, val_df, test_df = splits(df)
     merged, params_by_target, info = fit_xgboost_per_target(train_df, val_df, configs, constraint_set,
-                                                            native_monotone, device, seed)
+                                                            native_monotone, device, seed, ordinal)
 
     def score(part):
         y_true, y_pred, y_proba = merged.evaluate(part)
@@ -157,7 +159,8 @@ def train_xgboost(df, configs: dict, constraint_set: str, out_dir: Path, tag: st
 
     manifest = {**base_manifest(df, train_df, val_df, test_df, tag),
                 "config": {"variant": "xgb_raw", "constraint_set": constraint_set,
-                           "native_monotone": native_monotone, "seed": seed},
+                           "native_monotone": native_monotone, "seed": seed,
+                           "formulation": "ordinal" if ordinal else "multiclass"},
                 "config_by_target": params_by_target, "training": info,
                 "metrics": {"validation_fold0": score(val_df), "test": score(test_df) if evaluate_test else None}}
     merged.save(out_dir, manifest, check_df=val_df)
@@ -173,6 +176,8 @@ def main():
     ap.add_argument("--out-root", type=Path, default=OUT_ROOT)
     ap.add_argument("--name-suffix", default="", help="output dirs are <out-root>/tabnet<suffix>, xgboost<suffix>")
     ap.add_argument("--no-native-monotone", action="store_true", help="XGBoost without monotone_constraints")
+    ap.add_argument("--xgb-multiclass", action="store_true",
+                    help="XGBoost as one 3-class softmax model (revision 3) instead of the ordinal pair; NOT monotone")
     ap.add_argument("--xgb-device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--evaluate-test", action="store_true", help="score the held-out test set once")
@@ -192,7 +197,7 @@ def main():
     if args.backend in ("xgboost", "both"):
         val, test = train_xgboost(df, configs.get("xgboost", {}), args.constraints,
                                   out_root / f"xgboost{args.name_suffix}", args.tag, args.evaluate_test,
-                                  not args.no_native_monotone, args.xgb_device, args.seed)
+                                  not args.no_native_monotone, args.xgb_device, args.seed, not args.xgb_multiclass)
         summary["xgboost"] = {"validation_fold0": val, "test": test}
 
     print("\nValidation (CV fold 0) macro-F1:")

@@ -55,7 +55,7 @@ def fit_score(arm: str, params: dict, target: str, tr, va, tag: str, xgb_device:
         cb = bool(p.pop("class_balance", True))
         p.pop("constraint_set", None)
         strat = GBMStratifier("xgb_raw", p, targets=[target], constraint_set="per_target", native_monotone=True,
-                              class_balance=cb, device=xgb_device).fit(tr, va)
+                              class_balance=cb, device=xgb_device, ordinal=True).fit(tr, va)
         y_true, y_pred, y_proba = strat.evaluate(va)
     m = metrics(y_true[target], y_pred[target], y_proba[target])
     n_train = int(tr[target].notna().sum())

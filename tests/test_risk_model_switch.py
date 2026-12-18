@@ -42,7 +42,7 @@ def xgb_dir(tmp_path_factory):
     out = tmp_path_factory.mktemp("xgb_artifacts")
     tr, va = _synthetic(3000, 0, 0), _synthetic(800, 1, 10_000)
     strat = GBMStratifier("xgb_raw", {"n_estimators": 60, "max_depth": 3, "learning_rate": 0.2},
-                          constraint_set="per_target", native_monotone=True, n_jobs=1).fit(tr, va)
+                          constraint_set="per_target", native_monotone=True, n_jobs=1, ordinal=True).fit(tr, va)
     strat.save(out, {"created_utc": "test", "data": {"source": "synthetic test rows"}, "metrics": {}}, check_df=va)
     return out
 

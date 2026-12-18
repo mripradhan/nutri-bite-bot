@@ -12,7 +12,8 @@ Design
   - Each fold's validation patients are used for early stopping and for scoring that fold, exactly
     as in repeated_cv.py (identical for both models, so the comparison stays fair).
   - Per-target constraints (C2a, config/monotonic_constraints.json) are fixed for both models.
-    XGBoost always uses native monotone_constraints; TabNet searches the isotonic transform on/off,
+    XGBoost is the ordinal formulation (P(y>=1), P(y>=2), each with native monotone_constraints), which
+    makes the expected severity monotone by construction; TabNet searches the isotonic transform on/off,
     as specified in revision4_plan.md.
   - Resumable: each (model, target) study lives in its own SQLite file under
     artifacts/models/reports/hpo/, so an interrupted run continues where it stopped and separate
@@ -132,7 +133,7 @@ def fit_and_score(model: str, params: dict, target: str, tr: pd.DataFrame, va: p
         p = dict(params)
         class_balance = bool(p.pop("class_balance"))
         strat = GBMStratifier("xgb_raw", p, targets=[target], constraint_set=CONSTRAINT_SET, native_monotone=True,
-                              class_balance=class_balance, device=args.xgb_device).fit(tr, va)
+                              class_balance=class_balance, device=args.xgb_device, ordinal=True).fit(tr, va)
         y_true, y_pred, y_proba = strat.evaluate(va)
         extra = {"best_iteration": strat.best_iter[target]}
     m = metrics(y_true[target], y_pred[target], y_proba[target])

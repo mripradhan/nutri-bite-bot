@@ -81,7 +81,7 @@ def ceilings(engine, gbm, df, n_patients, seed):
     sev = {k: {} for k in ("tabnet", "xgboost", "rules", "constant", "oracle")}
     for t in TARGETS:
         sev["tabnet"][t] = pred.predict_proba_matrix(X, t, calibrated=True) @ SEV
-        sev["xgboost"][t] = prior_correct(gbm.decision(sample, t), gbm.class_prior[t]) @ SEV
+        sev["xgboost"][t] = gbm.calibrated(sample, t) @ SEV
         sev["rules"][t] = rules[t].to_numpy(dtype=float)
         sev["constant"][t] = np.full(len(sample), 1.0)
         sev["oracle"][t] = sample[t].to_numpy(dtype=float)
@@ -151,8 +151,9 @@ def ceilings(engine, gbm, df, n_patients, seed):
 # ── Part 2 ────────────────────────────────────────────────────────────────────
 def latency(predictor, gbm, df, reps=200):
     torch.set_num_threads(1)
-    for m in gbm.models.values():
-        m.set_params(n_jobs=1)
+    for t in gbm.models:
+        for m in gbm.boosters(t):
+            m.set_params(n_jobs=1)
     row = df[df.split == "test"].iloc[[0]]
     x = row[predictor.feature_names].to_numpy(dtype=float)
 
@@ -170,12 +171,12 @@ def latency(predictor, gbm, df, reps=200):
 
     def xg():
         for t in TARGETS:
-            prior_correct(gbm.decision(row, t), gbm.class_prior[t])
+            gbm.calibrated(row, t)
 
     def xg_shap():
         xg()
         for t in TARGETS:
-            gbm.models[t].get_booster().predict(xgb.DMatrix(gbm._x(row, t)), pred_contribs=True)
+            gbm.contribs(row, t)
 
     def timeit(fn):
         for _ in range(20):
@@ -187,8 +188,9 @@ def latency(predictor, gbm, df, reps=200):
 
     with tempfile.TemporaryDirectory() as d:
         size = 0
-        for t, m in gbm.models.items():
-            p = os.path.join(d, f"{t}.json"); m.get_booster().save_model(p); size += os.path.getsize(p)
+        for t in gbm.models:
+            for i, m in enumerate(gbm.boosters(t)):
+                p = os.path.join(d, f"{t}_{i}.json"); m.get_booster().save_model(p); size += os.path.getsize(p)
     tab_dir = ROOT / "artifacts" / "models" / "tabnet"
     tab_size = sum(f.stat().st_size for f in tab_dir.rglob("*") if f.is_file()) if tab_dir.exists() else None
     return {"note": "single patient, all four targets, one CPU thread, 200 repetitions after 20 warm-up",
@@ -196,7 +198,7 @@ def latency(predictor, gbm, df, reps=200):
             "tabnet_predict": timeit(tab), "tabnet_predict_plus_attention": timeit(tab_explain),
             "xgboost_predict": timeit(xg), "xgboost_predict_plus_treeshap": timeit(xg_shap),
             "serialized_size_bytes": {"tabnet_dir": tab_size, "xgboost_json": size},
-            "xgboost_trees_per_target": {t: int(m.best_iteration + 1) * 3 for t, m in gbm.models.items()}}
+            "xgboost_trees_per_target": {t: gbm.n_trees(t) for t in gbm.models}}
 
 
 # ── Part 3 ────────────────────────────────────────────────────────────────────
@@ -209,7 +211,7 @@ def tabnet_attr(predictor, X_raw, t):
 
 
 def xgb_attr(gbm, frame, t, pred_class):
-    c = gbm.models[t].get_booster().predict(xgb.DMatrix(gbm._x(frame, t)), pred_contribs=True)  # (n, 3, f+1)
+    c = gbm.contribs(frame, t)  # (n, 3, f+1)
     c = c[np.arange(len(frame)), pred_class, :-1]
     return np.abs(c)
 

@@ -67,20 +67,27 @@ class GBMStratifier:
 
     def __init__(self, variant: str, params: dict, seed: int = 42, targets=TARGETS, n_jobs: int = -1,
                  constraint_set: str = "legacy", native_monotone: bool = False, class_balance: bool = True,
-                 device: str = "cpu"):
+                 device: str = "cpu", ordinal: bool = False):
         """Defaults reproduce the revision-3 baseline exactly. Revision 4 options:
         constraint_set   'legacy' (one shared direction vector) or 'per_target' (config/monotonic_constraints.json);
                          used by the xgb_matched isotonic transform and by native_monotone
         native_monotone  pass XGBoost's own monotone_constraints (per class score; see monotonicity_check.py
                          for what this does and does not guarantee for the expected severity)
         class_balance    inverse-frequency sample weights (False: unweighted, prior correction is then identity)
-        device           'cpu' or 'cuda'"""
+        device           'cpu' or 'cuda'
+        ordinal          two binary models per target, P(y>=1) and P(y>=2) (cumulative-logit style), instead of one
+                         3-class softmax model. With native_monotone each binary probability is monotone, so the
+                         expected severity P(y>=1) + min(P(y>=2), P(y>=1)) is monotone by construction; calibration
+                         is a per-model logit prior shift (also monotone). A 3-class softmax with monotone_constraints
+                         is NOT monotone in its class probabilities (all class scores are pushed the same way)."""
         assert variant in VARIANTS
         assert constraint_set in ("legacy", "per_target"), constraint_set
         self.variant, self.params, self.seed, self.targets, self.n_jobs = variant, params, seed, tuple(targets), n_jobs
         self.constraint_set, self.native_monotone, self.class_balance, self.device = (
             constraint_set, native_monotone, class_balance, device)
+        self.ordinal = ordinal
         self.models, self.mono, self.class_prior, self.best_iter = {}, {}, {}, {}
+        self.ordinal_shift = {}  # target -> (logit shift for P(y>=1), for P(y>=2)); ordinal only
 
     def constraints(self, target):
         return build_monotonic_constraints(list(FEATURES), target if self.constraint_set == "per_target" else None)
@@ -126,6 +133,9 @@ class GBMStratifier:
             extra = {"monotone_constraints": self.xgb_monotone(target)} if self.native_monotone else {}
             if self.device != "cpu":
                 extra["device"] = self.device
+            if self.ordinal:
+                self._fit_ordinal(target, tr, va, y, y_val, w, w_val, extra)
+                continue
             model = XGBClassifier(objective="multi:softprob", num_class=3, tree_method="hist",
                                   eval_metric="mlogloss", early_stopping_rounds=EARLY_STOP,
                                   random_state=self.seed, n_jobs=self.n_jobs, **extra, **self.params)
@@ -135,14 +145,68 @@ class GBMStratifier:
             self.best_iter[target] = int(model.best_iteration)
         return self
 
+    def _fit_ordinal(self, target, tr, va, y, y_val, w, w_val, extra):
+        models, shifts, iters = [], [], []
+        for k in (1, 2):
+            z, z_val = (y >= k).astype(int), (y_val >= k).astype(int)
+            m = XGBClassifier(objective="binary:logistic", tree_method="hist", eval_metric="logloss",
+                              early_stopping_rounds=EARLY_STOP, random_state=self.seed, n_jobs=self.n_jobs,
+                              **extra, **self.params)
+            m.fit(self._x(tr, target), z, sample_weight=w,
+                  eval_set=[(self._x(va, target), z_val)], sample_weight_eval_set=[w_val], verbose=False)
+            # prior shift: the model learned P(z) under the weighted class mix; move its logit to the true base rate
+            true = float(np.clip(z.mean(), 1e-6, 1 - 1e-6))
+            eff = float(np.clip(np.sum(w * z) / np.sum(w), 1e-6, 1 - 1e-6))
+            shifts.append(float(np.log(true / (1 - true)) - np.log(eff / (1 - eff))))
+            models.append(m)
+            iters.append(int(m.best_iteration))
+        self.models[target] = tuple(models)
+        self.ordinal_shift[target] = tuple(shifts)
+        self.best_iter[target] = iters
+
+    def _cumulative(self, X, target, calibrated):
+        """P(y>=1), P(y>=2) for model-input rows X (ordinal only)."""
+        out = []
+        for m, shift in zip(self.models[target], self.ordinal_shift[target]):
+            z = m.predict(X, output_margin=True) + (shift if calibrated else 0.0)
+            out.append(1.0 / (1.0 + np.exp(-z)))
+        return out
+
     def decision(self, df, target):
+        if self.ordinal:
+            return cumulative_to_classes(*self._cumulative(self._x(df, target), target, calibrated=False))
         return self.models[target].predict_proba(self._x(df, target))
+
+    def calibrated(self, df, target):
+        """Calibrated outcome probabilities (what the portion engine uses)."""
+        if self.ordinal:
+            return cumulative_to_classes(*self._cumulative(self._x(df, target), target, calibrated=True))
+        return prior_correct(self.decision(df, target), self.class_prior[target])
+
+    def contribs(self, df, target):
+        """TreeSHAP contributions, shape (n, 3, n_features + 1). Ordinal: class 0 <- |P(y>=1) model|,
+        class 2 <- |P(y>=2) model|, class 1 <- both (sum of absolute contributions)."""
+        import xgboost as xgb
+
+        X = xgb.DMatrix(self._x(df, target))
+        if not self.ordinal:
+            return self.models[target].get_booster().predict(X, pred_contribs=True)
+        c1, c2 = (np.abs(m.get_booster().predict(X, pred_contribs=True)) for m in self.models[target])
+        return np.stack([c1, c1 + c2, c2], axis=1)
+
+    def n_trees(self, target):
+        if self.ordinal:
+            return int(sum(i + 1 for i in self.best_iter[target]))
+        return int(self.best_iter[target] + 1) * 3
+
+    def boosters(self, target):
+        return list(self.models[target]) if self.ordinal else [self.models[target]]
 
     def save(self, model_dir: Path, manifest: dict, check_df: pd.DataFrame) -> None:
         """Write the portable artifact set (model1_artifacts layout, backend 'xgboost'), reload it
         with XGBoostPredictor and check it reproduces in-memory predictions. xgb_raw only: the
         deployed predictor applies the isotonic maps of preprocessing.json, which xgb_raw does not use."""
-        from model1_artifacts import ARTIFACT_SCHEMA_VERSION, XGBoostPredictor, save_xgboost
+        from model1_artifacts import ARTIFACT_SCHEMA_VERSION, XGBoostPredictor, save_xgboost, save_xgboost_ordinal
 
         if self.variant != "xgb_raw":
             raise ValueError("only the xgb_raw variant is deployable")
@@ -154,18 +218,22 @@ class GBMStratifier:
                 "scaler_scale": self.scaler.scale_.tolist(),
                 "monotonic": {t: {} for t in self.targets},  # no input transform for xgb_raw
                 "class_prior": {t: p.tolist() for t, p in self.class_prior.items()}}
+        if self.ordinal:
+            prep["ordinal_shift"] = {t: list(v) for t, v in self.ordinal_shift.items()}
         (model_dir / "preprocessing.json").write_text(json.dumps(prep))
         for target, model in self.models.items():
-            save_xgboost(model, model_dir, target)
-        manifest = {**manifest, "schema_version": ARTIFACT_SCHEMA_VERSION, "backend": "xgboost"}
+            (save_xgboost_ordinal if self.ordinal else save_xgboost)(model, model_dir, target)
+        manifest = {**manifest, "schema_version": ARTIFACT_SCHEMA_VERSION, "backend": "xgboost",
+                    "xgboost_formulation": "ordinal" if self.ordinal else "multiclass"}
         (model_dir / "manifest.json").write_text(json.dumps(manifest, indent=2, default=str))
 
         predictor = XGBoostPredictor(model_dir)
         sample = check_df.sample(n=min(500, len(check_df)), random_state=0)
         X = sample[predictor.feature_names].to_numpy(dtype=float)
         for target in self.targets:
-            want = self.decision(sample, target)
-            got = predictor.predict_proba_matrix(X, target)
+            want = np.hstack([self.decision(sample, target), self.calibrated(sample, target)])
+            got = np.hstack([predictor.predict_proba_matrix(X, target),
+                             predictor.predict_proba_matrix(X, target, calibrated=True)])
             if not np.allclose(want, got, atol=1e-4):
                 raise RuntimeError(f"Saved XGBoost artifacts do not reproduce in-memory predictions for {target}")
         print(f"  ✓ XGBoost artifacts written to {model_dir} and verified against in-memory predictions")
@@ -177,8 +245,17 @@ class GBMStratifier:
             decision = self.decision(part, target)
             y_true[target] = part[target].astype(int).to_numpy()
             y_pred[target] = decision.argmax(axis=1)
-            y_proba[target] = prior_correct(decision, self.class_prior[target])
+            y_proba[target] = self.calibrated(part, target)
         return y_true, y_pred, y_proba
+
+
+def cumulative_to_classes(p_ge1, p_ge2):
+    """(P(y>=1), P(y>=2)) -> 3-class probabilities; P(y>=2) is capped at P(y>=1) so no class is negative.
+    Each output column is a monotone function of the two inputs' monotone directions, and the expected
+    severity sum_k k p_k = P(y>=1) + min(P(y>=2), P(y>=1))."""
+    p1 = np.asarray(p_ge1, dtype=float)
+    p2 = np.minimum(np.asarray(p_ge2, dtype=float), p1)
+    return np.column_stack([1.0 - p1, p1 - p2, p2])
 
 
 # --------------------------------------------------------------------------------------
@@ -254,7 +331,7 @@ def run_test(args, params_by_variant):
         for v in VARIANTS:
             part = test[mask]
             d = fitted[v].decision(part, target)
-            arms[v] = (d.argmax(1), prior_correct(d, fitted[v].class_prior[target]))
+            arms[v] = (d.argmax(1), fitted[v].calibrated(part, target))
         ci = cluster_bootstrap(y, arms, groups, args.n_boot, args.seed)
         res = {"n": int(len(y)), "point": {}, "ci95": ci, "ece_calibrated": {}}
         for name, (pred, proba) in arms.items():
@@ -338,9 +415,11 @@ def main():
     ap.add_argument("--constraints", choices=["legacy", "per_target"], default="legacy",
                     help="revision 4: monotonic direction table (xgb_matched transform / native constraints)")
     ap.add_argument("--native-monotone", action="store_true", help="revision 4: XGBoost monotone_constraints")
+    ap.add_argument("--ordinal", action="store_true", help="revision 4: two binary cumulative models per target")
     ap.add_argument("--device", default="cpu", help="XGBoost device (cpu / cuda)")
     args = ap.parse_args()
-    GBM_OPTS.update(constraint_set=args.constraints, native_monotone=args.native_monotone, device=args.device)
+    GBM_OPTS.update(constraint_set=args.constraints, native_monotone=args.native_monotone, device=args.device,
+                    ordinal=args.ordinal)
 
     params = {v: DEFAULT_PARAMS for v in VARIANTS}
     if args.tune:

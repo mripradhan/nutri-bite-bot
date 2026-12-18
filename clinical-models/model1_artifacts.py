@@ -9,7 +9,9 @@ Layout (artifacts/models/):
                                         training class priors (for calibration)
     tabnet/<target>/model_params.json   TabNet architecture
     tabnet/<target>/network.pt          TabNet weights
-    xgboost/<target>/model.json         XGBoost booster (only when manifest "backend" is "xgboost")
+    xgboost/<target>/model.json         XGBoost booster (only when manifest "backend" is "xgboost"), or
+    xgboost/<target>/model_ge1.json,    the ordinal formulation: P(y>=1) and P(y>=2) boosters, with the
+                     model_ge2.json     calibration logit shifts in preprocessing.json "ordinal_shift"
 
 manifest.json may carry "backend": "tabnet" (the default when absent) or "xgboost" (revision 4,
 model-agnostic risk estimator). load_predictor() returns the matching predictor; both expose the
@@ -144,6 +146,10 @@ class Model1Predictor:
         """Class scores in the 3-class layout for model-input rows X (float32)."""
         return full_proba(self.models[target], X)
 
+    def _calibrate(self, decision: np.ndarray, X: np.ndarray, target: str) -> np.ndarray:
+        """Calibrated outcome probabilities from the decision scores (same shape as decision)."""
+        return prior_correct(decision, self.class_prior[target])
+
     def _attribution(self, X: np.ndarray, target: str, pred: int) -> np.ndarray:
         """Non-negative per-feature attribution for the single row X (TabNet: attention mask)."""
         explain, _ = self.models[target].explain(X)
@@ -155,8 +161,9 @@ class Model1Predictor:
         calibrated=True: prior-corrected outcome probabilities."""
         X = np.where(np.isnan(X_raw), self.medians, X_raw)
         X = apply_monotonic((X - self.mean) / self.scale, self.feature_names, self.monotonic[target])
-        proba = self._decision(X.astype(np.float32), target)
-        return prior_correct(proba, self.class_prior[target]) if calibrated else proba
+        X = X.astype(np.float32)
+        proba = self._decision(X, target)
+        return self._calibrate(proba, X, target) if calibrated else proba
 
     def _scaled(self, patient: Dict[str, Any]) -> np.ndarray:
         x = np.array([np.nan if patient.get(f) is None else float(patient[f]) for f in self.feature_names])
@@ -178,7 +185,7 @@ class Model1Predictor:
             X = apply_monotonic(base, self.feature_names, self.monotonic[target]).astype(np.float32)
             decision = self._decision(X, target)[0]
             decision = decision / decision.sum()
-            calibrated = prior_correct(decision, self.class_prior[target])
+            calibrated = self._calibrate(decision, X, target)
             pred = int(np.argmax(decision))
             attr = self._attribution(X, target, pred)
             attr = attr / attr.sum() if attr.sum() > 0 else np.zeros_like(attr)
@@ -211,16 +218,41 @@ def save_xgboost(model, model_dir: Path, target: str) -> None:
     booster.save_model(str(out / "model.json"))
 
 
-def load_xgboost(model_dir: Path, target: str):
+def save_xgboost_ordinal(models, model_dir: Path, target: str) -> None:
+    out = _xgboost_dir(model_dir, target)
+    out.mkdir(parents=True, exist_ok=True)
+    for k, model in zip((1, 2), models):
+        booster = model.get_booster()
+        best = getattr(model, "best_iteration", None)
+        if best is not None:
+            booster = booster[: best + 1]
+        booster.save_model(str(out / f"model_ge{k}.json"))
+
+
+def _load_booster(path: Path):
     import xgboost as xgb  # imported lazily: only needed when the xgboost backend is deployed
 
-    path = _xgboost_dir(model_dir, target) / "model.json"
     if not path.exists():
         raise FileNotFoundError(f"Missing Model 1 artifact: {path}")
     booster = xgb.Booster()
     booster.load_model(str(path))
     booster.set_param({"nthread": 1, "device": "cpu"})
     return booster
+
+
+def load_xgboost(model_dir: Path, target: str):
+    """A booster (3-class softmax) or a (P(y>=1), P(y>=2)) pair of boosters (ordinal)."""
+    d = _xgboost_dir(model_dir, target)
+    if (d / "model_ge1.json").exists():
+        return (_load_booster(d / "model_ge1.json"), _load_booster(d / "model_ge2.json"))
+    return _load_booster(d / "model.json")
+
+
+def _cumulative_to_classes(p_ge1, p_ge2):
+    """Same as baselines_gbm.cumulative_to_classes (kept here so deployment needs no training code)."""
+    p1 = np.asarray(p_ge1, dtype=float)
+    p2 = np.minimum(np.asarray(p_ge2, dtype=float), p1)
+    return np.column_stack([1.0 - p1, p1 - p2, p2])
 
 
 class XGBoostPredictor(Model1Predictor):
@@ -232,16 +264,51 @@ class XGBoostPredictor(Model1Predictor):
     def _load_model(self, target: str):
         return load_xgboost(self.model_dir, target)
 
+    def __init__(self, model_dir: Path):
+        super().__init__(model_dir)
+        prep = json.loads((self.model_dir / "preprocessing.json").read_text())
+        self.ordinal_shift = {t: tuple(v) for t, v in prep.get("ordinal_shift", {}).items()}
+        for t, m in self.models.items():
+            if isinstance(m, tuple) and t not in self.ordinal_shift:
+                raise ValueError(f"preprocessing.json has no ordinal_shift for {t}")
+
+    def _ordinal(self, target: str) -> bool:
+        return isinstance(self.models[target], tuple)
+
+    def _cumulative(self, X: np.ndarray, target: str, calibrated: bool):
+        import xgboost as xgb
+
+        dm = xgb.DMatrix(X)
+        out = []
+        for booster, shift in zip(self.models[target], self.ordinal_shift[target]):
+            z = np.asarray(booster.predict(dm, output_margin=True), dtype=float) + (shift if calibrated else 0.0)
+            out.append(1.0 / (1.0 + np.exp(-z)))
+        return out
+
     def _decision(self, X: np.ndarray, target: str) -> np.ndarray:
         import xgboost as xgb
 
+        if self._ordinal(target):
+            return _cumulative_to_classes(*self._cumulative(X, target, calibrated=False))
         proba = self.models[target].predict(xgb.DMatrix(X))
         return np.asarray(proba, dtype=float).reshape(len(X), len(LABELS))
+
+    def _calibrate(self, decision: np.ndarray, X: np.ndarray, target: str) -> np.ndarray:
+        if not self._ordinal(target):
+            return super()._calibrate(decision, X, target)
+        cal = _cumulative_to_classes(*self._cumulative(X, target, calibrated=True))
+        return cal[0] if np.ndim(decision) == 1 else cal
 
     def _attribution(self, X: np.ndarray, target: str, pred: int) -> np.ndarray:
         import xgboost as xgb
 
-        contribs = self.models[target].predict(xgb.DMatrix(X),
-                                               pred_contribs=True)
-        contribs = np.asarray(contribs).reshape(len(X), len(LABELS), len(self.feature_names) + 1)
+        dm = xgb.DMatrix(X)
+        n_feat = len(self.feature_names)
+        if self._ordinal(target):
+            # class 0 <- P(y>=1) model, class 2 <- P(y>=2) model, class 1 <- both
+            c1, c2 = (np.abs(np.asarray(b.predict(dm, pred_contribs=True)).reshape(len(X), n_feat + 1))
+                      for b in self.models[target])
+            return {0: c1, 1: c1 + c2, 2: c2}[pred][0, :-1]
+        contribs = self.models[target].predict(dm, pred_contribs=True)
+        contribs = np.asarray(contribs).reshape(len(X), len(LABELS), n_feat + 1)
         return np.abs(contribs[0, pred, :-1])  # drop the bias column

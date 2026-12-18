@@ -87,3 +87,68 @@ def test_violation_rate_within_threshold(label, limits):
             got = entry["calibrated"]["pct_patients_with_violation"]
             limit = limits.get(f"{target}/{feat}", limits.get("*"))
             assert got <= limit, f"{label} {target}/{feat}: {got}% of patients violate (limit {limit}%)"
+
+
+# ── ordinal XGBoost: monotone by construction (synthetic data, no MIMIC) ─────────────────────────
+def _synthetic_frame(n, seed, first_subject):
+    import pandas as pd
+
+    rng = np.random.default_rng(seed)
+    df = pd.DataFrame({f: rng.normal(0, 1, n) for f in FEATURES})
+    for f in ("sex_male", "has_htn", "has_dm", "has_ckd"):
+        df[f] = rng.integers(0, 2, n)
+    df["subject_id"] = np.arange(first_subject, first_subject + n)
+    # outcomes that are deliberately NOT monotone in some constrained features (U-shape in sbp, egfr)
+    for t in TARGETS:
+        z = df["serum_potassium"] + df["hba1c"] + np.abs(df["sbp"]) + 0.5 * np.abs(df["egfr"]) + rng.normal(0, 1, n)
+        df[t] = np.digitize(z, [1.0, 2.5]).astype(float)
+    return df
+
+
+def _fit_gbm(ordinal, tmp_path=None):
+    from baselines_gbm import GBMStratifier
+
+    tr, va = _synthetic_frame(4000, 0, 0), _synthetic_frame(1000, 1, 100_000)
+    strat = GBMStratifier("xgb_raw", {"n_estimators": 80, "max_depth": 4, "learning_rate": 0.2},
+                          constraint_set="per_target", native_monotone=True, n_jobs=1, ordinal=ordinal).fit(tr, va)
+    return strat, va
+
+
+def _max_violation_rate(score_fn, X, table):
+    worst = 0.0
+    for target, cons in table.items():
+        for feat, d in cons.items():
+            j = list(FEATURES).index(feat)
+            grid = np.linspace(-2.5, 2.5, 21)
+            r = ice_violations(lambda R, t=target: score_fn(R, t), X, j, grid, d, 1e-9)
+            worst = max(worst, r["pct_patients_with_violation"])
+    return worst
+
+
+def test_ordinal_xgboost_expected_severity_is_monotone(tmp_path):
+    from model1_artifacts import XGBoostPredictor
+
+    strat, va = _fit_gbm(ordinal=True)
+    strat.save(tmp_path, {"created_utc": "test", "data": {"source": "synthetic"}, "metrics": {}}, check_df=va)
+    pred = XGBoostPredictor(tmp_path)
+    X = va[list(pred.feature_names)].to_numpy(dtype=float)[:200]
+    sev = np.array([0.0, 1.0, 2.0])
+    for calibrated in (True, False):
+        rate = _max_violation_rate(lambda R, t: pred.predict_proba_matrix(R, t, calibrated=calibrated) @ sev,
+                                   X, load_constraint_table())
+        assert rate == 0.0, f"ordinal XGBoost violated monotonicity (calibrated={calibrated}): {rate}%"
+    out = pred.predict({f: float(v) for f, v in zip(pred.feature_names, X[0])})
+    for t in TARGETS:
+        assert abs(sum(out[t]["proba"].values()) - 1) < 1e-3
+        assert min(out[t]["proba"].values()) >= 0
+
+
+def test_multiclass_xgboost_with_native_constraints_is_not_monotone():
+    """Documents why the ordinal formulation is used: softmax class probabilities are not constrained."""
+    strat, va = _fit_gbm(ordinal=False)
+    import pandas as pd
+
+    X = va[list(FEATURES)].to_numpy(dtype=float)[:200]
+    sev = np.array([0.0, 1.0, 2.0])
+    fn = lambda R, t: strat.calibrated(pd.DataFrame(R, columns=list(FEATURES)), t) @ sev
+    assert _max_violation_rate(fn, X, load_constraint_table()) > 0
