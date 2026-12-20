@@ -1,9 +1,9 @@
 target,method,k1_mean_drop_top,k1_mean_drop_random,k1_pct_patients_top_gt_random,k2_mean_drop_top,k2_mean_drop_random,k2_pct_patients_top_gt_random,k3_mean_drop_top,k3_mean_drop_random,k3_pct_patients_top_gt_random,stability_top3_jaccard_mean,stability_top1_same_pct
-sodium_sensitivity,tabnet_attention,0.1259,0.019,80.3,0.1761,0.0382,87.4,0.203,0.0569,90.8,0.945,94.8
-sodium_sensitivity,xgboost_treeshap,0.1326,0.0176,90.2,0.1804,0.0365,91.8,0.1944,0.0565,91.5,0.88,93.5
-potassium_sensitivity,tabnet_attention,0.0488,0.0067,85.8,0.0637,0.0146,80.3,0.0703,0.021,80.4,0.945,95.8
-potassium_sensitivity,xgboost_treeshap,0.0424,0.0047,76.8,0.049,0.0115,72.1,0.0537,0.0159,70.7,0.805,90.6
-protein_restriction,tabnet_attention,0.0559,0.0142,61.4,0.0788,0.0253,66.5,0.0911,0.0386,69.6,0.928,91.9
-protein_restriction,xgboost_treeshap,0.0534,0.0116,65.8,0.078,0.0219,68.5,0.0987,0.0329,74.2,0.764,79.6
-carb_sensitivity,tabnet_attention,0.0557,0.0075,68.4,0.0884,0.0165,76.8,0.0978,0.0253,75.6,0.944,95.0
-carb_sensitivity,xgboost_treeshap,0.0847,0.0074,81.1,0.0998,0.0132,80.2,0.1058,0.024,78.5,0.871,92.9
+sodium_sensitivity,tabnet_attention,0.1274,0.0204,82.0,0.185,0.0396,88.8,0.2163,0.0603,92.4,0.943,94.6
+sodium_sensitivity,xgboost_treeshap,0.127,0.0203,83.2,0.183,0.0415,86.4,0.2071,0.0635,89.7,0.895,94.3
+potassium_sensitivity,tabnet_attention,0.0498,0.0067,85.8,0.0611,0.013,78.8,0.0687,0.0209,79.9,0.948,96.3
+potassium_sensitivity,xgboost_treeshap,0.0401,0.0067,77.0,0.0483,0.0125,70.5,0.0595,0.0179,73.1,0.865,93.0
+protein_restriction,tabnet_attention,0.0719,0.016,65.2,0.0993,0.0319,67.7,0.1128,0.0456,73.6,0.923,92.6
+protein_restriction,xgboost_treeshap,0.0596,0.01,69.4,0.08,0.021,72.9,0.0899,0.0305,75.9,0.853,89.1
+carb_sensitivity,tabnet_attention,0.0602,0.0077,69.4,0.0968,0.0166,77.4,0.1049,0.0225,77.4,0.95,94.2
+carb_sensitivity,xgboost_treeshap,0.079,0.0065,79.4,0.0986,0.0153,79.8,0.1045,0.0203,77.0,0.852,96.9

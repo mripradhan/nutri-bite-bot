@@ -38,18 +38,18 @@
           "quadratic_kappa": 0.1926
         },
         "xgb_matched": {
-          "f1_macro": 0.406,
-          "balanced_accuracy": 0.5239,
-          "cohen_kappa": 0.1902,
-          "quadratic_kappa": 0.238,
-          "auroc_ovr_macro": 0.7605
+          "f1_macro": 0.4078,
+          "balanced_accuracy": 0.533,
+          "cohen_kappa": 0.1919,
+          "quadratic_kappa": 0.2349,
+          "auroc_ovr_macro": 0.7603
         },
         "xgb_raw": {
-          "f1_macro": 0.4127,
-          "balanced_accuracy": 0.5306,
-          "cohen_kappa": 0.1978,
-          "quadratic_kappa": 0.2468,
-          "auroc_ovr_macro": 0.7643
+          "f1_macro": 0.4076,
+          "balanced_accuracy": 0.5338,
+          "cohen_kappa": 0.1911,
+          "quadratic_kappa": 0.2346,
+          "auroc_ovr_macro": 0.7604
         }
       },
       "ci95": {
@@ -95,133 +95,133 @@
         },
         "xgb_matched": {
           "f1_macro": [
-            0.399,
-            0.413
+            0.4006,
+            0.4154
           ],
           "balanced_accuracy": [
-            0.5104,
-            0.5365
+            0.5197,
+            0.5461
           ],
           "cohen_kappa": [
-            0.1812,
-            0.2001
+            0.1823,
+            0.2023
           ],
           "quadratic_kappa": [
-            0.226,
-            0.2507
+            0.2224,
+            0.247
           ],
           "auroc_ovr_macro": [
-            0.7525,
-            0.7682
+            0.7522,
+            0.7677
           ]
         },
         "xgb_raw": {
           "f1_macro": [
-            0.4059,
-            0.4205
+            0.4003,
+            0.4152
           ],
           "balanced_accuracy": [
-            0.5177,
-            0.5436
+            0.5207,
+            0.5471
           ],
           "cohen_kappa": [
-            0.1889,
-            0.2082
+            0.1814,
+            0.2013
           ],
           "quadratic_kappa": [
-            0.2342,
-            0.2588
+            0.2225,
+            0.2469
           ],
           "auroc_ovr_macro": [
-            0.7562,
-            0.7718
+            0.7523,
+            0.7679
           ]
         },
         "xgb_matched_minus_tabnet": {
           "f1_macro": [
-            0.011,
-            0.0207
+            0.0123,
+            0.0228
           ],
           "balanced_accuracy": [
-            0.0004,
-            0.0208
+            0.0082,
+            0.0306
           ],
           "cohen_kappa": [
-            0.0097,
-            0.021
+            0.0107,
+            0.0236
           ],
           "quadratic_kappa": [
-            0.004,
-            0.0155
+            0.0006,
+            0.0132
           ],
           "auroc_ovr_macro": [
-            0.0025,
-            0.0075
+            0.002,
+            0.0077
           ]
         },
         "xgb_matched_minus_rules": {
           "f1_macro": [
-            0.0264,
-            0.044
+            0.0286,
+            0.0454
           ],
           "balanced_accuracy": [
-            0.0521,
-            0.0791
+            0.0623,
+            0.0871
           ],
           "cohen_kappa": [
-            0.062,
-            0.0799
+            0.0635,
+            0.0814
           ],
           "quadratic_kappa": [
-            0.0355,
-            0.0545
+            0.0328,
+            0.0521
           ]
         },
         "xgb_raw_minus_tabnet": {
           "f1_macro": [
-            0.0173,
-            0.0276
+            0.0123,
+            0.0226
           ],
           "balanced_accuracy": [
-            0.0063,
-            0.0282
+            0.0094,
+            0.0321
           ],
           "cohen_kappa": [
-            0.0171,
-            0.0292
+            0.0098,
+            0.0223
           ],
           "quadratic_kappa": [
-            0.0119,
-            0.0249
+            0.0002,
+            0.0128
           ],
           "auroc_ovr_macro": [
-            0.006,
-            0.0116
+            0.0021,
+            0.0077
           ]
         },
         "xgb_raw_minus_rules": {
           "f1_macro": [
-            0.033,
-            0.0506
+            0.0285,
+            0.0449
           ],
           "balanced_accuracy": [
-            0.0594,
-            0.0851
+            0.0635,
+            0.0873
           ],
           "cohen_kappa": [
-            0.0695,
-            0.0877
+            0.0621,
+            0.0801
           ],
           "quadratic_kappa": [
-            0.0444,
-            0.0641
+            0.0322,
+            0.0516
           ]
         }
       },
       "ece_calibrated": {
         "tabnet": 0.006,
-        "xgb_matched": 0.0159,
-        "xgb_raw": 0.0174
+        "xgb_matched": 0.0208,
+        "xgb_raw": 0.0212
       }
     },
     "potassium_sensitivity": {
@@ -241,18 +241,18 @@
           "quadratic_kappa": 0.2232
         },
         "xgb_matched": {
-          "f1_macro": 0.4162,
-          "balanced_accuracy": 0.4762,
-          "cohen_kappa": 0.1745,
-          "quadratic_kappa": 0.2505,
-          "auroc_ovr_macro": 0.723
+          "f1_macro": 0.4207,
+          "balanced_accuracy": 0.4871,
+          "cohen_kappa": 0.1823,
+          "quadratic_kappa": 0.2585,
+          "auroc_ovr_macro": 0.731
         },
         "xgb_raw": {
-          "f1_macro": 0.4188,
-          "balanced_accuracy": 0.4814,
-          "cohen_kappa": 0.1803,
-          "quadratic_kappa": 0.2546,
-          "auroc_ovr_macro": 0.7339
+          "f1_macro": 0.4202,
+          "balanced_accuracy": 0.4854,
+          "cohen_kappa": 0.1806,
+          "quadratic_kappa": 0.2567,
+          "auroc_ovr_macro": 0.7314
         }
       },
       "ci95": {
@@ -298,133 +298,133 @@
         },
         "xgb_matched": {
           "f1_macro": [
-            0.4104,
-            0.422
+            0.4148,
+            0.4265
           ],
           "balanced_accuracy": [
-            0.4683,
-            0.4841
+            0.479,
+            0.4948
           ],
           "cohen_kappa": [
-            0.1664,
-            0.1823
+            0.1745,
+            0.1898
           ],
           "quadratic_kappa": [
-            0.2389,
-            0.2611
+            0.2474,
+            0.2692
           ],
           "auroc_ovr_macro": [
-            0.7155,
-            0.7297
+            0.7242,
+            0.7375
           ]
         },
         "xgb_raw": {
           "f1_macro": [
-            0.4131,
-            0.4244
+            0.4142,
+            0.4258
           ],
           "balanced_accuracy": [
-            0.4732,
-            0.4886
+            0.4776,
+            0.4932
           ],
           "cohen_kappa": [
-            0.1726,
-            0.1879
+            0.1728,
+            0.1878
           ],
           "quadratic_kappa": [
-            0.244,
-            0.265
+            0.2459,
+            0.2677
           ],
           "auroc_ovr_macro": [
-            0.727,
-            0.7403
+            0.7245,
+            0.7379
           ]
         },
         "xgb_matched_minus_tabnet": {
           "f1_macro": [
-            -0.0006,
-            0.0062
+            0.0034,
+            0.0113
           ],
           "balanced_accuracy": [
-            -0.0048,
-            0.0056
+            0.0052,
+            0.0172
           ],
           "cohen_kappa": [
-            -0.0005,
-            0.0068
+            0.0065,
+            0.0154
           ],
           "quadratic_kappa": [
-            0.0015,
-            0.0109
+            0.0087,
+            0.0199
           ],
           "auroc_ovr_macro": [
-            0.0003,
-            0.0036
+            0.0072,
+            0.0129
           ]
         },
         "xgb_matched_minus_rules": {
           "f1_macro": [
-            0.0257,
-            0.0342
+            0.0302,
+            0.0392
           ],
           "balanced_accuracy": [
-            0.0051,
-            0.0185
+            0.0159,
+            0.0303
           ],
           "cohen_kappa": [
-            0.036,
-            0.0464
+            0.0438,
+            0.0546
           ],
           "quadratic_kappa": [
-            0.0216,
-            0.0328
+            0.0295,
+            0.0408
           ]
         },
         "xgb_raw_minus_tabnet": {
           "f1_macro": [
-            0.0012,
-            0.0095
+            0.0031,
+            0.0102
           ],
           "balanced_accuracy": [
-            -0.0008,
-            0.0118
+            0.0039,
+            0.0151
           ],
           "cohen_kappa": [
-            0.0043,
-            0.0136
+            0.0048,
+            0.0137
           ],
           "quadratic_kappa": [
-            0.0045,
-            0.0163
+            0.0072,
+            0.0177
           ],
           "auroc_ovr_macro": [
-            0.01,
-            0.0158
+            0.0077,
+            0.0133
           ]
         },
         "xgb_raw_minus_rules": {
           "f1_macro": [
-            0.0281,
-            0.0377
+            0.0295,
+            0.0385
           ],
           "balanced_accuracy": [
-            0.0101,
-            0.025
+            0.0142,
+            0.0282
           ],
           "cohen_kappa": [
-            0.0416,
-            0.0528
+            0.0418,
+            0.0527
           ],
           "quadratic_kappa": [
-            0.0246,
-            0.0379
+            0.0276,
+            0.0391
           ]
         }
       },
       "ece_calibrated": {
         "tabnet": 0.0035,
-        "xgb_matched": 0.0118,
-        "xgb_raw": 0.0109
+        "xgb_matched": 0.0095,
+        "xgb_raw": 0.0096
       }
     },
     "protein_restriction": {
@@ -444,18 +444,18 @@
           "quadratic_kappa": 0.1495
         },
         "xgb_matched": {
-          "f1_macro": 0.3847,
-          "balanced_accuracy": 0.4809,
-          "cohen_kappa": 0.1493,
-          "quadratic_kappa": 0.0763,
-          "auroc_ovr_macro": 0.6844
+          "f1_macro": 0.4018,
+          "balanced_accuracy": 0.4912,
+          "cohen_kappa": 0.1752,
+          "quadratic_kappa": 0.1097,
+          "auroc_ovr_macro": 0.6824
         },
         "xgb_raw": {
-          "f1_macro": 0.4092,
-          "balanced_accuracy": 0.5103,
-          "cohen_kappa": 0.1812,
-          "quadratic_kappa": 0.1228,
-          "auroc_ovr_macro": 0.7111
+          "f1_macro": 0.4029,
+          "balanced_accuracy": 0.4908,
+          "cohen_kappa": 0.1762,
+          "quadratic_kappa": 0.1124,
+          "auroc_ovr_macro": 0.6831
         }
       },
       "ci95": {
@@ -501,133 +501,133 @@
         },
         "xgb_matched": {
           "f1_macro": [
-            0.3794,
-            0.3895
+            0.3966,
+            0.4069
           ],
           "balanced_accuracy": [
-            0.4711,
-            0.4893
+            0.4824,
+            0.5
           ],
           "cohen_kappa": [
-            0.1414,
-            0.1568
+            0.1666,
+            0.1831
           ],
           "quadratic_kappa": [
-            0.0695,
-            0.0826
+            0.1022,
+            0.117
           ],
           "auroc_ovr_macro": [
-            0.6764,
-            0.6916
+            0.6755,
+            0.6889
           ]
         },
         "xgb_raw": {
           "f1_macro": [
-            0.4037,
-            0.414
+            0.3975,
+            0.4079
           ],
           "balanced_accuracy": [
-            0.5013,
-            0.5195
+            0.4822,
+            0.4993
           ],
           "cohen_kappa": [
-            0.1726,
-            0.1888
+            0.168,
+            0.184
           ],
           "quadratic_kappa": [
-            0.1155,
-            0.1302
+            0.105,
+            0.1198
           ],
           "auroc_ovr_macro": [
-            0.7039,
-            0.7179
+            0.6761,
+            0.6897
           ]
         },
         "xgb_matched_minus_tabnet": {
           "f1_macro": [
-            0.0026,
-            0.0084
+            0.0191,
+            0.0259
           ],
           "balanced_accuracy": [
-            0.0018,
-            0.0165
+            0.0109,
+            0.0284
           ],
           "cohen_kappa": [
-            0.003,
-            0.0111
+            0.0281,
+            0.0372
           ],
           "quadratic_kappa": [
-            0.0066,
-            0.0177
+            0.0384,
+            0.0527
           ],
           "auroc_ovr_macro": [
-            0.0082,
-            0.0151
+            0.004,
+            0.0153
           ]
         },
         "xgb_matched_minus_rules": {
           "f1_macro": [
-            0.0575,
-            0.0701
+            0.0745,
+            0.0874
           ],
           "balanced_accuracy": [
-            0.109,
-            0.1342
+            0.1191,
+            0.1448
           ],
           "cohen_kappa": [
-            0.0504,
-            0.0641
+            0.0758,
+            0.0902
           ],
           "quadratic_kappa": [
-            -0.082,
-            -0.0641
+            -0.0486,
+            -0.0306
           ]
         },
         "xgb_raw_minus_tabnet": {
           "f1_macro": [
-            0.0263,
-            0.0333
+            0.0201,
+            0.0269
           ],
           "balanced_accuracy": [
-            0.0305,
-            0.0477
+            0.0104,
+            0.0279
           ],
           "cohen_kappa": [
-            0.0337,
-            0.0437
+            0.0289,
+            0.0384
           ],
           "quadratic_kappa": [
-            0.0516,
-            0.066
+            0.0408,
+            0.0557
           ],
           "auroc_ovr_macro": [
-            0.0338,
-            0.0432
+            0.0049,
+            0.016
           ]
         },
         "xgb_raw_minus_rules": {
           "f1_macro": [
-            0.0821,
-            0.0947
+            0.0754,
+            0.0882
           ],
           "balanced_accuracy": [
-            0.1387,
-            0.1641
+            0.1188,
+            0.145
           ],
           "cohen_kappa": [
-            0.0823,
-            0.096
+            0.0766,
+            0.091
           ],
           "quadratic_kappa": [
-            -0.0359,
-            -0.0179
+            -0.046,
+            -0.0282
           ]
         }
       },
       "ece_calibrated": {
         "tabnet": 0.0077,
-        "xgb_matched": 0.0032,
-        "xgb_raw": 0.0068
+        "xgb_matched": 0.0149,
+        "xgb_raw": 0.0125
       }
     },
     "carb_sensitivity": {
@@ -647,18 +647,18 @@
           "quadratic_kappa": 0.1706
         },
         "xgb_matched": {
-          "f1_macro": 0.5006,
-          "balanced_accuracy": 0.5316,
-          "cohen_kappa": 0.3061,
-          "quadratic_kappa": 0.4368,
-          "auroc_ovr_macro": 0.7782
+          "f1_macro": 0.5071,
+          "balanced_accuracy": 0.5366,
+          "cohen_kappa": 0.3116,
+          "quadratic_kappa": 0.4491,
+          "auroc_ovr_macro": 0.7812
         },
         "xgb_raw": {
-          "f1_macro": 0.509,
-          "balanced_accuracy": 0.5402,
-          "cohen_kappa": 0.3156,
-          "quadratic_kappa": 0.4528,
-          "auroc_ovr_macro": 0.7857
+          "f1_macro": 0.5081,
+          "balanced_accuracy": 0.5373,
+          "cohen_kappa": 0.3124,
+          "quadratic_kappa": 0.4509,
+          "auroc_ovr_macro": 0.7808
         }
       },
       "ci95": {
@@ -704,133 +704,133 @@
         },
         "xgb_matched": {
           "f1_macro": [
-            0.4943,
-            0.5068
+            0.5011,
+            0.5133
           ],
           "balanced_accuracy": [
-            0.5245,
-            0.5384
+            0.5301,
+            0.5434
           ],
           "cohen_kappa": [
-            0.2973,
-            0.3149
+            0.3025,
+            0.3206
           ],
           "quadratic_kappa": [
-            0.4254,
-            0.4486
+            0.4373,
+            0.4608
           ],
           "auroc_ovr_macro": [
-            0.7727,
-            0.7834
+            0.7759,
+            0.7862
           ]
         },
         "xgb_raw": {
           "f1_macro": [
-            0.503,
-            0.5149
+            0.5021,
+            0.5143
           ],
           "balanced_accuracy": [
-            0.5334,
-            0.5466
+            0.5309,
+            0.5439
           ],
           "cohen_kappa": [
-            0.3068,
-            0.3242
+            0.3034,
+            0.3218
           ],
           "quadratic_kappa": [
-            0.4413,
-            0.4646
+            0.4394,
+            0.4625
           ],
           "auroc_ovr_macro": [
-            0.7806,
-            0.7906
+            0.7755,
+            0.7859
           ]
         },
         "xgb_matched_minus_tabnet": {
           "f1_macro": [
-            0.0111,
-            0.0189
+            0.017,
+            0.026
           ],
           "balanced_accuracy": [
-            -0.0002,
-            0.0095
+            0.004,
+            0.0151
           ],
           "cohen_kappa": [
-            0.0033,
-            0.0115
+            0.008,
+            0.0175
           ],
           "quadratic_kappa": [
-            0.0141,
-            0.0233
+            0.0254,
+            0.0365
           ],
           "auroc_ovr_macro": [
-            0.0022,
-            0.0044
+            0.0048,
+            0.0078
           ]
         },
         "xgb_matched_minus_rules": {
           "f1_macro": [
-            0.1768,
-            0.1901
+            0.1834,
+            0.1961
           ],
           "balanced_accuracy": [
-            0.0986,
-            0.115
+            0.1037,
+            0.1196
           ],
           "cohen_kappa": [
-            0.2096,
-            0.2257
+            0.2152,
+            0.2308
           ],
           "quadratic_kappa": [
-            0.2565,
-            0.2757
+            0.2687,
+            0.2874
           ]
         },
         "xgb_raw_minus_tabnet": {
           "f1_macro": [
-            0.0187,
-            0.0279
+            0.0179,
+            0.0268
           ],
           "balanced_accuracy": [
-            0.0076,
-            0.0185
+            0.0049,
+            0.0156
           ],
           "cohen_kappa": [
-            0.0119,
-            0.0217
+            0.0087,
+            0.0183
           ],
           "quadratic_kappa": [
-            0.0293,
-            0.0406
+            0.027,
+            0.0383
           ],
           "auroc_ovr_macro": [
-            0.0093,
-            0.0124
+            0.0044,
+            0.0075
           ]
         },
         "xgb_raw_minus_rules": {
           "f1_macro": [
-            0.1851,
-            0.1982
+            0.1845,
+            0.1969
           ],
           "balanced_accuracy": [
-            0.1073,
-            0.1234
+            0.1047,
+            0.1201
           ],
           "cohen_kappa": [
-            0.219,
-            0.2351
+            0.2162,
+            0.2316
           ],
           "quadratic_kappa": [
-            0.2726,
-            0.2916
+            0.2703,
+            0.289
           ]
         }
       },
       "ece_calibrated": {
         "tabnet": 0.0058,
-        "xgb_matched": 0.0072,
-        "xgb_raw": 0.007
+        "xgb_matched": 0.0192,
+        "xgb_raw": 0.0191
       }
     }
   }

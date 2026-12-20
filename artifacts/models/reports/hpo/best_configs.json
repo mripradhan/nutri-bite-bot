@@ -1,5 +1,62 @@
 {
-  "tabnet": {},
+  "tabnet": {
+    "carb_sensitivity": {
+      "n_steps": 4,
+      "gamma": 1.7743296714319492,
+      "lambda_sparse": 2.2871776508024976e-06,
+      "lr": 0.01582618645665476,
+      "batch_size": 2048,
+      "virtual_batch_size": 128,
+      "mask_type": "entmax",
+      "class_balance": true,
+      "monotonic": false,
+      "n_d": 8,
+      "n_a": 8,
+      "constraint_set": "per_target"
+    },
+    "potassium_sensitivity": {
+      "n_steps": 6,
+      "gamma": 1.6224931116276071,
+      "lambda_sparse": 0.004157888650955684,
+      "lr": 0.0021359447787393875,
+      "batch_size": 4096,
+      "virtual_batch_size": 256,
+      "mask_type": "entmax",
+      "class_balance": true,
+      "monotonic": true,
+      "n_d": 24,
+      "n_a": 24,
+      "constraint_set": "per_target"
+    },
+    "protein_restriction": {
+      "n_steps": 8,
+      "gamma": 1.5211694126137192,
+      "lambda_sparse": 8.589543533491337e-06,
+      "lr": 0.01488843649101648,
+      "batch_size": 1024,
+      "virtual_batch_size": 128,
+      "mask_type": "entmax",
+      "class_balance": true,
+      "monotonic": false,
+      "n_d": 16,
+      "n_a": 16,
+      "constraint_set": "per_target"
+    },
+    "sodium_sensitivity": {
+      "n_steps": 6,
+      "gamma": 1.4090726098608988,
+      "lambda_sparse": 0.00010954930794959706,
+      "lr": 0.011193726590196958,
+      "batch_size": 1024,
+      "virtual_batch_size": 512,
+      "mask_type": "sparsemax",
+      "class_balance": true,
+      "monotonic": true,
+      "n_d": 8,
+      "n_a": 8,
+      "constraint_set": "per_target"
+    }
+  },
   "xgboost": {
     "carb_sensitivity": {
       "max_depth": 10,

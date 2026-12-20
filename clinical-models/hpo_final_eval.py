@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 
@@ -71,6 +72,8 @@ def stage_cv(args):
     df = load_frames(args.tag)
     train_df = df[df.split == "train"].reset_index(drop=True)  # test set never loaded into the CV
     done = pd.read_csv(CV_OUT) if CV_OUT.exists() else pd.DataFrame(columns=["repeat", "fold", "target", "arm"])
+    if "f1_macro" in done:  # a row torn by a crash mid-write is dropped (that fit is redone)
+        done = done.dropna(subset=["f1_macro"]).reset_index(drop=True)
     have = set(map(tuple, done[["repeat", "fold", "target", "arm"]].astype(str).to_numpy()))
     t0 = time.time()
     for r, fold, tr, va in repeated_folds(train_df, args.n_repeats, args.n_folds):
@@ -80,7 +83,12 @@ def stage_cv(args):
                     continue
                 res = fit_score(arm, best.get(arm, {}).get(target, {}), target, tr, va, args.tag, args.xgb_device)
                 row = pd.DataFrame([{"repeat": r, "fold": fold, "target": target, "arm": arm, **res}])
-                row.to_csv(CV_OUT, mode="a", header=not CV_OUT.exists(), index=False)  # checkpoint every fit
+                # checkpoint every fit, atomically: write a temp file and swap it in, so a crash or power
+                # loss leaves either the previous file or the new one, never a torn row
+                done = pd.concat([done, row], ignore_index=True) if len(done) else row
+                tmp = CV_OUT.with_suffix(".csv.tmp")
+                done.to_csv(tmp, index=False)
+                os.replace(tmp, CV_OUT)
                 print(f"  r{r} f{fold} {target:<24} {arm:<8} macro-F1 {res['f1_macro']:.4f} "
                       f"({res['fit_seconds']:.0f}s, elapsed {(time.time() - t0) / 60:.1f} min)", flush=True)
     res = pd.read_csv(CV_OUT)

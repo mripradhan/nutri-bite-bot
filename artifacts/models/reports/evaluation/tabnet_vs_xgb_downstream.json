@@ -1,205 +1,217 @@
 {
-  "xgboost_variant": "xgb_raw (Table 6 configuration)",
+  "xgboost_variant": "xgb_raw, tuned per target (best_configs.json), per-target native monotone constraints",
   "best_iterations": {
-    "sodium_sensitivity": 67,
-    "potassium_sensitivity": 116,
-    "protein_restriction": 115,
-    "carb_sensitivity": 158
+    "sodium_sensitivity": [
+      243,
+      160
+    ],
+    "potassium_sensitivity": [
+      357,
+      222
+    ],
+    "protein_restriction": [
+      189,
+      122
+    ],
+    "carb_sensitivity": [
+      301,
+      267
+    ]
   },
   "attribution": {
     "sodium_sensitivity": {
       "n_patients": 1000,
       "tabnet_attention": {
         "k1": {
-          "mean_drop_top": 0.1259,
-          "mean_drop_random": 0.019,
-          "pct_patients_top_gt_random": 80.3
+          "mean_drop_top": 0.1274,
+          "mean_drop_random": 0.0204,
+          "pct_patients_top_gt_random": 82.0
         },
         "k2": {
-          "mean_drop_top": 0.1761,
-          "mean_drop_random": 0.0382,
-          "pct_patients_top_gt_random": 87.4
+          "mean_drop_top": 0.185,
+          "mean_drop_random": 0.0396,
+          "pct_patients_top_gt_random": 88.8
         },
         "k3": {
-          "mean_drop_top": 0.203,
-          "mean_drop_random": 0.0569,
-          "pct_patients_top_gt_random": 90.8
+          "mean_drop_top": 0.2163,
+          "mean_drop_random": 0.0603,
+          "pct_patients_top_gt_random": 92.4
         },
-        "stability_top3_jaccard_mean": 0.945,
-        "stability_top1_same_pct": 94.8
+        "stability_top3_jaccard_mean": 0.943,
+        "stability_top1_same_pct": 94.6
       },
       "xgboost_treeshap": {
         "k1": {
-          "mean_drop_top": 0.1326,
-          "mean_drop_random": 0.0176,
-          "pct_patients_top_gt_random": 90.2
+          "mean_drop_top": 0.127,
+          "mean_drop_random": 0.0203,
+          "pct_patients_top_gt_random": 83.2
         },
         "k2": {
-          "mean_drop_top": 0.1804,
-          "mean_drop_random": 0.0365,
-          "pct_patients_top_gt_random": 91.8
+          "mean_drop_top": 0.183,
+          "mean_drop_random": 0.0415,
+          "pct_patients_top_gt_random": 86.4
         },
         "k3": {
-          "mean_drop_top": 0.1944,
-          "mean_drop_random": 0.0565,
-          "pct_patients_top_gt_random": 91.5
+          "mean_drop_top": 0.2071,
+          "mean_drop_random": 0.0635,
+          "pct_patients_top_gt_random": 89.7
         },
-        "stability_top3_jaccard_mean": 0.88,
-        "stability_top1_same_pct": 93.5
+        "stability_top3_jaccard_mean": 0.895,
+        "stability_top1_same_pct": 94.3
       }
     },
     "potassium_sensitivity": {
       "n_patients": 1000,
       "tabnet_attention": {
         "k1": {
-          "mean_drop_top": 0.0488,
+          "mean_drop_top": 0.0498,
           "mean_drop_random": 0.0067,
           "pct_patients_top_gt_random": 85.8
         },
         "k2": {
-          "mean_drop_top": 0.0637,
-          "mean_drop_random": 0.0146,
-          "pct_patients_top_gt_random": 80.3
+          "mean_drop_top": 0.0611,
+          "mean_drop_random": 0.013,
+          "pct_patients_top_gt_random": 78.8
         },
         "k3": {
-          "mean_drop_top": 0.0703,
-          "mean_drop_random": 0.021,
-          "pct_patients_top_gt_random": 80.4
+          "mean_drop_top": 0.0687,
+          "mean_drop_random": 0.0209,
+          "pct_patients_top_gt_random": 79.9
         },
-        "stability_top3_jaccard_mean": 0.945,
-        "stability_top1_same_pct": 95.8
+        "stability_top3_jaccard_mean": 0.948,
+        "stability_top1_same_pct": 96.3
       },
       "xgboost_treeshap": {
         "k1": {
-          "mean_drop_top": 0.0424,
-          "mean_drop_random": 0.0047,
-          "pct_patients_top_gt_random": 76.8
+          "mean_drop_top": 0.0401,
+          "mean_drop_random": 0.0067,
+          "pct_patients_top_gt_random": 77.0
         },
         "k2": {
-          "mean_drop_top": 0.049,
-          "mean_drop_random": 0.0115,
-          "pct_patients_top_gt_random": 72.1
+          "mean_drop_top": 0.0483,
+          "mean_drop_random": 0.0125,
+          "pct_patients_top_gt_random": 70.5
         },
         "k3": {
-          "mean_drop_top": 0.0537,
-          "mean_drop_random": 0.0159,
-          "pct_patients_top_gt_random": 70.7
+          "mean_drop_top": 0.0595,
+          "mean_drop_random": 0.0179,
+          "pct_patients_top_gt_random": 73.1
         },
-        "stability_top3_jaccard_mean": 0.805,
-        "stability_top1_same_pct": 90.6
+        "stability_top3_jaccard_mean": 0.865,
+        "stability_top1_same_pct": 93.0
       }
     },
     "protein_restriction": {
       "n_patients": 1000,
       "tabnet_attention": {
         "k1": {
-          "mean_drop_top": 0.0559,
-          "mean_drop_random": 0.0142,
-          "pct_patients_top_gt_random": 61.4
+          "mean_drop_top": 0.0719,
+          "mean_drop_random": 0.016,
+          "pct_patients_top_gt_random": 65.2
         },
         "k2": {
-          "mean_drop_top": 0.0788,
-          "mean_drop_random": 0.0253,
-          "pct_patients_top_gt_random": 66.5
+          "mean_drop_top": 0.0993,
+          "mean_drop_random": 0.0319,
+          "pct_patients_top_gt_random": 67.7
         },
         "k3": {
-          "mean_drop_top": 0.0911,
-          "mean_drop_random": 0.0386,
-          "pct_patients_top_gt_random": 69.6
+          "mean_drop_top": 0.1128,
+          "mean_drop_random": 0.0456,
+          "pct_patients_top_gt_random": 73.6
         },
-        "stability_top3_jaccard_mean": 0.928,
-        "stability_top1_same_pct": 91.9
+        "stability_top3_jaccard_mean": 0.923,
+        "stability_top1_same_pct": 92.6
       },
       "xgboost_treeshap": {
         "k1": {
-          "mean_drop_top": 0.0534,
-          "mean_drop_random": 0.0116,
-          "pct_patients_top_gt_random": 65.8
+          "mean_drop_top": 0.0596,
+          "mean_drop_random": 0.01,
+          "pct_patients_top_gt_random": 69.4
         },
         "k2": {
-          "mean_drop_top": 0.078,
-          "mean_drop_random": 0.0219,
-          "pct_patients_top_gt_random": 68.5
+          "mean_drop_top": 0.08,
+          "mean_drop_random": 0.021,
+          "pct_patients_top_gt_random": 72.9
         },
         "k3": {
-          "mean_drop_top": 0.0987,
-          "mean_drop_random": 0.0329,
-          "pct_patients_top_gt_random": 74.2
+          "mean_drop_top": 0.0899,
+          "mean_drop_random": 0.0305,
+          "pct_patients_top_gt_random": 75.9
         },
-        "stability_top3_jaccard_mean": 0.764,
-        "stability_top1_same_pct": 79.6
+        "stability_top3_jaccard_mean": 0.853,
+        "stability_top1_same_pct": 89.1
       }
     },
     "carb_sensitivity": {
       "n_patients": 1000,
       "tabnet_attention": {
         "k1": {
-          "mean_drop_top": 0.0557,
-          "mean_drop_random": 0.0075,
-          "pct_patients_top_gt_random": 68.4
+          "mean_drop_top": 0.0602,
+          "mean_drop_random": 0.0077,
+          "pct_patients_top_gt_random": 69.4
         },
         "k2": {
-          "mean_drop_top": 0.0884,
-          "mean_drop_random": 0.0165,
-          "pct_patients_top_gt_random": 76.8
+          "mean_drop_top": 0.0968,
+          "mean_drop_random": 0.0166,
+          "pct_patients_top_gt_random": 77.4
         },
         "k3": {
-          "mean_drop_top": 0.0978,
-          "mean_drop_random": 0.0253,
-          "pct_patients_top_gt_random": 75.6
+          "mean_drop_top": 0.1049,
+          "mean_drop_random": 0.0225,
+          "pct_patients_top_gt_random": 77.4
         },
-        "stability_top3_jaccard_mean": 0.944,
-        "stability_top1_same_pct": 95.0
+        "stability_top3_jaccard_mean": 0.95,
+        "stability_top1_same_pct": 94.2
       },
       "xgboost_treeshap": {
         "k1": {
-          "mean_drop_top": 0.0847,
-          "mean_drop_random": 0.0074,
-          "pct_patients_top_gt_random": 81.1
+          "mean_drop_top": 0.079,
+          "mean_drop_random": 0.0065,
+          "pct_patients_top_gt_random": 79.4
         },
         "k2": {
-          "mean_drop_top": 0.0998,
-          "mean_drop_random": 0.0132,
-          "pct_patients_top_gt_random": 80.2
+          "mean_drop_top": 0.0986,
+          "mean_drop_random": 0.0153,
+          "pct_patients_top_gt_random": 79.8
         },
         "k3": {
-          "mean_drop_top": 0.1058,
-          "mean_drop_random": 0.024,
-          "pct_patients_top_gt_random": 78.5
+          "mean_drop_top": 0.1045,
+          "mean_drop_random": 0.0203,
+          "pct_patients_top_gt_random": 77.0
         },
-        "stability_top3_jaccard_mean": 0.871,
-        "stability_top1_same_pct": 92.9
+        "stability_top3_jaccard_mean": 0.852,
+        "stability_top1_same_pct": 96.9
       }
     }
   },
   "latency": {
     "note": "single patient, all four targets, one CPU thread, 200 repetitions after 20 warm-up",
-    "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "cpu": null,
     "tabnet_predict": {
-      "median_ms": 21.75,
-      "p95_ms": 24.59
+      "median_ms": 19.88,
+      "p95_ms": 23.43
     },
     "tabnet_predict_plus_attention": {
-      "median_ms": 44.03,
-      "p95_ms": 47.48
+      "median_ms": 39.95,
+      "p95_ms": 45.06
     },
     "xgboost_predict": {
-      "median_ms": 7.98,
-      "p95_ms": 8.74
+      "median_ms": 16.18,
+      "p95_ms": 19.56
     },
     "xgboost_predict_plus_treeshap": {
-      "median_ms": 50.32,
-      "p95_ms": 54.82
+      "median_ms": 251.17,
+      "p95_ms": 308.72
     },
     "serialized_size_bytes": {
       "tabnet_dir": 872584,
-      "xgboost_json": 18481068
+      "xgboost_json": 92940140
     },
     "xgboost_trees_per_target": {
-      "sodium_sensitivity": 204,
-      "potassium_sensitivity": 351,
-      "protein_restriction": 348,
-      "carb_sensitivity": 477
+      "sodium_sensitivity": 405,
+      "potassium_sensitivity": 581,
+      "protein_restriction": 313,
+      "carb_sensitivity": 570
     }
   },
   "ceilings": {
@@ -208,78 +220,78 @@
     "within_tolerance": 0.25,
     "vs_oracle_nutrient_bound_pairs": {
       "tabnet": {
-        "n_pairs": 190749,
+        "n_pairs": 190617,
         "median_ratio": 1.0,
-        "mean_abs_log2_ratio": 0.264,
-        "pct_within_25pct": 79.0,
-        "pct_more_permissive_gt_25pct": 19.6,
-        "pct_more_restrictive_lt_25pct": 1.4,
-        "pct_same_portion_label": 89.8,
+        "mean_abs_log2_ratio": 0.266,
+        "pct_within_25pct": 79.1,
+        "pct_more_permissive_gt_25pct": 19.4,
+        "pct_more_restrictive_lt_25pct": 1.5,
+        "pct_same_portion_label": 89.9,
         "pct_label_looser": 8.0,
         "pct_allowed_where_ref_avoid": 0.0
       },
       "xgboost": {
-        "n_pairs": 190749,
+        "n_pairs": 190617,
         "median_ratio": 1.0,
-        "mean_abs_log2_ratio": 0.262,
-        "pct_within_25pct": 79.2,
-        "pct_more_permissive_gt_25pct": 19.8,
-        "pct_more_restrictive_lt_25pct": 1.0,
-        "pct_same_portion_label": 90.2,
-        "pct_label_looser": 8.1,
+        "mean_abs_log2_ratio": 0.269,
+        "pct_within_25pct": 79.4,
+        "pct_more_permissive_gt_25pct": 20.0,
+        "pct_more_restrictive_lt_25pct": 0.6,
+        "pct_same_portion_label": 89.9,
+        "pct_label_looser": 8.5,
         "pct_allowed_where_ref_avoid": 0.0
       },
       "rules": {
-        "n_pairs": 190749,
+        "n_pairs": 190617,
         "median_ratio": 1.0,
-        "mean_abs_log2_ratio": 0.614,
-        "pct_within_25pct": 50.8,
-        "pct_more_permissive_gt_25pct": 8.5,
-        "pct_more_restrictive_lt_25pct": 40.7,
-        "pct_same_portion_label": 77.2,
-        "pct_label_looser": 3.6,
+        "mean_abs_log2_ratio": 0.605,
+        "pct_within_25pct": 51.4,
+        "pct_more_permissive_gt_25pct": 8.2,
+        "pct_more_restrictive_lt_25pct": 40.5,
+        "pct_same_portion_label": 77.4,
+        "pct_label_looser": 3.4,
         "pct_allowed_where_ref_avoid": 0.0
       },
       "constant": {
-        "n_pairs": 190749,
-        "median_ratio": 0.931,
-        "mean_abs_log2_ratio": 0.477,
-        "pct_within_25pct": 44.1,
-        "pct_more_permissive_gt_25pct": 13.1,
-        "pct_more_restrictive_lt_25pct": 42.9,
-        "pct_same_portion_label": 74.0,
-        "pct_label_looser": 3.7,
+        "n_pairs": 190617,
+        "median_ratio": 0.91,
+        "mean_abs_log2_ratio": 0.485,
+        "pct_within_25pct": 43.3,
+        "pct_more_permissive_gt_25pct": 13.4,
+        "pct_more_restrictive_lt_25pct": 43.3,
+        "pct_same_portion_label": 73.6,
+        "pct_label_looser": 3.8,
         "pct_allowed_where_ref_avoid": 0.0
       }
     },
     "xgboost_vs_tabnet_pairs_bound_in_either": {
-      "n_pairs": 182691,
+      "n_pairs": 182784,
       "median_ratio": 1.0,
-      "mean_abs_log2_ratio": 0.019,
-      "pct_within_25pct": 99.7,
-      "pct_more_permissive_gt_25pct": 0.3,
+      "mean_abs_log2_ratio": 0.025,
+      "pct_within_25pct": 98.7,
+      "pct_more_permissive_gt_25pct": 1.3,
       "pct_more_restrictive_lt_25pct": 0.0,
-      "pct_same_portion_label": 98.6,
-      "pct_label_looser": 0.9,
+      "pct_same_portion_label": 98.5,
+      "pct_label_looser": 1.3,
       "pct_allowed_where_ref_avoid": 0.0
     },
     "paired_closer_to_oracle": {
-      "tabnet_closer_pct": 18.4,
-      "xgboost_closer_pct": 29.8,
-      "tie_pct": 51.8
+      "tabnet_closer_pct": 23.4,
+      "xgboost_closer_pct": 25.1,
+      "tie_pct": 51.4
     },
     "diff_pct_within_xgb_minus_tabnet": {
-      "point": 0.2,
+      "point": 0.29,
       "ci95_patient_bootstrap": [
-        0.01,
-        0.4
+        0.08,
+        0.49
       ]
     },
     "severity_correlation_tabnet_xgb": {
       "sodium_sensitivity": 0.952,
-      "potassium_sensitivity": 0.954,
-      "protein_restriction": 0.877,
-      "carb_sensitivity": 0.965
+      "potassium_sensitivity": 0.97,
+      "protein_restriction": 0.864,
+      "carb_sensitivity": 0.969
     }
   },
   "caveat": "The oracle ceilings use observed outcome levels, themselves proxies; closeness to them is not clinical validity. Deletion and noise tests measure faithfulness to the model and stability, not clinical correctness of the explanations."

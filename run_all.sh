@@ -109,9 +109,9 @@ stage_downstream() {
   if [[ $mimic == 1 ]]; then
     run evaluate_model1        $PY evaluate_model1.py --tag v3.1
     run repeated_cv            $PY repeated_cv.py --tag v3.1 --n-repeats "${CV_REPEATS:-3}" --n-folds "${CV_FOLDS:-3}"
-    run gbm_test               $PY baselines_gbm.py --mode test --constraints per_target --native-monotone --device cuda
+    run gbm_test               $PY baselines_gbm.py --mode test --constraints per_target --native-monotone --ordinal --device cuda
     run gbm_cv                 $PY baselines_gbm.py --mode cv --n-repeats "${CV_REPEATS:-3}" --n-folds "${CV_FOLDS:-3}" \
-                                   --constraints per_target --native-monotone --device cuda
+                                   --constraints per_target --native-monotone --ordinal --device cuda
     run parameter_sensitivity  $PY parameter_sensitivity.py
     run ceiling_sensitivity    $PY ceiling_sensitivity.py
     run error_propagation      $PY error_propagation_eval.py

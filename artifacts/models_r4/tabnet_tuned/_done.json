@@ -1,0 +1,125 @@
+{
+  "run_key": {
+    "tag": "v3.1",
+    "constraints": "per_target",
+    "configs": "C:\\Gayathri\\BITE_BOT\\nutri-bite-bot\\artifacts\\models\\reports\\hpo\\best_configs.json",
+    "out_root": "C:\\Gayathri\\BITE_BOT\\nutri-bite-bot\\artifacts\\models_r4",
+    "name_suffix": "_tuned",
+    "no_native_monotone": false,
+    "xgb_multiclass": false,
+    "xgb_device": "cuda",
+    "seed": 42,
+    "evaluate_test": true,
+    "configs_sha256": "31e3c500828ba521fa6963b7ce2885a8012e3ef3a8c86a42265d2aa4adc6e723"
+  },
+  "summary": {
+    "validation_fold0": {
+      "sodium_sensitivity": {
+        "n": 32322,
+        "accuracy": 0.552688571251779,
+        "balanced_accuracy": 0.5228066370326497,
+        "precision_macro": 0.4171148745911069,
+        "recall_macro": 0.5228066370326497,
+        "f1_macro": 0.3926531355875664,
+        "f1_weighted": 0.622137165682554,
+        "cohen_kappa": 0.17295530955634042,
+        "quadratic_kappa": 0.22541418301096305,
+        "auroc_ovr_macro": 0.7504083455805376,
+        "log_loss": 0.5379806113883593
+      },
+      "potassium_sensitivity": {
+        "n": 39098,
+        "accuracy": 0.6568622435930227,
+        "balanced_accuracy": 0.4788911596267315,
+        "precision_macro": 0.4129925076718792,
+        "recall_macro": 0.4788911596267315,
+        "f1_macro": 0.4150145235428235,
+        "f1_weighted": 0.713280371194072,
+        "cohen_kappa": 0.1725098670155838,
+        "quadratic_kappa": 0.24491420202722003,
+        "auroc_ovr_macro": 0.7243031731730766,
+        "log_loss": 0.471427501993269
+      },
+      "protein_restriction": {
+        "n": 39018,
+        "accuracy": 0.5696088984571224,
+        "balanced_accuracy": 0.4997011939140697,
+        "precision_macro": 0.4254865328827753,
+        "recall_macro": 0.4997011939140697,
+        "f1_macro": 0.4041804252310551,
+        "f1_weighted": 0.6401047478141595,
+        "cohen_kappa": 0.16808549576156462,
+        "quadratic_kappa": 0.09557478998542945,
+        "auroc_ovr_macro": 0.6914729130734084,
+        "log_loss": 0.5227974522566524
+      },
+      "carb_sensitivity": {
+        "n": 38877,
+        "accuracy": 0.6833346194408004,
+        "balanced_accuracy": 0.5434770088532136,
+        "precision_macro": 0.4983775534336876,
+        "recall_macro": 0.5434770088532136,
+        "f1_macro": 0.5123225314635337,
+        "f1_weighted": 0.7057924862209279,
+        "cohen_kappa": 0.32181570572698526,
+        "quadratic_kappa": 0.45664227156052595,
+        "auroc_ovr_macro": 0.7764107524740673,
+        "log_loss": 0.6084177196641547
+      }
+    },
+    "test": {
+      "sodium_sensitivity": {
+        "n": 40645,
+        "accuracy": 0.5582728502890885,
+        "balanced_accuracy": 0.5176190060979678,
+        "precision_macro": 0.4130731107769056,
+        "recall_macro": 0.5176190060979678,
+        "f1_macro": 0.38880021114337565,
+        "f1_weighted": 0.6291990086649293,
+        "cohen_kappa": 0.1689856137643161,
+        "quadratic_kappa": 0.22619857244062624,
+        "auroc_ovr_macro": 0.7540921119811809,
+        "log_loss": 0.5258202386657801
+      },
+      "potassium_sensitivity": {
+        "n": 49803,
+        "accuracy": 0.6530731080457001,
+        "balanced_accuracy": 0.4775565218223021,
+        "precision_macro": 0.41294678401499635,
+        "recall_macro": 0.4775565218223021,
+        "f1_macro": 0.414401388464567,
+        "f1_weighted": 0.7096722023929715,
+        "cohen_kappa": 0.17242541299196534,
+        "quadratic_kappa": 0.2436575532653772,
+        "auroc_ovr_macro": 0.7214876293006013,
+        "log_loss": 0.47823286691757455
+      },
+      "protein_restriction": {
+        "n": 49705,
+        "accuracy": 0.5768634946182477,
+        "balanced_accuracy": 0.49886204831100683,
+        "precision_macro": 0.4253944847444218,
+        "recall_macro": 0.49886204831100683,
+        "f1_macro": 0.4045433625985464,
+        "f1_weighted": 0.6476232027973476,
+        "cohen_kappa": 0.17095716922432425,
+        "quadratic_kappa": 0.10201181034395002,
+        "auroc_ovr_macro": 0.6897707857999097,
+        "log_loss": 0.5171432297935876
+      },
+      "carb_sensitivity": {
+        "n": 49530,
+        "accuracy": 0.6835251362810418,
+        "balanced_accuracy": 0.5403769442490086,
+        "precision_macro": 0.4939416821270963,
+        "recall_macro": 0.5403769442490086,
+        "f1_macro": 0.5078034451666152,
+        "f1_weighted": 0.707991218308498,
+        "cohen_kappa": 0.314820884953252,
+        "quadratic_kappa": 0.44839434987243787,
+        "auroc_ovr_macro": 0.7770930464695537,
+        "log_loss": 0.5969970731387677
+      }
+    }
+  }
+}

@@ -26,7 +26,9 @@ Configurations
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -190,15 +192,42 @@ def main():
     print(f"Device: {device_name()} | constraints: {args.constraints}")
     df = load_frames(args.tag)
     summary = {}
+    # Resume after a crash (R4_SKIP_DONE=1, set by the overnight resume/chain scripts): a backend whose
+    # output dir holds a _done.json written for these exact arguments and configs is not retrained.
+    # The marker is written only after the artifact save (and its reload check) succeeded.
+    skip_done = os.environ.get("R4_SKIP_DONE") == "1"
+    run_key = {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items() if k != "backend"}
+    run_key["configs_sha256"] = hashlib.sha256(args.configs.read_bytes()).hexdigest() if args.configs else None
+
+    def finished(name):
+        marker = out_root / name / "_done.json"
+        if skip_done and marker.exists():
+            m = json.loads(marker.read_text())
+            if m.get("run_key") == run_key:
+                print(f"{name}: already trained with these arguments ({marker}); skipping (R4_SKIP_DONE=1)")
+                return m["summary"]
+        return None
+
+    def mark_done(name, s):
+        (out_root / name / "_done.json").write_text(json.dumps({"run_key": run_key, "summary": s}, indent=2))
+
     if args.backend in ("tabnet", "both"):
-        val, test = train_tabnet(df, configs.get("tabnet", {}), args.constraints,
-                                 out_root / f"tabnet{args.name_suffix}", args.tag, args.evaluate_test)
-        summary["tabnet"] = {"validation_fold0": val, "test": test}
+        name = f"tabnet{args.name_suffix}"
+        summary["tabnet"] = finished(name)
+        if summary["tabnet"] is None:
+            val, test = train_tabnet(df, configs.get("tabnet", {}), args.constraints,
+                                     out_root / name, args.tag, args.evaluate_test)
+            summary["tabnet"] = {"validation_fold0": val, "test": test}
+            mark_done(name, summary["tabnet"])
     if args.backend in ("xgboost", "both"):
-        val, test = train_xgboost(df, configs.get("xgboost", {}), args.constraints,
-                                  out_root / f"xgboost{args.name_suffix}", args.tag, args.evaluate_test,
-                                  not args.no_native_monotone, args.xgb_device, args.seed, not args.xgb_multiclass)
-        summary["xgboost"] = {"validation_fold0": val, "test": test}
+        name = f"xgboost{args.name_suffix}"
+        summary["xgboost"] = finished(name)
+        if summary["xgboost"] is None:
+            val, test = train_xgboost(df, configs.get("xgboost", {}), args.constraints,
+                                      out_root / name, args.tag, args.evaluate_test,
+                                      not args.no_native_monotone, args.xgb_device, args.seed, not args.xgb_multiclass)
+            summary["xgboost"] = {"validation_fold0": val, "test": test}
+            mark_done(name, summary["xgboost"])
 
     print("\nValidation (CV fold 0) macro-F1:")
     for b, s in summary.items():

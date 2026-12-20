@@ -230,6 +230,12 @@ def save_xgboost_ordinal(models, model_dir: Path, target: str) -> None:
 
 
 def _load_booster(path: Path):
+    # On Windows, torch's DLLs fail to initialise (WinError 1114) if xgboost was loaded first in the
+    # process, which breaks any later torch import (TabNet, cohort loading). Load torch first when present.
+    try:
+        import torch  # noqa: F401
+    except ImportError:
+        pass
     import xgboost as xgb  # imported lazily: only needed when the xgboost backend is deployed
 
     if not path.exists():
