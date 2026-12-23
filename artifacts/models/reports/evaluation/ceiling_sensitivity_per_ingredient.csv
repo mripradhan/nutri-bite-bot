@@ -1,105 +1,105 @@
 scenario,ingredient,n,median_ratio,pct_within
-tabnet,"Amaranth seed, black",3000,1.0,91.9
-tabnet,"Amaranth seed, pale brown",3000,1.0,90.1
-tabnet,Bajra (Pearl millet),3000,1.0,77.4
-tabnet,Barley,3000,0.983,75.4
-tabnet,Jowar (Sorghum),3000,0.991,79.5
-tabnet,"Maize, dry",3000,1.0,81.6
-tabnet,"Maize, tender",3000,1.0,80.4
-tabnet,Ragi (Finger millet),3000,0.977,79.6
-tabnet,"Rice, brown",3000,1.0,80.9
-tabnet,"Rice, milled (white)",3000,0.968,74.2
-tabnet,"Wheat flour, atta",3000,1.0,81.4
-tabnet,"Wheat, whole",3000,1.0,81.4
-tabnet,Bengal gram dal (Chana dal),3000,1.0,81.7
-tabnet,"Bengal gram, whole (Kabuli chana)",3000,0.993,81.7
-tabnet,Black gram dal (Urad dal),3000,1.0,84.0
-tabnet,"Black gram, whole",3000,0.98,81.8
-tabnet,Green gram dal (Moong dal),3000,0.973,81.6
-tabnet,"Green gram, whole",3000,0.996,81.8
-tabnet,Lentil (Masoor dal),3000,0.971,83.9
-tabnet,"Peas, dry (Matar)",3000,1.0,81.6
-tabnet,Rajmah (Kidney beans),3000,1.0,83.2
-tabnet,Red gram dal (Toor dal),3000,0.976,78.9
-tabnet,Soybean,3000,0.973,86.0
-tabnet,Agathi leaves,3000,0.967,80.2
-tabnet,"Amaranth leaves, green",3000,1.0,92.0
-tabnet,Cabbage,3000,1.0,97.5
-tabnet,Cauliflower leaves,3000,1.0,89.1
-tabnet,Colocasia leaves (Arbi leaves),3000,0.974,84.5
-tabnet,Drumstick leaves (Moringa),3000,0.984,83.4
-tabnet,Fenugreek leaves (Methi),3000,1.0,90.3
-tabnet,Lettuce,3000,1.0,93.8
-tabnet,Mustard leaves (Sarson),3000,1.0,92.0
-tabnet,Spinach (Palak),3000,0.969,81.9
-tabnet,Ash gourd (Petha),3000,1.0,97.5
-tabnet,Bitter gourd (Karela),3000,1.0,91.0
-tabnet,Bottle gourd (Lauki),3000,1.0,97.5
-tabnet,Brinjal (Eggplant),3000,1.0,94.3
-tabnet,"Capsicum, green (Bell pepper)",3000,1.0,94.3
-tabnet,Cauliflower (Phool gobhi),3000,1.0,92.7
-tabnet,Cluster beans (Gawar),3000,1.0,92.0
-tabnet,Cucumber,3000,1.0,94.3
-tabnet,Drumstick (Moringa pod),3000,1.0,92.0
-tabnet,Ladies finger (Bhindi/Okra),3000,1.0,92.4
-tabnet,"Mango, green raw",3000,1.0,85.9
-tabnet,Onion stalk (Spring onion),3000,1.0,92.4
-tabnet,"Peas, fresh (Matar)",3000,0.979,82.1
-tabnet,"Plantain, green (Raw banana)",3000,1.0,79.6
-tabnet,Pumpkin (Kaddu),3000,1.0,90.1
-tabnet,Ridge gourd (Tori),3000,1.0,97.5
-tabnet,"Tomato, ripe",3000,1.0,90.1
-tabnet,Apple,3000,1.0,87.6
-tabnet,"Banana, ripe",3000,1.0,76.4
-tabnet,"Dates, dry",3000,0.958,71.1
-tabnet,Fig (Anjeer),3000,1.0,78.3
-tabnet,Gooseberry (Amla),3000,1.0,94.3
-tabnet,"Grapes, black",3000,1.0,83.0
-tabnet,Guava,3000,1.0,90.4
-tabnet,"Mango, ripe",3000,1.0,86.2
-tabnet,Orange,3000,1.0,85.9
-tabnet,"Papaya, ripe",3000,1.0,90.2
-tabnet,Pineapple (Ananas),3000,1.0,89.4
-tabnet,Pomegranate (Anar),3000,1.0,84.2
-tabnet,Strawberry,3000,1.0,97.5
-tabnet,Watermelon (Tarbooz),3000,1.0,97.5
-tabnet,Beetroot (Chukandar),3000,1.0,84.3
-tabnet,Carrot (Gajar),3000,1.0,86.1
-tabnet,Colocasia (Arbi),3000,0.976,78.3
-tabnet,Potato (Aloo),3000,1.0,79.0
-tabnet,Radish (Mooli),3000,1.0,91.6
-tabnet,Sweet potato (Shakarkand),3000,1.0,71.5
-tabnet,Tapioca (Cassava),3000,1.0,79.5
-tabnet,Yam (Suran),3000,1.0,76.4
-tabnet,Green chillies (Hari mirch),3000,1.0,89.0
-tabnet,Coriander leaves (Dhania),3000,1.0,82.6
-tabnet,Curry leaves (Kadi patta),3000,0.97,75.9
-tabnet,Garlic (Lahsun),3000,1.0,84.5
-tabnet,Ginger (Adrak),3000,1.0,78.6
-tabnet,Mint leaves (Pudina),3000,1.0,92.0
-tabnet,Onion (Pyaz),3000,1.0,87.0
-tabnet,Tamarind (Imli),3000,0.97,72.9
-tabnet,Almonds (Badam),3000,1.0,90.6
-tabnet,Cashewnut (Kaju),3000,1.0,88.4
-tabnet,"Coconut, dry (Copra)",3000,1.0,80.9
-tabnet,"Coconut, fresh (Nariyal)",3000,1.0,89.8
-tabnet,Groundnut (Moongphali/Peanut),3000,0.972,88.3
-tabnet,Sesame seeds (Til),3000,1.0,97.7
-tabnet,Walnuts (Akhrot),3000,1.0,95.7
-tabnet,"Milk, buffalo",3000,1.0,97.7
-tabnet,"Milk, cow (whole)",3000,1.0,94.4
-tabnet,Curd (Dahi/Yogurt),3000,1.0,93.5
-tabnet,Paneer (Cottage cheese),3000,0.972,92.2
-tabnet,Ghee,3000,1.0,100.0
-tabnet,Khoya (Mawa),3000,1.0,84.9
-tabnet,"Chicken, breast",3000,0.965,90.3
-tabnet,"Chicken, leg",3000,0.965,90.3
-tabnet,Mutton (Goat meat),3000,0.964,90.3
-tabnet,"Egg, whole, boiled",3000,0.973,88.7
-tabnet,Sardine (Mathi),3000,1.0,92.2
-tabnet,Pomfret (White),3000,0.965,90.3
-tabnet,Prawn (Jhinga),3000,0.965,88.7
-tabnet,Rohu fish,3000,0.965,90.3
+xgboost,"Amaranth seed, black",3000,1.0,92.4
+xgboost,"Amaranth seed, pale brown",3000,1.0,90.1
+xgboost,Bajra (Pearl millet),3000,1.0,78.0
+xgboost,Barley,3000,1.0,76.2
+xgboost,Jowar (Sorghum),3000,1.0,80.5
+xgboost,"Maize, dry",3000,1.0,82.0
+xgboost,"Maize, tender",3000,1.0,81.4
+xgboost,Ragi (Finger millet),3000,0.981,80.7
+xgboost,"Rice, brown",3000,1.0,81.8
+xgboost,"Rice, milled (white)",3000,0.968,76.5
+xgboost,"Wheat flour, atta",3000,1.0,82.0
+xgboost,"Wheat, whole",3000,1.0,82.0
+xgboost,Bengal gram dal (Chana dal),3000,1.0,82.1
+xgboost,"Bengal gram, whole (Kabuli chana)",3000,1.0,82.1
+xgboost,Black gram dal (Urad dal),3000,1.0,84.4
+xgboost,"Black gram, whole",3000,0.982,82.2
+xgboost,Green gram dal (Moong dal),3000,0.974,82.1
+xgboost,"Green gram, whole",3000,0.999,82.2
+xgboost,Lentil (Masoor dal),3000,0.971,84.3
+xgboost,"Peas, dry (Matar)",3000,1.0,82.1
+xgboost,Rajmah (Kidney beans),3000,1.0,83.4
+xgboost,Red gram dal (Toor dal),3000,0.979,79.0
+xgboost,Soybean,3000,0.975,86.0
+xgboost,Agathi leaves,3000,0.968,79.7
+xgboost,"Amaranth leaves, green",3000,1.0,92.0
+xgboost,Cabbage,3000,1.0,97.5
+xgboost,Cauliflower leaves,3000,1.0,88.9
+xgboost,Colocasia leaves (Arbi leaves),3000,0.975,84.5
+xgboost,Drumstick leaves (Moringa),3000,0.985,83.4
+xgboost,Fenugreek leaves (Methi),3000,1.0,90.3
+xgboost,Lettuce,3000,1.0,93.8
+xgboost,Mustard leaves (Sarson),3000,1.0,92.0
+xgboost,Spinach (Palak),3000,0.969,81.9
+xgboost,Ash gourd (Petha),3000,1.0,97.5
+xgboost,Bitter gourd (Karela),3000,1.0,91.0
+xgboost,Bottle gourd (Lauki),3000,1.0,97.5
+xgboost,Brinjal (Eggplant),3000,1.0,94.3
+xgboost,"Capsicum, green (Bell pepper)",3000,1.0,94.3
+xgboost,Cauliflower (Phool gobhi),3000,1.0,92.7
+xgboost,Cluster beans (Gawar),3000,1.0,92.0
+xgboost,Cucumber,3000,1.0,94.3
+xgboost,Drumstick (Moringa pod),3000,1.0,92.0
+xgboost,Ladies finger (Bhindi/Okra),3000,1.0,92.4
+xgboost,"Mango, green raw",3000,1.0,86.2
+xgboost,Onion stalk (Spring onion),3000,1.0,92.4
+xgboost,"Peas, fresh (Matar)",3000,0.979,82.2
+xgboost,"Plantain, green (Raw banana)",3000,1.0,79.9
+xgboost,Pumpkin (Kaddu),3000,1.0,90.2
+xgboost,Ridge gourd (Tori),3000,1.0,97.5
+xgboost,"Tomato, ripe",3000,1.0,90.2
+xgboost,Apple,3000,1.0,88.5
+xgboost,"Banana, ripe",3000,1.0,77.4
+xgboost,"Dates, dry",3000,0.961,72.9
+xgboost,Fig (Anjeer),3000,1.0,78.4
+xgboost,Gooseberry (Amla),3000,1.0,94.3
+xgboost,"Grapes, black",3000,1.0,82.6
+xgboost,Guava,3000,1.0,90.4
+xgboost,"Mango, ripe",3000,1.0,86.2
+xgboost,Orange,3000,1.0,85.9
+xgboost,"Papaya, ripe",3000,1.0,90.3
+xgboost,Pineapple (Ananas),3000,1.0,89.4
+xgboost,Pomegranate (Anar),3000,1.0,84.2
+xgboost,Strawberry,3000,1.0,97.5
+xgboost,Watermelon (Tarbooz),3000,1.0,97.5
+xgboost,Beetroot (Chukandar),3000,1.0,84.3
+xgboost,Carrot (Gajar),3000,1.0,86.1
+xgboost,Colocasia (Arbi),3000,0.979,78.9
+xgboost,Potato (Aloo),3000,1.0,79.5
+xgboost,Radish (Mooli),3000,1.0,91.6
+xgboost,Sweet potato (Shakarkand),3000,1.0,73.5
+xgboost,Tapioca (Cassava),3000,1.0,79.7
+xgboost,Yam (Suran),3000,1.0,76.4
+xgboost,Green chillies (Hari mirch),3000,1.0,89.0
+xgboost,Coriander leaves (Dhania),3000,1.0,82.7
+xgboost,Curry leaves (Kadi patta),3000,0.971,76.0
+xgboost,Garlic (Lahsun),3000,1.0,85.3
+xgboost,Ginger (Adrak),3000,1.0,78.6
+xgboost,Mint leaves (Pudina),3000,1.0,92.0
+xgboost,Onion (Pyaz),3000,1.0,87.0
+xgboost,Tamarind (Imli),3000,0.969,75.3
+xgboost,Almonds (Badam),3000,1.0,90.6
+xgboost,Cashewnut (Kaju),3000,1.0,88.4
+xgboost,"Coconut, dry (Copra)",3000,1.0,81.2
+xgboost,"Coconut, fresh (Nariyal)",3000,1.0,89.8
+xgboost,Groundnut (Moongphali/Peanut),3000,0.973,88.3
+xgboost,Sesame seeds (Til),3000,1.0,97.7
+xgboost,Walnuts (Akhrot),3000,1.0,95.7
+xgboost,"Milk, buffalo",3000,1.0,97.7
+xgboost,"Milk, cow (whole)",3000,1.0,94.4
+xgboost,Curd (Dahi/Yogurt),3000,1.0,93.5
+xgboost,Paneer (Cottage cheese),3000,0.972,92.2
+xgboost,Ghee,3000,1.0,100.0
+xgboost,Khoya (Mawa),3000,1.0,85.2
+xgboost,"Chicken, breast",3000,0.965,90.3
+xgboost,"Chicken, leg",3000,0.965,90.3
+xgboost,Mutton (Goat meat),3000,0.964,90.3
+xgboost,"Egg, whole, boiled",3000,0.973,88.7
+xgboost,Sardine (Mathi),3000,1.0,92.2
+xgboost,Pomfret (White),3000,0.966,90.3
+xgboost,Prawn (Jhinga),3000,0.965,88.7
+xgboost,Rohu fish,3000,0.965,90.3
 rules,"Amaranth seed, black",3000,1.0,70.9
 rules,"Amaranth seed, pale brown",3000,1.0,70.8
 rules,Bajra (Pearl millet),3000,0.871,45.2

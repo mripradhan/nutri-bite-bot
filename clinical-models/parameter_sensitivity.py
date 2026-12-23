@@ -62,12 +62,13 @@ def part1(app, n, seed):
     from train_model1 import LabelGenerator, load_frames
     eng = app.ENGINE
     rec, pred, cfg = eng.recommender, eng.model1.predictor, eng.config
+    M = pred.backend  # result key: the deployed risk model (M or "xgboost")
     test = load_frames("v3.1").query("split == 'test'")
     full = test.dropna(subset=list(TARGETS)).reset_index(drop=True)
     sample = full.sample(n=min(n, len(full)), random_state=seed).reset_index(drop=True)
     X = sample[pred.feature_names].to_numpy(dtype=float)
     rules = LabelGenerator.predict(sample)
-    sev = {"tabnet": {t: pred.predict_proba_matrix(X, t, calibrated=True) @ np.array([0.0, 1.0, 2.0]) for t in TARGETS},
+    sev = {M: {t: pred.predict_proba_matrix(X, t, calibrated=True) @ np.array([0.0, 1.0, 2.0]) for t in TARGETS},
            "rules": {t: rules[t].to_numpy(dtype=float) for t in TARGETS},
            "oracle": {t: sample[t].to_numpy(dtype=float) for t in TARGETS}}
     risks = {k: [risk_dict({t: v[t][i] for t in TARGETS}, int(sample.has_ckd[i]), float(sample.egfr[i]))
@@ -96,25 +97,25 @@ def part1(app, n, seed):
     for name, prm in settings():
         for p, a in ATTR.items():
             setattr(rec, a, prm[p])
-        g = {k: grid(k) for k in ("tabnet", "rules", "oracle")}
+        g = {k: grid(k) for k in (M, "rules", "oracle")}
         if base_tab is None:
-            base_tab = g["tabnet"]
-        m = (base_tab < cap - 1e-6) | (g["tabnet"] < cap - 1e-6)
-        r = (g["tabnet"] / np.where(base_tab > 0, base_tab, 1))[m & (base_tab > 0)]
-        tw, rw = within(g["tabnet"], g["oracle"]), within(g["rules"], g["oracle"])
+            base_tab = g[M]
+        m = (base_tab < cap - 1e-6) | (g[M] < cap - 1e-6)
+        r = (g[M] / np.where(base_tab > 0, base_tab, 1))[m & (base_tab > 0)]
+        tw, rw = within(g[M], g["oracle"]), within(g["rules"], g["oracle"])
         rows.append({"setting": name, **{p: prm[p] for p in DEFAULTS},
                      "f(0)": round(f_of(0, prm), 3), "f(1)": round(f_of(1, prm), 3), "f(2)": round(f_of(2, prm), 3),
-                     "tabnet_median_ratio_to_default": round(float(np.median(r)), 3),
-                     "tabnet_pct_within25_of_default": round(100 * float(np.mean(np.abs(r - 1) <= WITHIN)), 1),
-                     "tabnet_pct_label_changed_vs_default": round(100 * float(np.mean(label_of(g["tabnet"]) != label_of(base_tab))), 1),
-                     "tabnet_pct_within25_of_oracle": tw["pct_within"], "tabnet_pct_more_permissive": tw["pct_more_permissive"],
+                     f"{M}_median_ratio_to_default": round(float(np.median(r)), 3),
+                     f"{M}_pct_within25_of_default": round(100 * float(np.mean(np.abs(r - 1) <= WITHIN)), 1),
+                     f"{M}_pct_label_changed_vs_default": round(100 * float(np.mean(label_of(g[M]) != label_of(base_tab))), 1),
+                     f"{M}_pct_within25_of_oracle": tw["pct_within"], f"{M}_pct_more_permissive": tw["pct_more_permissive"],
                      "rules_pct_within25_of_oracle": rw["pct_within"], "rules_pct_more_restrictive": rw["pct_more_restrictive"],
-                     "tabnet_minus_rules_within25": round(tw["pct_within"] - rw["pct_within"], 1),
+                     f"{M}_minus_rules_within25": round(tw["pct_within"] - rw["pct_within"], 1),
                      "n_pairs_vs_oracle": tw["n_pairs"]})
         print(rows[-1])
     for p, a in ATTR.items():
         setattr(rec, a, DEFAULTS[p])
-    return {"n_test_admissions": int(len(sample)), "n_ingredients": len(ings), "rows": rows}
+    return {"risk_model": M, "n_test_admissions": int(len(sample)), "n_ingredients": len(ings), "rows": rows}
 
 
 # ── Part 2 ───────────────────────────────────────────────────────────────────

@@ -1,25 +1,15 @@
 {
   "model_dir": "artifacts/models",
+  "backend": "xgboost",
   "config": {
-    "tag": "v3.1",
+    "variant": "xgb_raw",
+    "constraint_set": "per_target",
+    "native_monotone": true,
     "seed": 42,
-    "n_d": 16,
-    "n_a": 16,
-    "n_steps": 5,
-    "gamma": 1.3,
-    "mask_type": "sparsemax",
-    "weight_decay": 1e-05,
-    "lr": 0.02,
-    "batch_size": 4096,
-    "virtual_batch_size": 256,
-    "max_epochs": 100,
-    "patience": 10,
-    "class_balance": true,
-    "india_weights": false,
-    "synthetic": false
+    "formulation": "ordinal"
   },
   "git": {
-    "commit": "cc8112e8596f7fb47f4811fe97ebfb34f79afff9",
+    "commit": "9dac87347948435ff8c780a9104d9bb6f67dee30",
     "clinical_models_dirty": true
   },
   "n_boot": 1000,
@@ -33,12 +23,12 @@
         "high": 1259
       },
       "point": {
-        "tabnet": {
-          "f1_macro": 0.3901663074640813,
-          "balanced_accuracy": 0.5136977713061568,
-          "cohen_kappa": 0.1748225753626097,
-          "quadratic_kappa": 0.22844398931800514,
-          "auroc_ovr_macro": 0.7556583211266436
+        "xgboost": {
+          "f1_macro": 0.42036410109136885,
+          "balanced_accuracy": 0.5178207433179853,
+          "cohen_kappa": 0.20380501800642725,
+          "quadratic_kappa": 0.24889869605343307,
+          "auroc_ovr_macro": 0.7577977507090122
         },
         "rules": {
           "f1_macro": 0.371302056715058,
@@ -48,26 +38,26 @@
         }
       },
       "ci95": {
-        "tabnet": {
+        "xgboost": {
           "f1_macro": [
-            0.3832,
-            0.3972
+            0.413,
+            0.4277
           ],
           "balanced_accuracy": [
-            0.501,
-            0.5259
+            0.5054,
+            0.531
           ],
           "cohen_kappa": [
-            0.1662,
-            0.1833
+            0.1938,
+            0.2136
           ],
           "quadratic_kappa": [
-            0.2163,
-            0.2406
+            0.2363,
+            0.2615
           ],
           "auroc_ovr_macro": [
-            0.7483,
-            0.763
+            0.7502,
+            0.7653
           ]
         },
         "rules": {
@@ -90,31 +80,31 @@
         },
         "diff": {
           "f1_macro": [
-            0.0093,
-            0.0274
+            0.0406,
+            0.057
           ],
           "balanced_accuracy": [
-            0.0434,
-            0.0677
+            0.0483,
+            0.0711
           ],
           "cohen_kappa": [
-            0.0466,
-            0.0642
+            0.0752,
+            0.0933
           ],
           "quadratic_kappa": [
-            0.0265,
-            0.045
+            0.0463,
+            0.066
           ]
         }
       },
       "india_weighted": {
         "point": {
-          "tabnet": {
-            "f1_macro": 0.4158548850809585,
-            "balanced_accuracy": 0.5254933273862152,
-            "cohen_kappa": 0.20813074034462165,
-            "quadratic_kappa": 0.2652296764294295,
-            "auroc_ovr_macro": 0.7866719307276172
+          "xgboost": {
+            "f1_macro": 0.44210469425458615,
+            "balanced_accuracy": 0.5241645911531733,
+            "cohen_kappa": 0.2367617258878879,
+            "quadratic_kappa": 0.2848200833472274,
+            "auroc_ovr_macro": 0.7886708016170866
           },
           "rules": {
             "f1_macro": 0.4195760787399642,
@@ -124,26 +114,26 @@
           }
         },
         "ci95": {
-          "tabnet": {
+          "xgboost": {
             "f1_macro": [
-              0.4089,
-              0.4242
+              0.4349,
+              0.4503
             ],
             "balanced_accuracy": [
-              0.5097,
-              0.5408
+              0.5101,
+              0.5393
             ],
             "cohen_kappa": [
-              0.198,
-              0.2185
+              0.2253,
+              0.2474
             ],
             "quadratic_kappa": [
-              0.2521,
-              0.2781
+              0.2716,
+              0.2978
             ],
             "auroc_ovr_macro": [
-              0.7777,
-              0.795
+              0.7798,
+              0.7967
             ]
           },
           "rules": {
@@ -166,41 +156,41 @@
           },
           "diff": {
             "f1_macro": [
-              -0.0123,
-              0.005
+              0.0134,
+              0.0312
             ],
             "balanced_accuracy": [
-              0.0439,
-              0.071
+              0.0438,
+              0.0686
             ],
             "cohen_kappa": [
-              0.0299,
-              0.0534
+              0.0592,
+              0.0819
             ],
             "quadratic_kappa": [
-              0.0183,
-              0.0396
+              0.0365,
+              0.0608
             ]
           }
         }
       },
       "calibration": {
-        "ece_balanced_scores": 0.068,
-        "ece_calibrated": 0.006,
+        "ece_balanced_scores": 0.1004,
+        "ece_calibrated": 0.0287,
         "correction_factor": [
           0.7901,
           0.1799,
           0.03
         ],
-        "tabnet_calibrated_argmax": {
-          "f1_macro": 0.32506465956752395,
-          "balanced_accuracy": 0.34686102758930404,
-          "cohen_kappa": 0.04867786802628493,
-          "quadratic_kappa": 0.05952980399232621,
-          "auroc_ovr_macro": 0.7556583211266436
+        "xgboost_calibrated_argmax": {
+          "f1_macro": 0.32577538788492594,
+          "balanced_accuracy": 0.34662293949433504,
+          "cohen_kappa": 0.06320316600927967,
+          "quadratic_kappa": 0.08193905294951076,
+          "auroc_ovr_macro": 0.7577977507090122
         },
-        "mean_severity_balanced_scores": 0.8043,
-        "mean_severity_calibrated": 0.2327,
+        "mean_severity_balanced_scores": 0.7704,
+        "mean_severity_calibrated": 0.201,
         "mean_observed_level": 0.2365
       }
     },
@@ -213,12 +203,12 @@
         "high": 3015
       },
       "point": {
-        "tabnet": {
-          "f1_macro": 0.41350218618080364,
-          "balanced_accuracy": 0.47588469150279994,
-          "cohen_kappa": 0.17140733289173948,
-          "quadratic_kappa": 0.24435967335115127,
-          "auroc_ovr_macro": 0.7210387913315079
+        "xgboost": {
+          "f1_macro": 0.42445327959297474,
+          "balanced_accuracy": 0.48787645087007414,
+          "cohen_kappa": 0.18572977815907676,
+          "quadratic_kappa": 0.26076274906446995,
+          "auroc_ovr_macro": 0.73229021982063
         },
         "rules": {
           "f1_macro": 0.38605345352825493,
@@ -228,26 +218,26 @@
         }
       },
       "ci95": {
-        "tabnet": {
+        "xgboost": {
           "f1_macro": [
-            0.4077,
-            0.4193
+            0.419,
+            0.4308
           ],
           "balanced_accuracy": [
-            0.4677,
-            0.4842
+            0.4801,
+            0.4964
           ],
           "cohen_kappa": [
-            0.1636,
-            0.1794
+            0.1781,
+            0.1941
           ],
           "quadratic_kappa": [
-            0.2333,
-            0.2559
+            0.2498,
+            0.2735
           ],
           "auroc_ovr_macro": [
-            0.7139,
-            0.728
+            0.7254,
+            0.7386
           ]
         },
         "rules": {
@@ -270,31 +260,31 @@
         },
         "diff": {
           "f1_macro": [
-            0.0233,
-            0.0315
+            0.0339,
+            0.0428
           ],
           "balanced_accuracy": [
-            0.005,
-            0.0184
+            0.0167,
+            0.0304
           ],
           "cohen_kappa": [
-            0.0331,
-            0.0435
+            0.0469,
+            0.0579
           ],
           "quadratic_kappa": [
-            0.0157,
-            0.0266
+            0.032,
+            0.0434
           ]
         }
       },
       "india_weighted": {
         "point": {
-          "tabnet": {
-            "f1_macro": 0.41641826225120543,
-            "balanced_accuracy": 0.46768750367598405,
-            "cohen_kappa": 0.17035754549338522,
-            "quadratic_kappa": 0.2384496507954983,
-            "auroc_ovr_macro": 0.7108372095381563
+          "xgboost": {
+            "f1_macro": 0.42755951939871384,
+            "balanced_accuracy": 0.48050242282081984,
+            "cohen_kappa": 0.18662204476261324,
+            "quadratic_kappa": 0.25517500406805727,
+            "auroc_ovr_macro": 0.7258246921837473
           },
           "rules": {
             "f1_macro": 0.395009083420735,
@@ -304,26 +294,26 @@
           }
         },
         "ci95": {
-          "tabnet": {
+          "xgboost": {
             "f1_macro": [
-              0.4109,
-              0.4225
+              0.4217,
+              0.4351
             ],
             "balanced_accuracy": [
-              0.4595,
-              0.4763
+              0.472,
+              0.4901
             ],
             "cohen_kappa": [
-              0.1619,
-              0.179
+              0.178,
+              0.1971
             ],
             "quadratic_kappa": [
-              0.2263,
-              0.2516
+              0.2431,
+              0.2706
             ],
             "auroc_ovr_macro": [
-              0.7012,
-              0.7203
+              0.7175,
+              0.7349
             ]
           },
           "rules": {
@@ -346,41 +336,41 @@
           },
           "diff": {
             "f1_macro": [
-              0.0173,
-              0.0255
+              0.0274,
+              0.0378
             ],
             "balanced_accuracy": [
-              0.0001,
-              0.0129
+              0.012,
+              0.0271
             ],
             "cohen_kappa": [
-              0.0286,
-              0.0395
+              0.0434,
+              0.0561
             ],
             "quadratic_kappa": [
-              0.0096,
-              0.0213
+              0.0258,
+              0.0395
             ]
           }
         }
       },
       "calibration": {
-        "ece_balanced_scores": 0.1655,
-        "ece_calibrated": 0.0035,
+        "ece_balanced_scores": 0.1619,
+        "ece_calibrated": 0.0104,
         "correction_factor": [
           0.8491,
           0.0903,
           0.0607
         ],
-        "tabnet_calibrated_argmax": {
-          "f1_macro": 0.3169794491662232,
-          "balanced_accuracy": 0.3386325446927996,
-          "cohen_kappa": 0.014424213797358476,
-          "quadratic_kappa": 0.02595456208249025,
-          "auroc_ovr_macro": 0.7210387913315079
+        "xgboost_calibrated_argmax": {
+          "f1_macro": 0.33594621880693576,
+          "balanced_accuracy": 0.34837515327578644,
+          "cohen_kappa": 0.06701570548305802,
+          "quadratic_kappa": 0.07037852746854323,
+          "auroc_ovr_macro": 0.73229021982063
         },
-        "mean_severity_balanced_scores": 0.8736,
-        "mean_severity_calibrated": 0.2094,
+        "mean_severity_balanced_scores": 0.8462,
+        "mean_severity_calibrated": 0.1932,
         "mean_observed_level": 0.2124
       }
     },
@@ -393,12 +383,12 @@
         "high": 1707
       },
       "point": {
-        "tabnet": {
-          "f1_macro": 0.37938508735242554,
-          "balanced_accuracy": 0.47175760686843166,
-          "cohen_kappa": 0.14248186985873001,
-          "quadratic_kappa": 0.06428575076484955,
-          "auroc_ovr_macro": 0.6725848931580155
+        "xgboost": {
+          "f1_macro": 0.41423113141167694,
+          "balanced_accuracy": 0.4789662591758271,
+          "cohen_kappa": 0.19088367902311887,
+          "quadratic_kappa": 0.13170604199353309,
+          "auroc_ovr_macro": 0.6775204040644515
         },
         "rules": {
           "f1_macro": 0.32078163387320785,
@@ -408,26 +398,26 @@
         }
       },
       "ci95": {
-        "tabnet": {
+        "xgboost": {
           "f1_macro": [
-            0.3744,
-            0.3842
+            0.4093,
+            0.4195
           ],
           "balanced_accuracy": [
-            0.463,
-            0.481
+            0.4711,
+            0.4876
           ],
           "cohen_kappa": [
-            0.1354,
-            0.1492
+            0.1827,
+            0.1994
           ],
           "quadratic_kappa": [
-            0.0585,
-            0.0706
+            0.1236,
+            0.1404
           ],
           "auroc_ovr_macro": [
-            0.6663,
-            0.6798
+            0.6714,
+            0.6845
           ]
         },
         "rules": {
@@ -450,31 +440,31 @@
         },
         "diff": {
           "f1_macro": [
-            0.0523,
-            0.0648
+            0.0869,
+            0.1002
           ],
           "balanced_accuracy": [
-            0.0999,
-            0.1266
+            0.1073,
+            0.1326
           ],
           "cohen_kappa": [
-            0.0436,
-            0.057
+            0.091,
+            0.1061
           ],
           "quadratic_kappa": [
-            -0.094,
-            -0.0759
+            -0.0262,
+            -0.0089
           ]
         }
       },
       "india_weighted": {
         "point": {
-          "tabnet": {
-            "f1_macro": 0.3953698696020689,
-            "balanced_accuracy": 0.47365019021547067,
-            "cohen_kappa": 0.1453640325734602,
-            "quadratic_kappa": 0.08337563172357132,
-            "auroc_ovr_macro": 0.672773236445226
+          "xgboost": {
+            "f1_macro": 0.4226799934241668,
+            "balanced_accuracy": 0.47973895560049334,
+            "cohen_kappa": 0.18891280038402447,
+            "quadratic_kappa": 0.14016526825662812,
+            "auroc_ovr_macro": 0.6824699930317326
           },
           "rules": {
             "f1_macro": 0.3371726190608022,
@@ -484,26 +474,26 @@
           }
         },
         "ci95": {
-          "tabnet": {
+          "xgboost": {
             "f1_macro": [
-              0.3901,
-              0.4009
+              0.4172,
+              0.4289
             ],
             "balanced_accuracy": [
-              0.4628,
-              0.4854
+              0.4707,
+              0.4904
             ],
             "cohen_kappa": [
-              0.1382,
-              0.1538
+              0.1804,
+              0.1986
             ],
             "quadratic_kappa": [
-              0.0765,
-              0.0916
+              0.1305,
+              0.1511
             ],
             "auroc_ovr_macro": [
-              0.6652,
-              0.6815
+              0.6746,
+              0.6918
             ]
           },
           "rules": {
@@ -526,41 +516,41 @@
           },
           "diff": {
             "f1_macro": [
-              0.0507,
-              0.0645
+              0.0776,
+              0.0927
             ],
             "balanced_accuracy": [
-              0.0977,
-              0.1249
+              0.103,
+              0.1318
             ],
             "cohen_kappa": [
-              0.0355,
-              0.0514
+              0.0788,
+              0.096
             ],
             "quadratic_kappa": [
-              -0.0824,
-              -0.0626
+              -0.0251,
+              -0.0048
             ]
           }
         }
       },
       "calibration": {
-        "ece_balanced_scores": 0.0841,
-        "ece_calibrated": 0.0077,
+        "ece_balanced_scores": 0.1551,
+        "ece_calibrated": 0.0223,
         "correction_factor": [
           0.8151,
           0.1515,
           0.0334
         ],
-        "tabnet_calibrated_argmax": {
-          "f1_macro": 0.37693294930928883,
-          "balanced_accuracy": 0.37512171110976045,
-          "cohen_kappa": 0.14458034492266525,
-          "quadratic_kappa": 0.09070172411157407,
-          "auroc_ovr_macro": 0.6725848931580155
+        "xgboost_calibrated_argmax": {
+          "f1_macro": 0.29975750999302425,
+          "balanced_accuracy": 0.3333333333333333,
+          "cohen_kappa": 0.0,
+          "quadratic_kappa": 0.0,
+          "auroc_ovr_macro": 0.6775204040644515
         },
-        "mean_severity_balanced_scores": 0.9546,
-        "mean_severity_calibrated": 0.2231,
+        "mean_severity_balanced_scores": 0.9031,
+        "mean_severity_calibrated": 0.1956,
         "mean_observed_level": 0.2174
       }
     },
@@ -573,12 +563,12 @@
         "high": 5188
       },
       "point": {
-        "tabnet": {
-          "f1_macro": 0.4856684286942015,
-          "balanced_accuracy": 0.5270051193734612,
-          "cohen_kappa": 0.2987585907942547,
-          "quadratic_kappa": 0.41816601476976933,
-          "auroc_ovr_macro": 0.7748431799258979
+        "xgboost": {
+          "f1_macro": 0.5127539022399773,
+          "balanced_accuracy": 0.538170046685599,
+          "cohen_kappa": 0.3184084030497627,
+          "quadratic_kappa": 0.45637682015812453,
+          "auroc_ovr_macro": 0.7800145338096373
         },
         "rules": {
           "f1_macro": 0.3173005954307678,
@@ -588,26 +578,26 @@
         }
       },
       "ci95": {
-        "tabnet": {
+        "xgboost": {
           "f1_macro": [
-            0.4792,
-            0.4918
+            0.5067,
+            0.5191
           ],
           "balanced_accuracy": [
-            0.5201,
-            0.5337
+            0.5311,
+            0.5453
           ],
           "cohen_kappa": [
-            0.2892,
-            0.3082
+            0.3095,
+            0.3281
           ],
           "quadratic_kappa": [
-            0.4066,
-            0.43
+            0.4445,
+            0.4686
           ],
           "auroc_ovr_macro": [
-            0.7688,
-            0.7802
+            0.7744,
+            0.7852
           ]
         },
         "rules": {
@@ -630,31 +620,31 @@
         },
         "diff": {
           "f1_macro": [
-            0.1622,
-            0.1748
+            0.1892,
+            0.2018
           ],
           "balanced_accuracy": [
-            0.0945,
-            0.1101
+            0.1058,
+            0.1214
           ],
           "cohen_kappa": [
-            0.2026,
-            0.2187
+            0.2218,
+            0.2394
           ],
           "quadratic_kappa": [
-            0.2381,
-            0.2573
+            0.2761,
+            0.2958
           ]
         }
       },
       "india_weighted": {
         "point": {
-          "tabnet": {
-            "f1_macro": 0.482904392043969,
-            "balanced_accuracy": 0.5042591969840896,
-            "cohen_kappa": 0.2954824596510566,
-            "quadratic_kappa": 0.4122025784036336,
-            "auroc_ovr_macro": 0.757694415204938
+          "xgboost": {
+            "f1_macro": 0.5067233761042288,
+            "balanced_accuracy": 0.5107864143050084,
+            "cohen_kappa": 0.31127050229917874,
+            "quadratic_kappa": 0.43802007566879897,
+            "auroc_ovr_macro": 0.7662748987085927
           },
           "rules": {
             "f1_macro": 0.31001951694527935,
@@ -664,26 +654,26 @@
           }
         },
         "ci95": {
-          "tabnet": {
+          "xgboost": {
             "f1_macro": [
-              0.4759,
-              0.4891
+              0.4993,
+              0.5142
             ],
             "balanced_accuracy": [
-              0.4956,
-              0.5109
+              0.5024,
+              0.5189
             ],
             "cohen_kappa": [
-              0.2842,
-              0.3053
+              0.3005,
+              0.3221
             ],
             "quadratic_kappa": [
-              0.3979,
-              0.4253
+              0.4231,
+              0.4521
             ],
             "auroc_ovr_macro": [
-              0.75,
-              0.7651
+              0.7588,
+              0.7735
             ]
           },
           "rules": {
@@ -706,41 +696,41 @@
           },
           "diff": {
             "f1_macro": [
-              0.1651,
-              0.1788
+              0.1889,
+              0.2041
             ],
             "balanced_accuracy": [
-              0.077,
-              0.094
+              0.0838,
+              0.1009
             ],
             "cohen_kappa": [
-              0.2174,
-              0.2362
+              0.2332,
+              0.2531
             ],
             "quadratic_kappa": [
-              0.2649,
-              0.2882
+              0.2897,
+              0.3143
             ]
           }
         }
       },
       "calibration": {
-        "ece_balanced_scores": 0.1493,
-        "ece_calibrated": 0.0058,
+        "ece_balanced_scores": 0.1492,
+        "ece_calibrated": 0.022,
         "correction_factor": [
           0.7594,
           0.1378,
           0.1028
         ],
-        "tabnet_calibrated_argmax": {
-          "f1_macro": 0.4311827558819643,
-          "balanced_accuracy": 0.42391039016367166,
-          "cohen_kappa": 0.2133661329217963,
-          "quadratic_kappa": 0.3153508157563881,
-          "auroc_ovr_macro": 0.7748431799258979
+        "xgboost_calibrated_argmax": {
+          "f1_macro": 0.3996066443160237,
+          "balanced_accuracy": 0.3989678849208292,
+          "cohen_kappa": 0.20027609059524343,
+          "quadratic_kappa": 0.24718298023526297,
+          "auroc_ovr_macro": 0.7800145338096373
         },
-        "mean_severity_balanced_scores": 0.8509,
-        "mean_severity_calibrated": 0.3597,
+        "mean_severity_balanced_scores": 0.8031,
+        "mean_severity_calibrated": 0.3084,
         "mean_observed_level": 0.3476
       }
     }

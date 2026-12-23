@@ -1,27 +1,27 @@
 {
-  "_about": "Upper limits on the share of held-out patients (percent) whose ICE curve of the calibrated expected severity moves against the required direction, per model report (monotonicity_check.py). Set at the rate measured on 2026-12-18 plus 2 percentage points, so tests/test_monotonicity.py fails if a retrain makes monotonicity worse. Lower a limit when a model improves; add a label for every new report (e.g. the *_tuned models). r4_xgboost is the ordinal formulation, monotone by construction: its limit is exactly 0.",
+  "_about": "Upper limits on the share of held-out patients (percent) whose ICE curve of the calibrated expected severity moves against the required direction, per model report (monotonicity_check.py). TabNet limits: the rate measured on 2026-12-23 (patients sampled after sorting by subject_id, hadm_id, so every machine checks the same patients) plus 2 percentage points, so tests/test_monotonicity.py fails if a retrain makes monotonicity worse. XGBoost (ordinal, monotone by construction; deployed_xgboost is the deployed model): limit exactly 0.",
   "max_pct_patients_with_violation": {
     "deployed_tabnet_legacy": {
-      "sodium_sensitivity/sbp": 26,
-      "sodium_sensitivity/dbp": 80,
-      "potassium_sensitivity/serum_potassium": 15,
-      "potassium_sensitivity/creatinine": 70,
-      "potassium_sensitivity/egfr": 18,
-      "protein_restriction/creatinine": 79,
-      "protein_restriction/egfr": 94,
-      "carb_sensitivity/hba1c": 18,
-      "carb_sensitivity/fbs": 25
+      "sodium_sensitivity/sbp": 26.0,
+      "sodium_sensitivity/dbp": 80.0,
+      "potassium_sensitivity/serum_potassium": 15.0,
+      "potassium_sensitivity/creatinine": 69.0,
+      "potassium_sensitivity/egfr": 19.0,
+      "protein_restriction/creatinine": 83.0,
+      "protein_restriction/egfr": 94.0,
+      "carb_sensitivity/hba1c": 16.0,
+      "carb_sensitivity/fbs": 24.0
     },
     "r4_tabnet": {
-      "sodium_sensitivity/sbp": 51,
-      "sodium_sensitivity/dbp": 87,
-      "potassium_sensitivity/serum_potassium": 46,
-      "potassium_sensitivity/creatinine": 62,
-      "potassium_sensitivity/egfr": 16,
-      "protein_restriction/creatinine": 67,
+      "sodium_sensitivity/sbp": 49.0,
+      "sodium_sensitivity/dbp": 89.0,
+      "potassium_sensitivity/serum_potassium": 46.0,
+      "potassium_sensitivity/creatinine": 63.0,
+      "potassium_sensitivity/egfr": 15.0,
+      "protein_restriction/creatinine": 65.0,
       "protein_restriction/egfr": 100.0,
-      "carb_sensitivity/hba1c": 24,
-      "carb_sensitivity/fbs": 26
+      "carb_sensitivity/hba1c": 22.0,
+      "carb_sensitivity/fbs": 24.0
     },
     "r4_xgboost": {
       "sodium_sensitivity/sbp": 0.0,
@@ -33,6 +33,39 @@
       "protein_restriction/egfr": 0.0,
       "carb_sensitivity/hba1c": 0.0,
       "carb_sensitivity/fbs": 0.0
+    },
+    "deployed_xgboost": {
+      "sodium_sensitivity/sbp": 0.0,
+      "sodium_sensitivity/dbp": 0.0,
+      "potassium_sensitivity/serum_potassium": 0.0,
+      "potassium_sensitivity/creatinine": 0.0,
+      "potassium_sensitivity/egfr": 0.0,
+      "protein_restriction/creatinine": 0.0,
+      "protein_restriction/egfr": 0.0,
+      "carb_sensitivity/hba1c": 0.0,
+      "carb_sensitivity/fbs": 0.0
+    },
+    "r4_xgboost_tuned": {
+      "sodium_sensitivity/sbp": 0.0,
+      "sodium_sensitivity/dbp": 0.0,
+      "potassium_sensitivity/serum_potassium": 0.0,
+      "potassium_sensitivity/creatinine": 0.0,
+      "potassium_sensitivity/egfr": 0.0,
+      "protein_restriction/creatinine": 0.0,
+      "protein_restriction/egfr": 0.0,
+      "carb_sensitivity/hba1c": 0.0,
+      "carb_sensitivity/fbs": 0.0
+    },
+    "r4_tabnet_tuned": {
+      "sodium_sensitivity/sbp": 55.0,
+      "sodium_sensitivity/dbp": 86.0,
+      "potassium_sensitivity/serum_potassium": 37.0,
+      "potassium_sensitivity/creatinine": 84.0,
+      "potassium_sensitivity/egfr": 91.0,
+      "protein_restriction/creatinine": 100.0,
+      "protein_restriction/egfr": 88.0,
+      "carb_sensitivity/hba1c": 84.0,
+      "carb_sensitivity/fbs": 100.0
     }
   }
 }

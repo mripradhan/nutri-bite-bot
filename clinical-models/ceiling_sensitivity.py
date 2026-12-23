@@ -112,12 +112,13 @@ def part_b(engine, n_patients: int, seed: int) -> dict:
     n_full = len(full)
     sample = full.sample(n=min(n_patients, n_full), random_state=seed).reset_index(drop=True)
     pred = engine.model1.predictor
+    M = pred.backend  # result key: the deployed risk model ("tabnet" or "xgboost")
     X = sample[pred.feature_names].to_numpy(dtype=float)
-    sev = {"tabnet": {}, "rules": {}, "constant": {}, "oracle": {}}
+    sev = {M: {}, "rules": {}, "constant": {}, "oracle": {}}
     rules = LabelGenerator.predict(sample)
     for t in TARGETS:
         proba = pred.predict_proba_matrix(X, t, calibrated=True)
-        sev["tabnet"][t] = proba @ np.array([0.0, 1.0, 2.0])
+        sev[M][t] = proba @ np.array([0.0, 1.0, 2.0])
         sev["rules"][t] = rules[t].to_numpy(dtype=float)
         sev["constant"][t] = np.full(len(sample), 1.0)
         sev["oracle"][t] = sample[t].to_numpy(dtype=float)
@@ -138,7 +139,7 @@ def part_b(engine, n_patients: int, seed: int) -> dict:
     cap = engine.config.default_cap_g
     label_of = lambda g: np.where(g <= engine.config.avoid_threshold_g, 0, np.where(g <= engine.config.half_portion_g, 1, 2))
     summary = {"n_test_admissions_with_all_four_outcomes": int(n_full), "n_patients_sampled": int(len(sample)),
-               "n_ingredients": len(ingredients), "practical_cap_g": cap, "within_tolerance": WITHIN,
+               "risk_model": M, "n_ingredients": len(ingredients), "practical_cap_g": cap, "within_tolerance": WITHIN,
                "note": "'all_pairs' includes pairs whose ceiling is the 300 g practical cap (trivially equal); "
                        "'nutrient_bound_pairs' keeps only pairs where the oracle ceiling is below the cap",
                "scenarios": {}}
@@ -159,7 +160,7 @@ def part_b(engine, n_patients: int, seed: int) -> dict:
 
     valid = oracle > 0                                     # ratio undefined when the oracle says 0 g
     bound = valid & (oracle < cap - 1e-6)
-    for scen in ("tabnet", "rules", "constant"):
+    for scen in (M, "rules", "constant"):
         g = out[scen]
         summary["scenarios"][scen] = {"all_pairs": stats(g, valid), "nutrient_bound_pairs": stats(g, bound)}
         ratio = np.where(valid, g / np.where(valid, oracle, 1), np.nan)

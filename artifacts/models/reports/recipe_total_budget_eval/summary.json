@@ -22,16 +22,16 @@
         "pct": 99.2
       },
       "protein_g": {
-        "n": 224,
-        "pct": 93.3
+        "n": 227,
+        "pct": 94.6
       },
       "carbs_g": {
-        "n": 174,
-        "pct": 72.5
+        "n": 179,
+        "pct": 74.6
       },
       "phosphorus_mg": {
-        "n": 232,
-        "pct": 96.7
+        "n": 233,
+        "pct": 97.1
       }
     },
     "worst_case_any_nutrient_over_meal_budget": {
@@ -44,32 +44,32 @@
         "pct": 0.0
       },
       "potassium_mg": {
-        "n": 95,
-        "pct": 39.6
+        "n": 98,
+        "pct": 40.8
       },
       "protein_g": {
-        "n": 61,
-        "pct": 25.4
+        "n": 62,
+        "pct": 25.8
       },
       "carbs_g": {
-        "n": 31,
-        "pct": 12.9
+        "n": 30,
+        "pct": 12.5
       },
       "phosphorus_mg": {
-        "n": 35,
-        "pct": 14.6
+        "n": 36,
+        "pct": 15.0
       }
     },
     "worst_case_any_nutrient_over_DAILY_budget": {
-      "n": 134,
-      "pct": 55.8
+      "n": 136,
+      "pct": 56.7
     },
     "worst_case_median_ratio_to_meal_budget": {
       "sodium_mg": 0.26,
-      "potassium_mg": 2.7,
-      "protein_g": 2.15,
+      "potassium_mg": 2.74,
+      "protein_g": 2.21,
       "carbs_g": 1.58,
-      "phosphorus_mg": 1.97
+      "phosphorus_mg": 1.98
     },
     "old_template_over_meal_budget": {
       "sodium_mg": {
@@ -77,25 +77,25 @@
         "pct": 0.0
       },
       "potassium_mg": {
-        "n": 196,
-        "pct": 81.7
+        "n": 199,
+        "pct": 82.9
       },
       "protein_g": {
-        "n": 129,
-        "pct": 53.8
+        "n": 130,
+        "pct": 54.2
       },
       "carbs_g": {
         "n": 83,
         "pct": 34.6
       },
       "phosphorus_mg": {
-        "n": 112,
-        "pct": 46.7
+        "n": 116,
+        "pct": 48.3
       }
     },
     "old_template_any_nutrient_over_meal_budget": {
-      "n": 221,
-      "pct": 92.1
+      "n": 223,
+      "pct": 92.9
     },
     "by_stratum_worst_any_over_meal": {
       "htn0dm0ckd0": 1.0,
@@ -145,7 +145,7 @@
     "delivered_over_ingredient_ceiling": 0,
     "delivered_unknown_names": 0,
     "delivered_median_utilisation_of_meal_budget": {
-      "sodium_mg": 0.09,
+      "sodium_mg": 0.08,
       "potassium_mg": 1.0,
       "protein_g": 0.73,
       "carbs_g": 0.48,
@@ -164,11 +164,11 @@
       "llm_calls": 1,
       "rejected_nutrients": [],
       "delivered_totals": {
-        "carbs_g": 49.81,
-        "phosphorus_mg": 114.08,
-        "potassium_mg": 547.95,
-        "protein_g": 6.72,
-        "sodium_mg": 12.36
+        "carbs_g": 49.86,
+        "phosphorus_mg": 114.14,
+        "potassium_mg": 552.31,
+        "protein_g": 6.7,
+        "sodium_mg": 12.39
       },
       "meal_budget": {
         "carbs_g": 50.0,
@@ -233,11 +233,11 @@
       "llm_calls": 1,
       "rejected_nutrients": [],
       "delivered_totals": {
-        "carbs_g": 73.66,
-        "phosphorus_mg": 360.24,
-        "potassium_mg": 1007.49,
-        "protein_g": 18.65,
-        "sodium_mg": 52.95
+        "carbs_g": 73.38,
+        "phosphorus_mg": 359.44,
+        "potassium_mg": 1004.64,
+        "protein_g": 18.61,
+        "sodium_mg": 52.78
       },
       "meal_budget": {
         "carbs_g": 91.67,

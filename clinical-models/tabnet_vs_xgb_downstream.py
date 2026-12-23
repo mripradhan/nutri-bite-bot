@@ -70,6 +70,62 @@ def fit_xgb(df, xgb_configs: Path | None = None):
     return GBMStratifier("xgb_raw", params).fit(train_df, val_df)
 
 
+class SavedXGB:
+    """A saved XGBoost artifact set (model1_artifacts.XGBoostPredictor) behind the GBMStratifier
+    methods this script uses, so the comparison scores exactly the model that is deployed
+    instead of a refit of it."""
+
+    def __init__(self, predictor):
+        if predictor.backend != "xgboost":
+            raise ValueError(f"{predictor.model_dir} holds a {predictor.backend} model, not xgboost")
+        self.p = predictor
+        self.models = predictor.models
+        self.best_iter = {t: [b.num_boosted_rounds() - 1 for b in self._list(t)] for t in self.models}
+
+    def _list(self, t):
+        m = self.models[t]
+        return list(m) if isinstance(m, tuple) else [m]
+
+    def _raw(self, df):
+        return df[self.p.feature_names].to_numpy(dtype=float)
+
+    def decision(self, df, target):
+        return self.p.predict_proba_matrix(self._raw(df), target)
+
+    def calibrated(self, df, target):
+        return self.p.predict_proba_matrix(self._raw(df), target, calibrated=True)
+
+    def contribs(self, df, target):
+        """Same layout as GBMStratifier.contribs: (n, 3, n_features + 1)."""
+        p, X = self.p, self._raw(df)
+        X = np.where(np.isnan(X), p.medians, X)
+        X = apply_monotonic((X - p.mean) / p.scale, p.feature_names, p.monotonic[target]).astype(np.float32)
+        dm = xgb.DMatrix(X)
+        if not isinstance(self.models[target], tuple):
+            return self.models[target].predict(dm, pred_contribs=True)
+        c1, c2 = (np.abs(b.predict(dm, pred_contribs=True)) for b in self.models[target])
+        return np.stack([c1, c1 + c2, c2], axis=1)
+
+    def n_trees(self, target):
+        return int(sum(i + 1 for i in self.best_iter[target]))
+
+    def boosters(self, target):
+        return [_BoosterHandle(b) for b in self._list(target)]
+
+
+class _BoosterHandle:
+    """The two XGBClassifier methods latency() calls, for a raw Booster."""
+
+    def __init__(self, booster):
+        self.b = booster
+
+    def set_params(self, n_jobs=1):
+        self.b.set_param({"nthread": n_jobs})
+
+    def get_booster(self):
+        return self.b
+
+
 # ── Part 1 ────────────────────────────────────────────────────────────────────
 def ceilings(engine, gbm, df, n_patients, seed):
     test = df[df.split == "test"].reset_index(drop=True)
@@ -191,7 +247,7 @@ def latency(predictor, gbm, df, reps=200):
         for t in gbm.models:
             for i, m in enumerate(gbm.boosters(t)):
                 p = os.path.join(d, f"{t}_{i}.json"); m.get_booster().save_model(p); size += os.path.getsize(p)
-    tab_dir = ROOT / "artifacts" / "models" / "tabnet"
+    tab_dir = Path(predictor.model_dir) / "tabnet"
     tab_size = sum(f.stat().st_size for f in tab_dir.rglob("*") if f.is_file()) if tab_dir.exists() else None
     return {"note": "single patient, all four targets, one CPU thread, 200 repetitions after 20 warm-up",
             "cpu": os.popen("lscpu | grep 'Model name' | sed 's/.*: *//'").read().strip() or None,
@@ -278,6 +334,11 @@ def attribution(predictor, gbm, df, n_attr, seed):
     return out
 
 
+def rel(path: Path) -> str:
+    path = Path(path).resolve()
+    return str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-patients", type=int, default=3000)
@@ -286,18 +347,30 @@ def main():
     ap.add_argument("--skip-ceilings", action="store_true")
     ap.add_argument("--xgb-configs", type=Path,
                     help="revision 4: hpo_search.py best_configs.json (tuned per-target XGBoost, per-target constraints)")
+    ap.add_argument("--tabnet-dir", type=Path, default=ROOT / "artifacts" / "models",
+                    help="TabNet artifact set to compare (revision 4: artifacts/models_r4/tabnet_tuned)")
+    ap.add_argument("--xgb-dir", type=Path,
+                    help="revision 4: a saved XGBoost artifact set (the deployed artifacts/models) to score "
+                         "as it is, instead of refitting XGBoost")
     args = ap.parse_args()
-    from train_model2 import PortionControlModel
+    from model1_artifacts import load_predictor
+    from train_model2 import Model2Config, PortionControlModel
     with contextlib.redirect_stdout(io.StringIO()):
-        engine = PortionControlModel()
+        engine = PortionControlModel(Model2Config(model1_dir=args.tabnet_dir.resolve()))
     predictor = engine.model1.predictor
+    if predictor.backend != "tabnet":
+        raise SystemExit(f"--tabnet-dir {args.tabnet_dir} holds a {predictor.backend} model")
     df = load_frames("v3.1")
     t0 = time.time()
-    gbm = fit_xgb(df, args.xgb_configs)
-    print(f"xgb fitted ({time.time() - t0:.0f}s), best iterations {gbm.best_iter}")
-    res = {"xgboost_variant": ("xgb_raw (Table 6 configuration)" if args.xgb_configs is None else
-                               f"xgb_raw, tuned per target ({args.xgb_configs.name}), per-target native monotone constraints"),
-           "best_iterations": gbm.best_iter}
+    if args.xgb_dir is not None:
+        gbm = SavedXGB(load_predictor(args.xgb_dir.resolve()))
+        variant = f"saved ordinal XGBoost artifact set {rel(args.xgb_dir)} (scored as saved, not refitted)"
+    else:
+        gbm = fit_xgb(df, args.xgb_configs)
+        variant = ("xgb_raw (Table 6 configuration)" if args.xgb_configs is None else
+                   f"xgb_raw, tuned per target ({args.xgb_configs.name}), per-target native monotone constraints")
+    print(f"xgb ready ({time.time() - t0:.0f}s), best iterations {gbm.best_iter}")
+    res = {"tabnet_dir": rel(args.tabnet_dir), "xgboost_variant": variant, "best_iterations": gbm.best_iter}
     res["attribution"] = attribution(predictor, gbm, df, args.n_attr, args.seed)
     print(json.dumps(res["attribution"], indent=1))
     res["latency"] = latency(predictor, gbm, df)

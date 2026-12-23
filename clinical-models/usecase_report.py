@@ -23,7 +23,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from model1_artifacts import TARGETS, Model1Predictor
+from model1_artifacts import TARGETS, load_predictor
 from train_model1 import LabelGenerator
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -70,12 +70,13 @@ def main():
     ap.add_argument("--no-app", action="store_true")
     args = ap.parse_args()
 
-    predictor = Model1Predictor(MODEL_DIR)
+    predictor = load_predictor(MODEL_DIR)
     risk = predictor.predict(PATIENT)
     rules = LabelGenerator.predict(pd.DataFrame([PATIENT])).iloc[0]
 
     report = {
-        "model_manifest": {k: predictor.manifest[k] for k in ("created_utc", "git", "config")},
+        "model_manifest": {"backend": predictor.backend,
+                           **{k: predictor.manifest[k] for k in ("created_utc", "git", "config")}},
         "patient": PATIENT,
         "model1": {t: {**risk[t], "guideline_rule_label": ["low", "moderate", "high"][int(rules[t])]} for t in TARGETS},
         "ingredients": INGREDIENTS,

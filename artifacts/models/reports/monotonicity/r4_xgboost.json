@@ -1,6 +1,6 @@
 {
   "label": "r4_xgboost",
-  "model_dir": "..\\artifacts\\models_r4\\xgboost",
+  "model_dir": "../artifacts/models_r4/xgboost",
   "backend": "xgboost",
   "constraint_set_of_model": "per_target",
   "directions_checked": "config/monotonic_constraints.json (per_target)",
@@ -25,7 +25,7 @@
           "max_violation": 0.0,
           "mean_violation_among_violators": 0.0,
           "p95_violation": 0.0,
-          "mean_range_of_score": 0.5739
+          "mean_range_of_score": 0.5666
         },
         "decision": {
           "n_patients": 2000,
@@ -35,7 +35,7 @@
           "max_violation": 0.0,
           "mean_violation_among_violators": 0.0,
           "p95_violation": 0.0,
-          "mean_range_of_score": 0.9759
+          "mean_range_of_score": 0.9802
         }
       },
       "dbp": {
@@ -52,7 +52,7 @@
           "max_violation": 0.0,
           "mean_violation_among_violators": 0.0,
           "p95_violation": 0.0,
-          "mean_range_of_score": 0.0346
+          "mean_range_of_score": 0.0341
         },
         "decision": {
           "n_patients": 2000,
@@ -62,7 +62,7 @@
           "max_violation": 0.0,
           "mean_violation_among_violators": 0.0,
           "p95_violation": 0.0,
-          "mean_range_of_score": 0.0807
+          "mean_range_of_score": 0.0816
         }
       }
     },
@@ -81,7 +81,7 @@
           "max_violation": 0.0,
           "mean_violation_among_violators": 0.0,
           "p95_violation": 0.0,
-          "mean_range_of_score": 0.3014
+          "mean_range_of_score": 0.2967
         },
         "decision": {
           "n_patients": 2000,
@@ -91,7 +91,7 @@
           "max_violation": 0.0,
           "mean_violation_among_violators": 0.0,
           "p95_violation": 0.0,
-          "mean_range_of_score": 0.5453
+          "mean_range_of_score": 0.549
         }
       },
       "creatinine": {
@@ -108,7 +108,7 @@
           "max_violation": 0.0,
           "mean_violation_among_violators": 0.0,
           "p95_violation": 0.0,
-          "mean_range_of_score": 0.1278
+          "mean_range_of_score": 0.1277
         },
         "decision": {
           "n_patients": 2000,
@@ -118,7 +118,7 @@
           "max_violation": 0.0,
           "mean_violation_among_violators": 0.0,
           "p95_violation": 0.0,
-          "mean_range_of_score": 0.309
+          "mean_range_of_score": 0.31
         }
       },
       "egfr": {
@@ -135,7 +135,7 @@
           "max_violation": 0.0,
           "mean_violation_among_violators": 0.0,
           "p95_violation": 0.0,
-          "mean_range_of_score": 0.0457
+          "mean_range_of_score": 0.045
         },
         "decision": {
           "n_patients": 2000,
@@ -145,7 +145,7 @@
           "max_violation": 0.0,
           "mean_violation_among_violators": 0.0,
           "p95_violation": 0.0,
-          "mean_range_of_score": 0.1241
+          "mean_range_of_score": 0.1227
         }
       }
     },
@@ -164,7 +164,7 @@
           "max_violation": 0.0,
           "mean_violation_among_violators": 0.0,
           "p95_violation": 0.0,
-          "mean_range_of_score": 0.1045
+          "mean_range_of_score": 0.1042
         },
         "decision": {
           "n_patients": 2000,
@@ -174,7 +174,7 @@
           "max_violation": 0.0,
           "mean_violation_among_violators": 0.0,
           "p95_violation": 0.0,
-          "mean_range_of_score": 0.1819
+          "mean_range_of_score": 0.1845
         }
       },
       "egfr": {
@@ -191,7 +191,7 @@
           "max_violation": 0.0,
           "mean_violation_among_violators": 0.0,
           "p95_violation": 0.0,
-          "mean_range_of_score": 0.0173
+          "mean_range_of_score": 0.0171
         },
         "decision": {
           "n_patients": 2000,
@@ -201,7 +201,7 @@
           "max_violation": 0.0,
           "mean_violation_among_violators": 0.0,
           "p95_violation": 0.0,
-          "mean_range_of_score": 0.0304
+          "mean_range_of_score": 0.0308
         }
       }
     },
@@ -220,7 +220,7 @@
           "max_violation": 0.0,
           "mean_violation_among_violators": 0.0,
           "p95_violation": 0.0,
-          "mean_range_of_score": 0.8041
+          "mean_range_of_score": 0.8084
         },
         "decision": {
           "n_patients": 2000,
@@ -230,7 +230,7 @@
           "max_violation": 0.0,
           "mean_violation_among_violators": 0.0,
           "p95_violation": 0.0,
-          "mean_range_of_score": 0.9368
+          "mean_range_of_score": 0.9501
         }
       },
       "fbs": {
@@ -247,7 +247,7 @@
           "max_violation": 0.0,
           "mean_violation_among_violators": 0.0,
           "p95_violation": 0.0,
-          "mean_range_of_score": 0.7791
+          "mean_range_of_score": 0.7813
         },
         "decision": {
           "n_patients": 2000,
@@ -257,7 +257,7 @@
           "max_violation": 0.0,
           "mean_violation_among_violators": 0.0,
           "p95_violation": 0.0,
-          "mean_range_of_score": 0.9509
+          "mean_range_of_score": 0.9568
         }
       }
     }

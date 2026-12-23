@@ -1,6 +1,6 @@
 {
   "label": "r4_tabnet",
-  "model_dir": "..\\artifacts\\models_r4\\tabnet",
+  "model_dir": "../artifacts/models_r4/tabnet",
   "backend": "tabnet",
   "constraint_set_of_model": "per_target",
   "directions_checked": "config/monotonic_constraints.json (per_target)",
@@ -20,22 +20,22 @@
         "calibrated": {
           "n_patients": 2000,
           "n_grid": 25,
-          "pct_patients_with_violation": 48.7,
-          "pct_steps_violating": 3.41,
-          "max_violation": 0.41637,
-          "mean_violation_among_violators": 0.02788,
-          "p95_violation": 0.08262,
-          "mean_range_of_score": 0.744
+          "pct_patients_with_violation": 46.75,
+          "pct_steps_violating": 3.46,
+          "max_violation": 0.44603,
+          "mean_violation_among_violators": 0.03069,
+          "p95_violation": 0.08317,
+          "mean_range_of_score": 0.7376
         },
         "decision": {
           "n_patients": 2000,
           "n_grid": 25,
-          "pct_patients_with_violation": 80.7,
-          "pct_steps_violating": 7.587,
-          "max_violation": 0.66441,
-          "mean_violation_among_violators": 0.07891,
-          "p95_violation": 0.18882,
-          "mean_range_of_score": 1.1325
+          "pct_patients_with_violation": 80.25,
+          "pct_steps_violating": 7.312,
+          "max_violation": 0.72427,
+          "mean_violation_among_violators": 0.07841,
+          "p95_violation": 0.19254,
+          "mean_range_of_score": 1.1372
         }
       },
       "dbp": {
@@ -47,22 +47,22 @@
         "calibrated": {
           "n_patients": 2000,
           "n_grid": 25,
-          "pct_patients_with_violation": 84.95,
-          "pct_steps_violating": 13.892,
-          "max_violation": 0.38087,
-          "mean_violation_among_violators": 0.05335,
-          "p95_violation": 0.17966,
-          "mean_range_of_score": 0.0827
+          "pct_patients_with_violation": 86.3,
+          "pct_steps_violating": 13.719,
+          "max_violation": 0.35569,
+          "mean_violation_among_violators": 0.0528,
+          "p95_violation": 0.1767,
+          "mean_range_of_score": 0.0857
         },
         "decision": {
           "n_patients": 2000,
           "n_grid": 25,
-          "pct_patients_with_violation": 85.35,
-          "pct_steps_violating": 13.708,
-          "max_violation": 0.78048,
-          "mean_violation_among_violators": 0.18216,
-          "p95_violation": 0.56902,
-          "mean_range_of_score": 0.2655
+          "pct_patients_with_violation": 85.75,
+          "pct_steps_violating": 13.517,
+          "max_violation": 0.94932,
+          "mean_violation_among_violators": 0.19011,
+          "p95_violation": 0.56122,
+          "mean_range_of_score": 0.2816
         }
       }
     },
@@ -76,22 +76,22 @@
         "calibrated": {
           "n_patients": 2000,
           "n_grid": 25,
-          "pct_patients_with_violation": 43.45,
-          "pct_steps_violating": 2.646,
-          "max_violation": 0.67108,
-          "mean_violation_among_violators": 0.02426,
-          "p95_violation": 0.05747,
-          "mean_range_of_score": 0.4349
+          "pct_patients_with_violation": 43.2,
+          "pct_steps_violating": 2.492,
+          "max_violation": 0.25486,
+          "mean_violation_among_violators": 0.02207,
+          "p95_violation": 0.05256,
+          "mean_range_of_score": 0.4269
         },
         "decision": {
           "n_patients": 2000,
           "n_grid": 25,
-          "pct_patients_with_violation": 49.55,
-          "pct_steps_violating": 3.275,
-          "max_violation": 0.379,
-          "mean_violation_among_violators": 0.0283,
-          "p95_violation": 0.06514,
-          "mean_range_of_score": 0.5715
+          "pct_patients_with_violation": 48.0,
+          "pct_steps_violating": 3.06,
+          "max_violation": 0.30489,
+          "mean_violation_among_violators": 0.02731,
+          "p95_violation": 0.06014,
+          "mean_range_of_score": 0.5727
         }
       },
       "creatinine": {
@@ -103,22 +103,22 @@
         "calibrated": {
           "n_patients": 2000,
           "n_grid": 25,
-          "pct_patients_with_violation": 59.35,
-          "pct_steps_violating": 20.046,
-          "max_violation": 0.54774,
-          "mean_violation_among_violators": 0.01173,
-          "p95_violation": 0.03638,
-          "mean_range_of_score": 0.016
+          "pct_patients_with_violation": 60.35,
+          "pct_steps_violating": 20.36,
+          "max_violation": 0.56822,
+          "mean_violation_among_violators": 0.01103,
+          "p95_violation": 0.03138,
+          "mean_range_of_score": 0.0159
         },
         "decision": {
           "n_patients": 2000,
           "n_grid": 25,
-          "pct_patients_with_violation": 61.45,
-          "pct_steps_violating": 20.792,
-          "max_violation": 0.36651,
-          "mean_violation_among_violators": 0.01957,
-          "p95_violation": 0.06141,
-          "mean_range_of_score": 0.0337
+          "pct_patients_with_violation": 62.75,
+          "pct_steps_violating": 20.769,
+          "max_violation": 0.32233,
+          "mean_violation_among_violators": 0.01883,
+          "p95_violation": 0.05601,
+          "mean_range_of_score": 0.0344
         }
       },
       "egfr": {
@@ -130,22 +130,22 @@
         "calibrated": {
           "n_patients": 2000,
           "n_grid": 25,
-          "pct_patients_with_violation": 13.75,
-          "pct_steps_violating": 2.308,
-          "max_violation": 0.31805,
-          "mean_violation_among_violators": 0.0267,
-          "p95_violation": 0.02069,
-          "mean_range_of_score": 0.2246
+          "pct_patients_with_violation": 12.85,
+          "pct_steps_violating": 2.123,
+          "max_violation": 0.34334,
+          "mean_violation_among_violators": 0.0269,
+          "p95_violation": 0.01508,
+          "mean_range_of_score": 0.2277
         },
         "decision": {
           "n_patients": 2000,
           "n_grid": 25,
-          "pct_patients_with_violation": 12.05,
-          "pct_steps_violating": 2.167,
-          "max_violation": 0.29032,
-          "mean_violation_among_violators": 0.04088,
-          "p95_violation": 0.02366,
-          "mean_range_of_score": 0.3955
+          "pct_patients_with_violation": 10.8,
+          "pct_steps_violating": 1.979,
+          "max_violation": 0.50678,
+          "mean_violation_among_violators": 0.03774,
+          "p95_violation": 0.01296,
+          "mean_range_of_score": 0.4005
         }
       }
     },
@@ -159,22 +159,22 @@
         "calibrated": {
           "n_patients": 2000,
           "n_grid": 25,
-          "pct_patients_with_violation": 64.1,
-          "pct_steps_violating": 7.067,
-          "max_violation": 0.35045,
-          "mean_violation_among_violators": 0.01547,
-          "p95_violation": 0.04704,
-          "mean_range_of_score": 0.0875
+          "pct_patients_with_violation": 62.9,
+          "pct_steps_violating": 6.644,
+          "max_violation": 0.26416,
+          "mean_violation_among_violators": 0.01433,
+          "p95_violation": 0.04206,
+          "mean_range_of_score": 0.0909
         },
         "decision": {
           "n_patients": 2000,
           "n_grid": 25,
-          "pct_patients_with_violation": 72.7,
-          "pct_steps_violating": 9.421,
-          "max_violation": 0.56997,
-          "mean_violation_among_violators": 0.06971,
-          "p95_violation": 0.2424,
-          "mean_range_of_score": 0.2576
+          "pct_patients_with_violation": 70.05,
+          "pct_steps_violating": 8.733,
+          "max_violation": 0.72202,
+          "mean_violation_among_violators": 0.06688,
+          "p95_violation": 0.24247,
+          "mean_range_of_score": 0.2677
         }
       },
       "egfr": {
@@ -186,22 +186,22 @@
         "calibrated": {
           "n_patients": 2000,
           "n_grid": 25,
-          "pct_patients_with_violation": 99.15,
-          "pct_steps_violating": 23.227,
-          "max_violation": 0.73791,
-          "mean_violation_among_violators": 0.05067,
-          "p95_violation": 0.142,
-          "mean_range_of_score": 0.1237
+          "pct_patients_with_violation": 99.25,
+          "pct_steps_violating": 22.992,
+          "max_violation": 0.46318,
+          "mean_violation_among_violators": 0.04797,
+          "p95_violation": 0.13841,
+          "mean_range_of_score": 0.1208
         },
         "decision": {
           "n_patients": 2000,
           "n_grid": 25,
-          "pct_patients_with_violation": 99.75,
-          "pct_steps_violating": 33.915,
-          "max_violation": 1.10576,
-          "mean_violation_among_violators": 0.29484,
-          "p95_violation": 0.6342,
-          "mean_range_of_score": 0.4115
+          "pct_patients_with_violation": 99.5,
+          "pct_steps_violating": 33.306,
+          "max_violation": 1.02633,
+          "mean_violation_among_violators": 0.29057,
+          "p95_violation": 0.60288,
+          "mean_range_of_score": 0.408
         }
       }
     },
@@ -215,22 +215,22 @@
         "calibrated": {
           "n_patients": 2000,
           "n_grid": 25,
-          "pct_patients_with_violation": 21.6,
-          "pct_steps_violating": 1.406,
-          "max_violation": 0.49586,
-          "mean_violation_among_violators": 0.06573,
-          "p95_violation": 0.08589,
-          "mean_range_of_score": 1.0434
+          "pct_patients_with_violation": 19.7,
+          "pct_steps_violating": 1.337,
+          "max_violation": 0.42146,
+          "mean_violation_among_violators": 0.06567,
+          "p95_violation": 0.08205,
+          "mean_range_of_score": 1.0463
         },
         "decision": {
           "n_patients": 2000,
           "n_grid": 25,
-          "pct_patients_with_violation": 24.75,
-          "pct_steps_violating": 1.719,
-          "max_violation": 0.2815,
-          "mean_violation_among_violators": 0.04397,
-          "p95_violation": 0.0659,
-          "mean_range_of_score": 0.9799
+          "pct_patients_with_violation": 23.55,
+          "pct_steps_violating": 1.592,
+          "max_violation": 0.24957,
+          "mean_violation_among_violators": 0.04181,
+          "p95_violation": 0.0644,
+          "mean_range_of_score": 0.992
         }
       },
       "fbs": {
@@ -242,22 +242,22 @@
         "calibrated": {
           "n_patients": 2000,
           "n_grid": 25,
-          "pct_patients_with_violation": 23.7,
-          "pct_steps_violating": 1.569,
-          "max_violation": 0.50122,
-          "mean_violation_among_violators": 0.06466,
-          "p95_violation": 0.09791,
-          "mean_range_of_score": 0.9156
+          "pct_patients_with_violation": 21.45,
+          "pct_steps_violating": 1.433,
+          "max_violation": 0.58446,
+          "mean_violation_among_violators": 0.06666,
+          "p95_violation": 0.09914,
+          "mean_range_of_score": 0.9158
         },
         "decision": {
           "n_patients": 2000,
           "n_grid": 25,
-          "pct_patients_with_violation": 27.25,
-          "pct_steps_violating": 2.058,
-          "max_violation": 0.34472,
-          "mean_violation_among_violators": 0.04412,
-          "p95_violation": 0.07005,
-          "mean_range_of_score": 0.9585
+          "pct_patients_with_violation": 25.15,
+          "pct_steps_violating": 1.875,
+          "max_violation": 0.37508,
+          "mean_violation_among_violators": 0.04472,
+          "p95_violation": 0.07393,
+          "mean_range_of_score": 0.9658
         }
       }
     }

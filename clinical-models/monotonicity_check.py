@@ -78,7 +78,9 @@ def main():
     predictor = load_predictor(args.model_dir.resolve())
     table = load_constraint_table()
     df = load_frames(args.tag)
-    test = df[df.split == "test"]
+    # Sort by a unique key first: DataFrame.sample depends on row order, and the cohort file's row order
+    # differs between machines, so without this two machines with the same seed check different patients.
+    test = df[df.split == "test"].sort_values(["subject_id", "hadm_id"], kind="mergesort").reset_index(drop=True)
     sample = test.sample(n=min(args.n_patients, len(test)), random_state=args.seed)
     names = predictor.feature_names
     X = sample[names].to_numpy(dtype=float)

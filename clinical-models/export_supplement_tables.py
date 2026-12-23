@@ -133,8 +133,17 @@ def main() -> None:
     manifest = load_json(MODELS / "manifest.json")
     pre = load_json(MODELS / "preprocessing.json")
 
-    tab_tex, tab_json = tabnet_table(manifest)
-    mono_tex, mono_json = monotonic_table(pre)
+    backend = manifest.get("backend", "tabnet")
+    if backend == "tabnet":
+        tab_tex, tab_json = tabnet_table(manifest)
+        mono_tex, mono_json = monotonic_table(pre)
+    else:
+        # Revision 4: the deployed model is XGBoost. Its configuration, the per-target constraint table and
+        # the measured monotonicity come from export_r4_supplement.py (HPO winners, r4_S3/r4_S4 tables).
+        print(f"deployed backend is {backend}: TabNet hyperparameter and isotonic-sign tables skipped "
+              "(see export_r4_supplement.py)")
+        tab_tex = mono_tex = ""
+        tab_json = mono_json = None
     label_tex = table(
         "Observed-outcome definitions used as training targets (24 h baseline window; HbA1c look-back 90 d). "
         "These are outcome-risk proxies, not measured dietary responses.",
@@ -146,12 +155,13 @@ def main() -> None:
         "tab:rules", ["Target", "Moderate if", "High if"],
         [[esc(TARGET_LABEL[t]), m, h] for t, m, h in RULE_ROWS], "lll")
 
-    files = {"tabnet_hyperparameters.tex": tab_tex, "label_definitions.tex": label_tex,
-             "rule_baseline_thresholds.tex": rule_tex, "monotonic_constraints.tex": mono_tex}
+    files = {"label_definitions.tex": label_tex, "rule_baseline_thresholds.tex": rule_tex}
+    if backend == "tabnet":
+        files.update({"tabnet_hyperparameters.tex": tab_tex, "monotonic_constraints.tex": mono_tex})
     for name, body in files.items():
         (OUT / name).write_text(body, encoding="utf-8")
     (OUT / "supplement_tables.json").write_text(
-        json.dumps({"tabnet": tab_json, "monotonic_signs": mono_json,
+        json.dumps({"backend": backend, "tabnet": tab_json, "monotonic_signs": mono_json,
                     "git": manifest.get("git"), "model_created_utc": manifest.get("created_utc")}, indent=2),
         encoding="utf-8")
     print(f"wrote {len(files) + 1} files to {OUT}")

@@ -13,7 +13,8 @@
 #   promote     copy a chosen artifact set into the deployed artifacts/models after backing the current
 #               one up to artifacts/models/_legacy_pre_revision4/. Needs PROMOTE_FROM=<dir>. Changes what
 #               app.py serves by default: run it deliberately, not as part of "all".
-#   downstream  every analysis that reads artifacts/models (the deployed set), in dependency order
+#   rescore     test predictions, statistics and monotonicity of the saved tuned models (no refitting)
+#   downstream  rescore, then every analysis that reads artifacts/models (the deployed set), in dependency order
 #   checksums   SHA-256 of MIMIC-derived row-level outputs (artifacts/mimic_output_checksums.json)
 #   all         test train hpo final  (stops before promote; then run promote, downstream, checksums)
 #
@@ -90,7 +91,7 @@ stage_final() {
 }
 
 stage_promote() {
-  : "${PROMOTE_FROM:?set PROMOTE_FROM=artifacts/models_r4/<set> (a TabNet set: downstream scripts read TabNet artifacts)}"
+  : "${PROMOTE_FROM:?set PROMOTE_FROM=artifacts/models_r4/<set> (revision 4 deploys xgboost_tuned)}"
   local src="$ROOT/$PROMOTE_FROM" dst="$ROOT/artifacts/models" bak="$ROOT/artifacts/models/_legacy_pre_revision4"
   [[ -f "$src/manifest.json" ]] || { echo "no manifest.json in $src"; exit 1; }
   if [[ ! -d "$bak" ]]; then
@@ -104,35 +105,48 @@ stage_promote() {
 }
 
 stage_downstream() {
+  # Revision 4: artifacts/models holds the deployed tuned ordinal XGBoost (promoted from
+  # artifacts/models_r4/xgboost_tuned); the tuned TabNet (artifacts/models_r4/tabnet_tuned) is the comparison model.
+  # repeated_cv.py (TabNet retrained per fold) and baselines_gbm.py (revision-3 XGBoost reference) describe
+  # revision 3's deployed TabNet and are no longer part of this stage: the tuned-vs-tuned comparison comes from
+  # stage "final" (hpo_final_eval.py + model_comparison_stats.py), refreshed here by "rescore".
   local mimic=1; [[ $SKIP_MIMIC == 1 ]] && mimic=0
-  local best="$ROOT/artifacts/models/reports/hpo/best_configs.json"
   if [[ $mimic == 1 ]]; then
+    stage_rescore
     run evaluate_model1        $PY evaluate_model1.py --tag v3.1
-    run repeated_cv            $PY repeated_cv.py --tag v3.1 --n-repeats "${CV_REPEATS:-3}" --n-folds "${CV_FOLDS:-3}"
-    run gbm_test               $PY baselines_gbm.py --mode test --constraints per_target --native-monotone --ordinal --device cuda
-    run gbm_cv                 $PY baselines_gbm.py --mode cv --n-repeats "${CV_REPEATS:-3}" --n-folds "${CV_FOLDS:-3}" \
-                                   --constraints per_target --native-monotone --ordinal --device cuda
     run parameter_sensitivity  $PY parameter_sensitivity.py
-    run ceiling_sensitivity    $PY ceiling_sensitivity.py
+    run ceiling_sensitivity    $PY ceiling_sensitivity.py --n-patients 3000   # revision 3 sample (Table 9)
     run error_propagation      $PY error_propagation_eval.py
-    if [[ -f "$best" ]]; then
-      run tabnet_vs_xgb        $PY tabnet_vs_xgb_downstream.py --xgb-configs "$best"
-    else
-      run tabnet_vs_xgb        $PY tabnet_vs_xgb_downstream.py
-    fi
+    run tabnet_vs_xgb          $PY tabnet_vs_xgb_downstream.py --tabnet-dir ../artifacts/models_r4/tabnet_tuned \
+                                   --xgb-dir ../artifacts/models
   else
     run error_propagation      $PY error_propagation_eval.py --skip-mimic
   fi
   run recipe_total_budget      $PY recipe_total_budget_eval.py
   run usecase_report           $PY usecase_report.py
   run export_supplement        $PY export_supplement_tables.py
+  run export_r4_supplement     $PY export_r4_supplement.py
+}
+
+stage_rescore() {
+  # Test-set predictions, statistics and monotonicity for the saved tuned models (no refitting), so the
+  # comparison tables describe exactly the artifact sets that are deployed / compared.
+  need_mimic || return 0
+  run final_preds $PY hpo_final_eval.py --stage preds
+  run stats $PY model_comparison_stats.py
+  run mono_deployed $PY monotonicity_check.py --model-dir ../artifacts/models --label deployed_xgboost
+  run mono_legacy_tabnet $PY monotonicity_check.py --model-dir ../artifacts/models/_legacy_pre_revision4 \
+                                --label deployed_tabnet_legacy
+  for m in tabnet_tuned xgboost_tuned; do
+    run "mono_$m" $PY monotonicity_check.py --model-dir "../artifacts/models_r4/$m" --label "r4_$m"
+  done
 }
 
 stage_checksums() { need_mimic || return 0; run checksums $PY mimic_checksums.py; }
 
 case "$STAGE" in
-  test|train|hpo|final|promote|downstream|checksums) "stage_$STAGE" ;;
+  test|train|hpo|final|promote|rescore|downstream|checksums) "stage_$STAGE" ;;
   all) stage_test; stage_train; stage_hpo; stage_final
-       echo "done up to 'final'. Next, deliberately: PROMOTE_FROM=artifacts/models_r4/tabnet_tuned ./run_all.sh promote; ./run_all.sh downstream; ./run_all.sh checksums" ;;
+       echo "done up to 'final'. Next, deliberately: PROMOTE_FROM=artifacts/models_r4/xgboost_tuned ./run_all.sh promote; ./run_all.sh downstream; ./run_all.sh checksums" ;;
   *) sed -n '2,24p' "$0"; exit 2 ;;
 esac

@@ -53,13 +53,17 @@ import recipe_verifier  # noqa: E402
 from train_model2 import Model2Config, PortionControlModel  # noqa: E402
 
 # ── pluggable risk estimator (Revision 4) ─────────────────────────
-# RISK_MODEL=tabnet|xgboost picks the backend; RISK_MODEL_DIR overrides where its artifacts
-# live. With neither set, the deployed TabNet in artifacts/models is served, exactly as before.
-RISK_MODEL = os.getenv("RISK_MODEL", "tabnet").strip().lower()
+# With neither RISK_MODEL nor RISK_MODEL_DIR set, the deployed artifact set in artifacts/models is
+# served, whatever backend its manifest names (from revision 4: the tuned ordinal XGBoost).
+# RISK_MODEL=tabnet|xgboost picks a backend explicitly; RISK_MODEL_DIR overrides where its artifacts live.
+with open(os.path.join(MODEL_DIR, "manifest.json"), encoding="utf-8") as _f:
+    DEPLOYED_BACKEND = json.load(_f).get("backend", "tabnet")
+RISK_MODEL = (os.getenv("RISK_MODEL") or DEPLOYED_BACKEND).strip().lower()
 _DEFAULT_RISK_DIRS = {
-    "tabnet": MODEL_DIR,
-    "xgboost": os.path.join(BASE_DIR, "artifacts", "models_r4", "xgboost"),
+    "tabnet": os.path.join(BASE_DIR, "artifacts", "models_r4", "tabnet_tuned"),
+    "xgboost": os.path.join(BASE_DIR, "artifacts", "models_r4", "xgboost_tuned"),
 }
+_DEFAULT_RISK_DIRS[DEPLOYED_BACKEND] = MODEL_DIR
 if RISK_MODEL not in _DEFAULT_RISK_DIRS:
     raise RuntimeError(f"RISK_MODEL must be one of {sorted(_DEFAULT_RISK_DIRS)}, got {RISK_MODEL!r}")
 RISK_MODEL_DIR = os.path.abspath(os.getenv("RISK_MODEL_DIR") or _DEFAULT_RISK_DIRS[RISK_MODEL])
@@ -398,7 +402,7 @@ def model_info():
                           if RISK_MODEL == "tabnet" else
                           ["median imputation", "z-score scaling", "native XGBoost monotone constraints"]),
         "model_backend": ("TabNet (pytorch_tabnet), one model per target" if RISK_MODEL == "tabnet"
-                          else "XGBoost, one model per target"),
+                          else "XGBoost (ordinal: two monotone binary models per target)"),
         "targets_note": "Targets are retrospective outcome-risk proxies, not measured dietary responses.",
         "disclaimer": DISCLAIMER,
     })
