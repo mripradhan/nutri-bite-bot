@@ -28,7 +28,7 @@ and the manuscript and response letter.
 - [ ] New architecture-independent title, plus manuscript and letter text (G).
 - [x] Robustness, footprint, attribution and disagreement now run on the deployed XGBoost (disagreement keeps TabNet as the comparison arm; attribution is TreeSHAP on a seeded 5,000-patient sample per target). Wired into `run_all.sh`.
 - [ ] Old Table 6 no longer exists. Restructure it as in handover Sections 2.3 and 3.
-- [ ] The deployed manifest records `clinical_models_dirty: true`. Rebuild from a clean checkout before submission, or disclose this. **Needs the current work committed first**, then `run_all.sh final` (XGBoost only is enough), `promote`, `downstream`, and a ledger pass (GPU arithmetic moved G's rebuild by up to 0.001).
+- [x] Clean rebuild: retrained the tuned XGBoost from commit `0dcde60` (clean tree). Preprocessing and all eight boosters are byte-identical to the deployed ones, so only the manifest changed (`clinical_models_dirty: false`); no downstream result changes.
 - [x] `README.md` updated to the deployed ordinal XGBoost (features, architecture, test table, TabNet comparison, artifacts, verifier, confirmation, input policy).
 
 ## C2: assumptions, monotonicity, budget traceability
@@ -96,7 +96,8 @@ and the manuscript and response letter.
 
 **Left**
 - [ ] Tag every number in the manuscript, supplement and letter: `\lnum{id}{value}` in LaTeX (preamble: `\newcommand{\lnum}[2]{#2}`), `value<!--num:id-->` in Markdown. `check_numbers.py --suggest` lists untagged values.
-- [ ] Rebuild the supplementary archive (new tables S3–S6, detector, adequacy, confirmation and end-to-end results).
+- [x] Supplement tables: S3–S6 (`export_r4_supplement.py`) and S7–S13 (`export_c34_supplement.py`: detector, confirmation, end-to-end, missing inputs, conflicts, adequacy, verifier development set) in `artifacts/models/reports/supplement/`, all compile. S13 is replaced by the frozen benchmark once it exists.
+- [ ] Package the supplementary archive (zip of the tables, configs and ledger) once the manuscript numbers are final.
 - [x] Attribution and licence notes: `DATA_SOURCES.md` (MIMIC-IV, IFCT 2017, Roboflow project, Bangladesh dataset, Groq model). Images are not redistributed.
 - [ ] Resolve the three **to verify** items in `DATA_SOURCES.md` before release: weights trained on MIMIC-IV, the IFCT 101-food extract, and publishing logged LLM drafts.
 - [ ] Package and **Zenodo release** (public: confirm before publishing).

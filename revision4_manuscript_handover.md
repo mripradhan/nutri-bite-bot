@@ -390,9 +390,9 @@ equivalent.
 Robustness, attribution, footprint and disagreement used to describe the revision 3 TabNet. All four now run on
 the deployed model (`run_all.sh` downstream).
 - **Measurement-noise sweep** (`reports/robustness/noise_sweep.csv`): prediction flip rate at 1× the assumed
-  imprecision SD, by target: sodium 0.104, potassium 0.090, protein 0.094, carbohydrate 0.070.
-- **Missing data** (`missing_data.csv`): with 3 labs removed, macro-F1 stays 0.383 / 0.427 / 0.415 / 0.502
-  (sodium / potassium / protein / carbohydrate). The rules cannot fire for up to 18.9% of patients
+  imprecision SD, by target: sodium 0.105<!--num:rob_noise1_flip_na-->, potassium 0.090<!--num:rob_noise1_flip_k-->, protein 0.094<!--num:rob_noise1_flip_prot-->, carbohydrate 0.070<!--num:rob_noise1_flip_carb-->.
+- **Missing data** (`missing_data.csv`): with 3 labs removed, macro-F1 stays 0.383<!--num:rob_miss3_f1_na--> / 0.427<!--num:rob_miss3_f1_k--> / 0.415<!--num:rob_miss3_f1_prot--> / 0.502<!--num:rob_miss3_f1_carb-->
+  (sodium / potassium / protein / carbohydrate). The rules cannot fire for up to 18.9%<!--num:rob_miss3_rules_fail_carb--> of patients
   (carbohydrate).
 - **Attribution** (TreeSHAP, 5,000 test patients per target): each target's own condition flag or key lab
   ranks first. Sodium: has_htn, then SBP. Potassium: serum K, then creatinine. Protein: has_ckd.

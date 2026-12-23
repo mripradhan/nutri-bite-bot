@@ -1187,3 +1187,59 @@ numbers:
   path: [scenarios_summary, n_safe]
   decimals: 0
   script: clinical-models/recipe_total_budget_eval.py
+# ── robustness on the deployed model (handover 6.x) ──
+- id: rob_noise1_flip_na
+  value: '0.105'
+  file: artifacts/models/reports/robustness/noise_sweep.csv
+  path: [{target: sodium_sensitivity, noise_magnitude: '1.0'}, model_flip_rate]
+  decimals: 3
+  script: clinical-models/robustness_test.py
+- id: rob_miss3_f1_na
+  value: '0.383'
+  file: artifacts/models/reports/robustness/missing_data.csv
+  path: [{target: sodium_sensitivity, k_missing: '3'}, model_f1_macro]
+  decimals: 3
+  script: clinical-models/robustness_test.py
+- id: rob_noise1_flip_k
+  value: '0.090'
+  file: artifacts/models/reports/robustness/noise_sweep.csv
+  path: [{target: potassium_sensitivity, noise_magnitude: '1.0'}, model_flip_rate]
+  decimals: 3
+  script: clinical-models/robustness_test.py
+- id: rob_miss3_f1_k
+  value: '0.427'
+  file: artifacts/models/reports/robustness/missing_data.csv
+  path: [{target: potassium_sensitivity, k_missing: '3'}, model_f1_macro]
+  decimals: 3
+  script: clinical-models/robustness_test.py
+- id: rob_noise1_flip_prot
+  value: '0.094'
+  file: artifacts/models/reports/robustness/noise_sweep.csv
+  path: [{target: protein_restriction, noise_magnitude: '1.0'}, model_flip_rate]
+  decimals: 3
+  script: clinical-models/robustness_test.py
+- id: rob_miss3_f1_prot
+  value: '0.415'
+  file: artifacts/models/reports/robustness/missing_data.csv
+  path: [{target: protein_restriction, k_missing: '3'}, model_f1_macro]
+  decimals: 3
+  script: clinical-models/robustness_test.py
+- id: rob_noise1_flip_carb
+  value: '0.070'
+  file: artifacts/models/reports/robustness/noise_sweep.csv
+  path: [{target: carb_sensitivity, noise_magnitude: '1.0'}, model_flip_rate]
+  decimals: 3
+  script: clinical-models/robustness_test.py
+- id: rob_miss3_f1_carb
+  value: '0.502'
+  file: artifacts/models/reports/robustness/missing_data.csv
+  path: [{target: carb_sensitivity, k_missing: '3'}, model_f1_macro]
+  decimals: 3
+  script: clinical-models/robustness_test.py
+- id: rob_miss3_rules_fail_carb
+  value: '18.9'
+  file: artifacts/models/reports/robustness/missing_data.csv
+  path: [{target: carb_sensitivity, k_missing: '3'}, rules_frac_fails_closed_lower]
+  decimals: 1
+  scale: 100
+  script: clinical-models/robustness_test.py

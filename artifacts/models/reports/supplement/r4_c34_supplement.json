@@ -1,0 +1,12 @@
+{
+  "tables": {
+    "r4_S7_detector.tex": "artifacts/models/reports/detector_eval/summary.json",
+    "r4_S8_confirmation.tex": "artifacts/models/reports/confirmation_error_eval/summary.json",
+    "r4_S9_end_to_end.tex": "artifacts/models/reports/end_to_end_eval/summary.json",
+    "r4_S10_missing_inputs.tex": "artifacts/models/reports/error_propagation/summary.json",
+    "r4_S11_conflicts.tex": "artifacts/models/reports/recipe_total_budget_eval/summary.json",
+    "r4_S12_adequacy.tex": "artifacts/models/reports/recipe_adequacy_eval/summary.json",
+    "r4_S13_verifier_dev.tex": "artifacts/models/reports/verifier_benchmark_r4/summary.json"
+  },
+  "skipped": []
+}

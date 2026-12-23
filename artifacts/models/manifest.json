@@ -1,8 +1,8 @@
 {
-  "created_utc": "2026-12-23T10:12:20+00:00",
+  "created_utc": "2026-12-23T14:41:51+00:00",
   "git": {
-    "commit": "9dac87347948435ff8c780a9104d9bb6f67dee30",
-    "clinical_models_dirty": true
+    "commit": "0dcde602dcbfdeac549fe90cef4bda3cca10b7d7",
+    "clinical_models_dirty": false
   },
   "data": {
     "source": "MIMIC-IV v3.1 (PhysioNet credentialed access)",
@@ -150,28 +150,28 @@
         249,
         159
       ],
-      "fit_seconds": 13.2
+      "fit_seconds": 13.0
     },
     "potassium_sensitivity": {
       "best_iteration": [
         417,
         271
       ],
-      "fit_seconds": 8.8
+      "fit_seconds": 10.3
     },
     "protein_restriction": {
       "best_iteration": [
         195,
         117
       ],
-      "fit_seconds": 9.0
+      "fit_seconds": 10.0
     },
     "carb_sensitivity": {
       "best_iteration": [
         325,
         287
       ],
-      "fit_seconds": 15.2
+      "fit_seconds": 16.4
     }
   },
   "metrics": {

@@ -136,6 +136,7 @@ stage_downstream() {
   run confirmation_errors      $PY confirmation_error_eval.py   # needs error_propagation first
   run detector_eval_score      $PY detector_eval.py score        # offline, from cached predictions
   run end_to_end               $PY end_to_end_eval.py           # from cached detector predictions
+  run export_c34_supplement    $PY export_c34_supplement.py     # tables S7-S13 (C3/C4)
   run check_numbers            $PY ../scripts/check_numbers.py  # every reported number vs its artifact
   # whole-recipe verifier benchmark: the frozen independent set when it exists, else the dev set only
   if [ -f benchmark_r4/FROZEN.json ]; then

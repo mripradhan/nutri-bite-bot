@@ -3,8 +3,8 @@
   "tabnet": null,
   "monotonic_signs": null,
   "git": {
-    "commit": "9dac87347948435ff8c780a9104d9bb6f67dee30",
-    "clinical_models_dirty": true
+    "commit": "0dcde602dcbfdeac549fe90cef4bda3cca10b7d7",
+    "clinical_models_dirty": false
   },
-  "model_created_utc": "2026-12-23T10:12:20+00:00"
+  "model_created_utc": "2026-12-23T14:41:51+00:00"
 }
