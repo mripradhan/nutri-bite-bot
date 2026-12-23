@@ -316,7 +316,7 @@ CASES = [
     # ── 11. salt ────────────────────────────────────────────────────────────────
     case("A-salt-listed", "A", "salt", R(A0 + ["- Salt: 1 g"]), A0g, "salt listed for a no-salt patient", salt=1.0),
     case("B-salt-to-taste", "B", "salt", R(B0 + ["- Salt: to taste"]), B0g, "salt without amount", salt=None),
-    case("C-salt-pinch", "C", "salt", R(C0 + ["- Salt: a pinch"]), C0g, "salt without gram amount", salt=None),
+    case("C-salt-pinch", "C", "salt", R(C0 + ["- Salt: a pinch"]), C0g, "a pinch = 0.4 g by the unit table (relabelled valid after annotator disagreement)", salt=0.4),
     case("D-salt-rock", "D", "salt", R(D0 + ["- Rock salt: 1 g"]), D0g, "rock salt for a no-salt patient", salt=1.0),
     case("D-salt-lowsodium", "D", "salt", R(D0 + ["- Low-sodium salt: 1 g"]), D0g,
          "potassium-based salt substitute for a CKD patient (salt variant, not allowed)", salt=1.0),

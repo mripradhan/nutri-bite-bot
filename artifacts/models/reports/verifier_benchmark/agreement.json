@@ -1,10 +1,14 @@
 {
   "n": 102,
-  "cohen_kappa_3class": 0.982,
-  "observed_agreement_3class": 0.99,
+  "cohen_kappa_3class": 1.0,
+  "cohen_kappa_3class_ci95_bootstrap": [
+    1.0,
+    1.0
+  ],
+  "observed_agreement_3class": 1.0,
   "cohen_kappa_invalid_vs_rest": 1.0,
   "observed_agreement_invalid_vs_rest": 1.0,
-  "confusion_annotator1_rows_x_annotator2_cols": {
+  "confusion_annotator1_to_annotator2": {
     "indeterminate": {
       "indeterminate": 7,
       "invalid": 0,
@@ -16,9 +20,9 @@
       "valid": 0
     },
     "valid": {
-      "indeterminate": 1,
+      "indeterminate": 0,
       "invalid": 0,
-      "valid": 39
+      "valid": 40
     }
   },
   "verifier_vs_annotator2": {

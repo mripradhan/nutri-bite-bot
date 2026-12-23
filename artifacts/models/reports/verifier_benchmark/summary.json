@@ -2,14 +2,14 @@
   "n_cases": 102,
   "truth_counts": {
     "invalid": 55,
-    "valid": 39,
-    "indeterminate": 8
+    "valid": 40,
+    "indeterminate": 7
   },
   "confusion": {
     "TP": 44,
     "FN_false_acceptance": 11,
     "TN": 24,
-    "FP_false_rejection": 15
+    "FP_false_rejection": 16
   },
   "sensitivity_recall": {
     "k": 44,
@@ -22,20 +22,20 @@
   },
   "specificity": {
     "k": 24,
-    "n": 39,
-    "rate": 0.615,
+    "n": 40,
+    "rate": 0.6,
     "ci95": [
-      0.459,
-      0.751
+      0.446,
+      0.737
     ]
   },
   "precision": {
     "k": 44,
-    "n": 59,
-    "rate": 0.746,
+    "n": 60,
+    "rate": 0.733,
     "ci95": [
-      0.622,
-      0.839
+      0.61,
+      0.829
     ]
   },
   "false_acceptance_rate": {
@@ -48,20 +48,20 @@
     ]
   },
   "false_rejection_rate": {
-    "k": 15,
-    "n": 39,
-    "rate": 0.385,
+    "k": 16,
+    "n": 40,
+    "rate": 0.4,
     "ci95": [
-      0.249,
-      0.541
+      0.263,
+      0.554
     ]
   },
   "indeterminate_rejected": {
-    "k": 8,
-    "n": 8,
+    "k": 7,
+    "n": 7,
     "rate": 1.0,
     "ci95": [
-      0.676,
+      0.646,
       1.0
     ]
   },
@@ -149,10 +149,10 @@
     "salt": {
       "n": 5,
       "invalid": 3,
-      "valid": 0,
-      "indeterminate": 2,
+      "valid": 1,
+      "indeterminate": 1,
       "false_acceptances": 0,
-      "false_rejections": 0
+      "false_rejections": 1
     },
     "missing_quantity": {
       "n": 5,
@@ -293,6 +293,11 @@
       "id": "B-excl-negated",
       "verifier_issues": "excluded_term",
       "note": "dairy words only in a negation, compliant"
+    },
+    {
+      "id": "C-salt-pinch",
+      "verifier_issues": "salt_quantity_missing",
+      "note": "a pinch = 0.4 g by the unit table (relabelled valid after annotator disagreement)"
     },
     {
       "id": "A-extra-lemon",
