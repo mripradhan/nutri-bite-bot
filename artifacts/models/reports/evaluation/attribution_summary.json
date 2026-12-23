@@ -1,169 +1,172 @@
 {
+  "risk_model": "xgboost",
+  "max_patients_per_target": 5000,
+  "seed": 42,
   "sodium_sensitivity": {
     "all": {
-      "n": 40645,
+      "n": 5000,
       "top5": {
-        "sbp": 0.3767,
-        "egfr": 0.2097,
-        "has_htn": 0.1471,
-        "sex_male": 0.0603,
-        "bmi": 0.0562
+        "has_htn": 0.2484,
+        "sbp": 0.2385,
+        "egfr": 0.0974,
+        "bmi": 0.0965,
+        "age": 0.0921
       }
     },
     "predicted_low": {
-      "n": 22846,
+      "n": 2877,
       "top5": {
-        "sbp": 0.4209,
-        "egfr": 0.1688,
-        "has_htn": 0.1614,
-        "age": 0.0605,
-        "bmi": 0.0412
+        "has_htn": 0.279,
+        "sbp": 0.2679,
+        "egfr": 0.0973,
+        "age": 0.0946,
+        "bmi": 0.0795
       }
     },
     "predicted_moderate": {
-      "n": 8545,
+      "n": 1420,
       "top5": {
-        "sbp": 0.31,
-        "egfr": 0.2906,
-        "has_htn": 0.1345,
-        "bmi": 0.0805,
-        "sex_male": 0.0708
+        "has_htn": 0.2166,
+        "sbp": 0.1839,
+        "bmi": 0.1221,
+        "egfr": 0.0977,
+        "age": 0.0845
       }
     },
     "predicted_high": {
-      "n": 9254,
+      "n": 703,
       "top5": {
-        "sbp": 0.3295,
-        "egfr": 0.2363,
-        "has_htn": 0.1234,
-        "sex_male": 0.1199,
-        "bmi": 0.0706
+        "sbp": 0.2286,
+        "has_htn": 0.1869,
+        "bmi": 0.1145,
+        "egfr": 0.0974,
+        "age": 0.0974
       }
     }
   },
   "potassium_sensitivity": {
     "all": {
-      "n": 49803,
+      "n": 5000,
       "top5": {
-        "serum_potassium": 0.3613,
-        "egfr": 0.1562,
-        "has_ckd": 0.1183,
-        "age": 0.0953,
-        "sex_male": 0.0741
+        "serum_potassium": 0.2833,
+        "creatinine": 0.1688,
+        "serum_sodium": 0.0915,
+        "egfr": 0.0887,
+        "age": 0.0633
       }
     },
     "predicted_low": {
-      "n": 32445,
+      "n": 3274,
       "top5": {
-        "serum_potassium": 0.3398,
-        "has_ckd": 0.143,
-        "egfr": 0.1267,
-        "age": 0.1076,
-        "sex_male": 0.0932
+        "serum_potassium": 0.2723,
+        "creatinine": 0.1665,
+        "serum_sodium": 0.0927,
+        "egfr": 0.0909,
+        "fbs": 0.0669
       }
     },
     "predicted_moderate": {
-      "n": 10934,
+      "n": 1125,
       "top5": {
-        "serum_potassium": 0.4071,
-        "egfr": 0.1744,
-        "age": 0.0923,
-        "sbp": 0.0843,
-        "has_ckd": 0.0823
+        "serum_potassium": 0.2884,
+        "creatinine": 0.1511,
+        "serum_sodium": 0.0969,
+        "egfr": 0.0744,
+        "age": 0.0741
       }
     },
     "predicted_high": {
-      "n": 6424,
+      "n": 601,
       "top5": {
-        "serum_potassium": 0.3921,
-        "egfr": 0.2739,
-        "sbp": 0.0607,
-        "has_ckd": 0.0545,
-        "sex_male": 0.0443
+        "serum_potassium": 0.3336,
+        "creatinine": 0.2144,
+        "egfr": 0.103,
+        "serum_sodium": 0.0753,
+        "has_ckd": 0.0563
       }
     }
   },
   "protein_restriction": {
     "all": {
-      "n": 49705,
+      "n": 5000,
       "top5": {
-        "egfr": 0.2717,
-        "age": 0.1396,
-        "has_ckd": 0.1335,
-        "fbs": 0.1079,
-        "creatinine": 0.0716
+        "has_ckd": 0.1867,
+        "fbs": 0.1241,
+        "creatinine": 0.1083,
+        "bmi": 0.0993,
+        "serum_sodium": 0.0985
       }
     },
     "predicted_low": {
-      "n": 24404,
+      "n": 3031,
       "top5": {
-        "egfr": 0.2602,
-        "age": 0.2025,
-        "fbs": 0.1427,
-        "has_ckd": 0.0883,
-        "creatinine": 0.0876
+        "has_ckd": 0.1475,
+        "fbs": 0.1382,
+        "bmi": 0.107,
+        "serum_sodium": 0.1031,
+        "creatinine": 0.0971
       }
     },
     "predicted_moderate": {
-      "n": 12117,
+      "n": 1297,
       "top5": {
-        "egfr": 0.3175,
-        "has_ckd": 0.2147,
-        "bmi": 0.1272,
-        "age": 0.07,
-        "sex_male": 0.0525
+        "has_ckd": 0.2931,
+        "creatinine": 0.1243,
+        "fbs": 0.1017,
+        "bmi": 0.0863,
+        "serum_sodium": 0.0664
       }
     },
     "predicted_high": {
-      "n": 13184,
+      "n": 672,
       "top5": {
-        "egfr": 0.2511,
-        "has_ckd": 0.1427,
-        "fbs": 0.1104,
-        "age": 0.0872,
-        "creatinine": 0.0749
+        "has_ckd": 0.1579,
+        "serum_sodium": 0.1395,
+        "creatinine": 0.1275,
+        "fbs": 0.1037,
+        "bmi": 0.0898
       }
     }
   },
   "carb_sensitivity": {
     "all": {
-      "n": 49530,
+      "n": 5000,
       "top5": {
-        "fbs": 0.2499,
-        "hba1c": 0.1808,
-        "has_dm": 0.155,
-        "egfr": 0.0985,
-        "creatinine": 0.0693
+        "has_dm": 0.3533,
+        "fbs": 0.1631,
+        "hba1c": 0.0987,
+        "age": 0.0745,
+        "serum_sodium": 0.0659
       }
     },
     "predicted_low": {
-      "n": 32195,
+      "n": 3247,
       "top5": {
-        "fbs": 0.2509,
-        "hba1c": 0.1653,
-        "has_dm": 0.1465,
-        "egfr": 0.1217,
-        "creatinine": 0.0681
+        "has_dm": 0.3583,
+        "fbs": 0.1577,
+        "age": 0.0823,
+        "hba1c": 0.0807,
+        "serum_sodium": 0.0663
       }
     },
     "predicted_moderate": {
-      "n": 7624,
+      "n": 1088,
       "top5": {
-        "fbs": 0.2397,
-        "hba1c": 0.2067,
-        "has_dm": 0.1676,
-        "creatinine": 0.0751,
-        "sex_male": 0.063
+        "has_dm": 0.385,
+        "fbs": 0.1373,
+        "hba1c": 0.1066,
+        "age": 0.067,
+        "serum_sodium": 0.065
       }
     },
     "predicted_high": {
-      "n": 9711,
+      "n": 665,
       "top5": {
-        "fbs": 0.2544,
-        "hba1c": 0.2115,
-        "has_dm": 0.1735,
-        "egfr": 0.0693,
-        "creatinine": 0.0684
+        "has_dm": 0.2769,
+        "fbs": 0.2316,
+        "hba1c": 0.1737,
+        "serum_sodium": 0.0655,
+        "creatinine": 0.0492
       }
     }
   }

@@ -107,7 +107,16 @@ export interface RecommendResult {
   recommendations: IngredientRecommendation[]
   patient_conditions: { has_ckd: boolean; has_htn: boolean; has_dm: boolean }
   exclusions?: ExclusionSummary
+  /** missing clinical inputs and the value used for each (Revision 4, C4) */
+  input_warnings?: InputWarning[]
   disclaimer?: string
+}
+
+export interface InputWarning {
+  input: string
+  used: number | 'training median'
+  basis: string
+  message: string
 }
 
 // ─── Exclusions (allergies / intolerances / preferences) ────────────────────

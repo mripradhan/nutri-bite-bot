@@ -236,29 +236,54 @@ def part_b(app, n, seed):
         return out
 
     base = ceilings(X0)
-    rows = []
+    policy = app.INPUT_POLICY
+    flags = {f: sample[f].to_numpy() for f in ("has_ckd", "has_dm", "has_htn")}
+
+    def conservative_fill(X, cols):
+        """The deployed rule (app.apply_input_policy): guideline value on the risk side, condition overrides;
+        features with no conservative value stay missing (median)."""
+        X = X.copy()
+        for c in cols:
+            j = pred.feature_names.index(c)
+            rule = policy["conservative_default"].get(c, {"value": None})
+            v = np.full(len(X), np.nan if rule["value"] is None else float(rule["value"]))
+            for flag, over in policy["condition_overrides"].items():
+                if c in over:
+                    v = np.where(flags[flag] == 1, float(over[c]["value"]), v)
+            X[:, j] = v
+        return X
+
+    def summarise(name, observed, g):
+        m = observed[:, None] & ((base < cap - 1e-6) | (g < cap - 1e-6)) & (base > 0)
+        r = (g / np.where(base > 0, base, 1))[m]
+        lb, lg = label_of(base)[observed], label_of(g)[observed]
+        return {"input_missing": name, "n_patients_observed": int(observed.sum()), "n_pairs": int(m.sum()),
+                f"pct_within_{int(TOL * 100)}pct": pct(np.abs(r - 1) <= TOL),
+                f"pct_more_permissive_gt_{int(TOL * 100)}pct": pct(r > 1 + TOL),
+                f"pct_more_restrictive_lt_{int(TOL * 100)}pct": pct(r < 1 - TOL),
+                "pct_label_changed": pct(lb != lg), "pct_label_looser": pct(lg > lb),
+                "n_avoid_to_allowed": int(((lb == 0) & (lg == 2)).sum())}
+
+    rows, rows_median = [], []
     scenarios = [(lab, [lab]) for lab in LABS] + [("all_nine_missing", LABS)]
     for name, cols in scenarios:
         idx = [pred.feature_names.index(c) for c in cols]
         observed = ~np.isnan(X0[:, idx]).all(axis=1) if len(cols) > 1 else ~np.isnan(X0[:, idx[0]])
         X = X0.copy()
         X[:, idx] = np.nan
-        g = ceilings(X)
-        m = observed[:, None] & ((base < cap - 1e-6) | (g < cap - 1e-6)) & (base > 0)
-        r = (g / np.where(base > 0, base, 1))[m]
-        lb, lg = label_of(base)[observed], label_of(g)[observed]
-        rows.append({"input_missing": name, "n_patients_observed": int(observed.sum()), "n_pairs": int(m.sum()),
-                     f"pct_within_{int(TOL * 100)}pct": pct(np.abs(r - 1) <= TOL),
-                     f"pct_more_permissive_gt_{int(TOL * 100)}pct": pct(r > 1 + TOL),
-                     f"pct_more_restrictive_lt_{int(TOL * 100)}pct": pct(r < 1 - TOL),
-                     "pct_label_changed": pct(lb != lg), "pct_label_looser": pct(lg > lb),
-                     "n_avoid_to_allowed": int(((lb == 0) & (lg == 2)).sum())})
-    df = pd.DataFrame(rows)
-    df.to_csv(OUT / "missing_inputs.csv", index=False)
+        g_median = ceilings(X)
+        # deployed: conservative fill, and the stricter of conservative and median per ingredient
+        g_cons = np.minimum(ceilings(conservative_fill(X0, cols)), g_median)
+        rows.append(summarise(name, observed, g_cons))
+        rows_median.append(summarise(name, observed, g_median))
+    pd.DataFrame(rows).assign(mode="conservative").to_csv(OUT / "missing_inputs.csv", index=False)
+    pd.DataFrame(rows_median).assign(mode="median").to_csv(OUT / "missing_inputs_median.csv", index=False)
     return {"n_test_admissions": int(len(sample)), "n_ingredients": len(ings),
             "note": "pairs restricted to patients where the input was observed and to ceilings below the 300 g cap "
-                    "in either condition; missing values are median-imputed by the model, as in deployment",
-            "by_input": rows}
+                    "in either condition. by_input: the deployed policy (config/missing_input_policy.json: "
+                    "conservative guideline value, stricter of it and the median per ingredient). "
+                    "by_input_median_imputation: the revision 3 behaviour (training median).",
+            "by_input": rows, "by_input_median_imputation": rows_median}
 
 
 def main():

@@ -1,24 +1,24 @@
 """
-TabNet vs guideline-rule robustness comparison on the real held-out test set,
+Deployed-model (revision 4: ordinal XGBoost; earlier TabNet) vs guideline-rule robustness comparison on the real held-out test set,
 using the already-deployed Model 1 artifacts. This is the comparison
 feedbackplan.md Sec 2 asks for: a perturbed/noisy-label test showing whose
 decision boundary is smoother near thresholds, and a missing-data test showing
-the rules engine failing closed while TabNet still predicts.
+the rules engine failing closed while the model still predicts.
 
 Three experiments, all read-only against the test set (features are perturbed
 in memory; nothing is refit and the deployed model is loaded once):
 
   (a) noise sweep     -- Gaussian noise on each lab feature at 0.5x/1x/2x an
                           assumed measurement-imprecision SD (documented below);
-                          reports prediction flip rate and TabNet-rules
+                          reports prediction flip rate and model-rules
                           agreement rate per target per magnitude.
   (b) threshold curves -- for patients near a guideline threshold, sweep that
                           one feature continuously across the boundary and
-                          record TabNet's calibrated probability curve vs the
+                          record the model's calibrated probability curve vs the
                           rules' step function.
   (c) missing data     -- null 1-3 lab features per patient (NaN, so rules
                           "cannot fire" per LabelGenerator's documented
-                          missing-input semantics) and compare TabNet's
+                          missing-input semantics) and compare the model's
                           (median-imputed) degradation to the rules'.
 
 Usage:
@@ -34,7 +34,7 @@ import numpy as np
 import pandas as pd
 
 from mimic_extract import SMALL_CELL, ckd_epi_2021
-from model1_artifacts import TARGETS, Model1Predictor
+from model1_artifacts import TARGETS, Model1Predictor, load_predictor
 from train_model1 import LabelGenerator, load_frames
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -71,12 +71,12 @@ def rel(path: Path) -> str:
     return str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
 
 
-def tabnet_pred(predictor: Model1Predictor, df: pd.DataFrame, target: str) -> np.ndarray:
+def model_pred(predictor: Model1Predictor, df: pd.DataFrame, target: str) -> np.ndarray:
     X = df[predictor.feature_names].to_numpy(dtype=float)
     return predictor.predict_proba_matrix(X, target).argmax(axis=1)
 
 
-def tabnet_proba(predictor: Model1Predictor, df: pd.DataFrame, target: str) -> np.ndarray:
+def model_proba(predictor: Model1Predictor, df: pd.DataFrame, target: str) -> np.ndarray:
     X = df[predictor.feature_names].to_numpy(dtype=float)
     return predictor.predict_proba_matrix(X, target, calibrated=True)
 
@@ -100,20 +100,20 @@ def noise_sweep(predictor: Model1Predictor, test: pd.DataFrame, targets: list[st
     for target in targets:
         mask = test[target].notna().to_numpy()
         base = test.loc[mask].reset_index(drop=True)
-        base_tab = tabnet_pred(predictor, base, target)
+        base_tab = model_pred(predictor, base, target)
         base_rule = LabelGenerator.predict(base)[target].to_numpy()
         for mag in magnitudes:
             flips, agree_draws = [], []
             for _ in range(n_draws):
                 noised = add_noise(base, mag, rng)
-                tab = tabnet_pred(predictor, noised, target)
+                tab = model_pred(predictor, noised, target)
                 rule = LabelGenerator.predict(noised)[target].to_numpy()
                 flips.append((tab != base_tab).mean())
                 agree_draws.append((tab == rule).mean())
             base_agree = (base_tab == base_rule).mean()
             rows.append({"target": target, "noise_magnitude": mag, "n": int(mask.sum()),
-                        "tabnet_flip_rate": round(float(np.mean(flips)), 4),
-                        "tabnet_rules_agreement": round(float(np.mean(agree_draws)), 4),
+                        "model_flip_rate": round(float(np.mean(flips)), 4),
+                        "model_rules_agreement": round(float(np.mean(agree_draws)), 4),
                         "baseline_agreement_no_noise": round(float(base_agree), 4)})
     return pd.DataFrame(rows)
 
@@ -143,15 +143,15 @@ def threshold_stability(predictor: Model1Predictor, test: pd.DataFrame, band_fra
             probe[feature] = v
             if feature == "creatinine":
                 probe["egfr"] = ckd_epi_2021(probe["creatinine"], probe["age"], probe["sex_male"])
-            proba = tabnet_proba(predictor, probe, target)
+            proba = model_proba(predictor, probe, target)
             tab_curve.append(float(proba[:, 1:].sum(axis=1).mean()))  # mean P(moderate or high)
             rule_curve.append(float((LabelGenerator.predict(probe)[target] > 0).mean()))
             rows.append({"feature": feature, "threshold": thr, "target": target, "swept_value": round(float(v), 4),
-                        "n_patients": len(sample), "tabnet_mean_p_elevated": round(tab_curve[-1], 4),
+                        "n_patients": len(sample), "model_mean_p_elevated": round(tab_curve[-1], 4),
                         "rules_frac_elevated": round(rule_curve[-1], 4)})
 
         fig, ax = plt.subplots(figsize=(5.5, 4))
-        ax.plot(sweep, tab_curve, "o-", ms=3, label="TabNet P(moderate/high)")
+        ax.plot(sweep, tab_curve, "o-", ms=3, label=f"{predictor.backend} P(moderate/high)")
         ax.plot(sweep, rule_curve, "s-", ms=3, label="rules (step function)")
         ax.axvline(thr, color="k", ls="--", lw=0.8, label=f"threshold={thr}")
         ax.set(xlabel=feature, ylabel="fraction / mean probability", title=f"{target}: {feature} @ {thr}")
@@ -172,13 +172,13 @@ def missing_data_test(predictor: Model1Predictor, test: pd.DataFrame, targets: l
         base = test.loc[mask].reset_index(drop=True)
         y = base[target].astype(int).to_numpy()
 
-        full_tab = tabnet_pred(predictor, base, target)
-        full_tab_proba = tabnet_proba(predictor, base, target)
+        full_tab = model_pred(predictor, base, target)
+        full_tab_proba = model_proba(predictor, base, target)
         full_rule = LabelGenerator.predict(base)[target].to_numpy()
         rows.append({"target": target, "k_missing": 0, "n": len(base),
-                    **{f"tabnet_{k}": v for k, v in metrics(y, full_tab, full_tab_proba).items()},
+                    **{f"model_{k}": v for k, v in metrics(y, full_tab, full_tab_proba).items()},
                     **{f"rules_{k}": v for k, v in metrics(y, full_rule).items()},
-                    "tabnet_rules_agreement": round(float((full_tab == full_rule).mean()), 4)})
+                    "model_rules_agreement": round(float((full_tab == full_rule).mean()), 4)})
 
         for k in ks:
             tab_m_draws, rule_m_draws, agree_draws, cant_fire = [], [], [], []
@@ -190,8 +190,8 @@ def missing_data_test(predictor: Model1Predictor, test: pd.DataFrame, targets: l
                 col_mask = ranks < k
                 for j, col in enumerate(MISSING_POOL):
                     nulled.loc[col_mask[:, j], col] = np.nan
-                tab = tabnet_pred(predictor, nulled, target)
-                tab_p = tabnet_proba(predictor, nulled, target)
+                tab = model_pred(predictor, nulled, target)
+                tab_p = model_proba(predictor, nulled, target)
                 rule = LabelGenerator.predict(nulled)[target].to_numpy()
                 tab_m_draws.append(metrics(y, tab, tab_p))
                 rule_m_draws.append(metrics(y, rule))
@@ -200,15 +200,15 @@ def missing_data_test(predictor: Model1Predictor, test: pd.DataFrame, targets: l
             tab_mean = {k2: round(float(np.mean([d[k2] for d in tab_m_draws])), 4) for k2 in tab_m_draws[0]}
             rule_mean = {k2: round(float(np.mean([d[k2] for d in rule_m_draws])), 4) for k2 in rule_m_draws[0]}
             rows.append({"target": target, "k_missing": k, "n": len(base),
-                        **{f"tabnet_{k2}": v for k2, v in tab_mean.items()},
+                        **{f"model_{k2}": v for k2, v in tab_mean.items()},
                         **{f"rules_{k2}": v for k2, v in rule_mean.items()},
-                        "tabnet_rules_agreement": round(float(np.mean(agree_draws)), 4),
+                        "model_rules_agreement": round(float(np.mean(agree_draws)), 4),
                         "rules_frac_fails_closed_lower": round(float(np.mean(cant_fire)), 4)})
     return pd.DataFrame(rows)
 
 
 def main():
-    ap = argparse.ArgumentParser(description="TabNet vs guideline-rule robustness comparison on the held-out test set")
+    ap = argparse.ArgumentParser(description="Deployed model vs guideline-rule robustness comparison on the held-out test set")
     ap.add_argument("--tag", default="v3.1")
     ap.add_argument("--model-dir", type=Path, default=ROOT / "artifacts" / "models")
     ap.add_argument("--targets", nargs="+", default=TARGETS)
@@ -225,26 +225,29 @@ def main():
     out_dir = model_dir / "reports" / "robustness"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    predictor = Model1Predictor(model_dir)
+    predictor = load_predictor(model_dir)   # deployed backend (revision 4: ordinal XGBoost)
     df = load_frames(args.tag)
     test = df[df.split == "test"].reset_index(drop=True)
     print(f"Loaded deployed model from {rel(model_dir)}; held-out test set {len(test):,} admissions")
 
     print("\n(a) noise sweep ...")
     noise_df = noise_sweep(predictor, test, args.targets, args.magnitudes, args.n_draws, args.seed)
+    noise_df = noise_df.assign(risk_model=predictor.backend)
     noise_df.to_csv(out_dir / "noise_sweep.csv", index=False)
     print(noise_df.to_string(index=False))
 
     print("\n(b) threshold-boundary stability ...")
     thr_df = threshold_stability(predictor, test, args.band_frac, args.n_points,
                                  args.max_patients_per_threshold, args.seed, out_dir)
+    thr_df = thr_df.assign(risk_model=predictor.backend)
     thr_df.to_csv(out_dir / "threshold_stability.csv", index=False)
 
     print("\n(c) missing-data test ...")
     miss_df = missing_data_test(predictor, test, args.targets, args.missing_k, args.n_draws, args.seed)
+    miss_df = miss_df.assign(risk_model=predictor.backend)
     miss_df.to_csv(out_dir / "missing_data.csv", index=False)
-    print(miss_df[["target", "k_missing", "n", "tabnet_f1_macro", "rules_f1_macro",
-                   "tabnet_rules_agreement", "rules_frac_fails_closed_lower"]].to_string(index=False))
+    print(miss_df[["target", "k_missing", "n", "model_f1_macro", "rules_f1_macro",
+                   "model_rules_agreement", "rules_frac_fails_closed_lower"]].to_string(index=False))
 
     summary = {
         "model_dir": rel(model_dir), "n_test": int(len(test)), "targets": args.targets,

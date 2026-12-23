@@ -84,6 +84,60 @@ print(f"  ✓ {len(TARGET_NAMES)} targets, {len(FEATURE_NAMES)} features, "
       f"trained {MODEL_MANIFEST['created_utc']} on {MODEL_MANIFEST['data']['source']}\n")
 
 
+# ── Revision 4 (C4, plan item 5): required and missing clinical inputs ─────────────
+with open(os.path.join(BASE_DIR, "clinical-models", "config", "missing_input_policy.json"), encoding="utf-8") as _f:
+    INPUT_POLICY = json.load(_f)
+# "conservative" (deployed): a missing lab gets a guideline threshold on the risk side, with a warning.
+# "median": the revision 3 behaviour (training-median imputation); kept for evaluation only.
+MISSING_INPUT_MODE = os.getenv("MISSING_INPUT_MODE", "conservative")
+
+
+class InputError(ValueError):
+    """A required input is missing or an input is not a plausible number (-> HTTP 400)."""
+
+
+def apply_input_policy(raw: dict) -> tuple:
+    """Validated patient {feature: float or None} and the warnings to show for every missing input."""
+    patient, warnings_, problems = {}, [], []
+    for f in FEATURE_NAMES:
+        v = raw.get(f)
+        if v is None or (isinstance(v, str) and not v.strip()):
+            patient[f] = None
+            continue
+        try:
+            x = float(v)
+        except (TypeError, ValueError):
+            problems.append(f"{f}: not a number ({v!r})")
+            continue
+        lo, hi = INPUT_POLICY["plausible_range"].get(f, [-np.inf, np.inf])
+        if not (lo <= x <= hi) or not np.isfinite(x):
+            problems.append(f"{f}: {x:g} is outside the plausible range {lo}-{hi}")
+            continue
+        patient[f] = x
+    missing_required = [f for f in INPUT_POLICY["required"] if patient.get(f) is None and f not in
+                        [p.split(":")[0] for p in problems]]
+    if missing_required:
+        problems.insert(0, f"required inputs missing: {missing_required}")
+    if problems:
+        raise InputError("; ".join(problems))
+    for f in FEATURE_NAMES:
+        if patient[f] is not None or f in INPUT_POLICY["required"]:
+            continue
+        rule = INPUT_POLICY["conservative_default"].get(f, {"value": None, "basis": "training median"})
+        for flag, over in INPUT_POLICY["condition_overrides"].items():
+            if patient.get(flag) == 1 and f in over:
+                rule = over[f]
+        if MISSING_INPUT_MODE == "median" or rule["value"] is None:
+            warnings_.append({"input": f, "used": "training median", "basis": rule["basis"],
+                              "message": f"{f} was not provided; the training-population median was used."})
+            continue
+        patient[f] = float(rule["value"])
+        warnings_.append({"input": f, "used": rule["value"], "basis": rule["basis"],
+                          "message": f"{f} was not provided; a conservative value ({rule['value']:g}) was used, "
+                                     "so limits may be stricter than necessary. Enter the measured value if known."})
+    return patient, warnings_
+
+
 def predict_risk(patient: dict) -> dict:
     """Per-target {label, severity_score, confidence, proba, feature_attribution}."""
     return PREDICTOR.predict({f: patient.get(f) for f in FEATURE_NAMES})
@@ -231,6 +285,33 @@ def _confirmed_ingredients(raw: list):
 def portion_recommendations(patient_data: dict, ingredients: list,
                             groups=(), terms=(), uncertain=None) -> dict:
     """
+    Validates the inputs (apply_input_policy) and computes the ceilings. When a missing input was filled with a
+    conservative value, the ceilings are also computed with the training median for it, and the stricter of the
+    two is used for every ingredient: a target that is not constrained in that input could otherwise move the
+    other way (e.g. potassium risk vs fasting glucose), so every ceiling stays at or below the median-imputation
+    ceiling.
+    """
+    patient, input_warnings = apply_input_policy(patient_data)
+    filled = [w["input"] for w in input_warnings if w["used"] != "training median"]
+    res = _portion_core(patient, ingredients, groups, terms, uncertain)
+    if filled:
+        alt = _portion_core({**patient, **{f: None for f in filled}}, ingredients, groups, terms, uncertain)
+        other = {r["ingredient"]: r for r in alt["recommendations"]}
+        rank = ingredient_confirmation.LABEL_RANK
+        merged = []
+        for r in res["recommendations"]:
+            o = other.get(r["ingredient"])
+            if o is not None and (rank.get(o["label"], 0), float(o.get("max_grams", 0))) < \
+                    (rank.get(r["label"], 0), float(r.get("max_grams", 0))):
+                r = {**o, "missing_input_note": "stricter result with the median for the missing input(s) used"}
+            merged.append(r)
+        res["recommendations"] = merged
+    res["input_warnings"] = input_warnings
+    return res
+
+
+def _portion_core(patient: dict, ingredients: list, groups=(), terms=(), uncertain=None) -> dict:
+    """
     Model 1 risk -> daily budget -> per-ingredient gram ceilings, all from
     train_model2.PortionControlModel.
 
@@ -238,7 +319,6 @@ def portion_recommendations(patient_data: dict, ingredients: list,
     never reaches the portion engine or the recipe prompt, and excluded items are also
     removed from every ingredient's substitute list.
     """
-    patient = {f: (None if patient_data.get(f) is None else float(patient_data[f])) for f in FEATURE_NAMES}
 
     excluded = {}
     for i in ingredients:
@@ -327,12 +407,10 @@ def predict():
     """
     data = request.get_json(force=True)
 
-    # Validate all required features are present
-    missing = [f for f in FEATURE_NAMES if f not in data]
-    if missing:
-        return jsonify({"error": f"Missing features: {missing}"}), 400
-
-    patient = {f: float(data[f]) for f in FEATURE_NAMES}
+    try:
+        patient, input_warnings = apply_input_policy(data)
+    except InputError as exc:
+        return jsonify({"error": str(exc)}), 400
     risk_levels = {}
     for target, r in predict_risk(patient).items():
         label = r["label"]
@@ -357,6 +435,7 @@ def predict():
 
     return jsonify({
         "risk_levels": risk_levels,
+        "input_warnings": input_warnings,
         "patient_summary": {
             "age": data.get("age"),
             "sex": "Male" if data.get("sex_male", 0) == 1 else "Female",
@@ -475,17 +554,15 @@ def recommend():
     if not ingredient_list:
         return jsonify({"error": "No ingredients provided"}), 400
 
-    # Validate patient features
-    missing = [f for f in FEATURE_NAMES if f not in patient_data]
-    if missing:
-        return jsonify({"error": f"Missing patient features: {missing}"}), 400
-
     try:
         ingredient_list, uncertain = _confirmed_ingredients(ingredient_list)
     except ingredient_confirmation.PayloadError as exc:
         return jsonify({"error": str(exc)}), 400
     groups, terms = _parse_exclusions(data)
-    result = portion_recommendations(patient_data, ingredient_list, groups, terms, uncertain)
+    try:
+        result = portion_recommendations(patient_data, ingredient_list, groups, terms, uncertain)
+    except InputError as exc:
+        return jsonify({"error": str(exc)}), 400
     # severity scores are those the engine actually used (after any caloric reconciliation)
     risk_levels, severity_scores = {}, {}
     for target in TARGET_NAMES:
@@ -515,6 +592,7 @@ def recommend():
             "has_ckd": has_ckd, "has_htn": has_htn, "has_dm": has_dm,
         },
         "exclusions": {"groups": groups, "terms": terms, "excluded_ingredients": result["excluded"]},
+        "input_warnings": result["input_warnings"],
         "disclaimer": DISCLAIMER,
     })
 
@@ -720,7 +798,10 @@ def generate_recipe():
         except ingredient_confirmation.PayloadError as exc:
             return jsonify({"error": str(exc)}), 400
         groups, terms = _parse_exclusions(data)
-        portion_result = portion_recommendations(patient_data, ingredients, groups, terms, uncertain)
+        try:
+            portion_result = portion_recommendations(patient_data, ingredients, groups, terms, uncertain)
+        except InputError as exc:
+            return jsonify({"error": str(exc)}), 400
         recs = portion_result["recommendations"]
         clinical_warnings = portion_result["clinical_warnings"]
 
@@ -813,6 +894,7 @@ def generate_recipe():
         return jsonify({
             "recipe": recipe,
             "portions_used": recs,
+            "input_warnings": portion_result["input_warnings"],
             "adherence": adherence,
             "verification": {
                 "method": "deterministic_parser",

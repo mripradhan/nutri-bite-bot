@@ -119,6 +119,11 @@ stage_downstream() {
     run error_propagation      $PY error_propagation_eval.py
     run tabnet_vs_xgb          $PY tabnet_vs_xgb_downstream.py --tabnet-dir ../artifacts/models_r4/tabnet_tuned \
                                    --xgb-dir ../artifacts/models
+    # revision 3's TabNet-only analyses, now on the deployed model (and TabNet as the comparison arm)
+    run robustness             $PY robustness_test.py
+    run disagreement           $PY disagreement_analysis.py
+    run attribution            $PY attribution_summary.py --max-patients 5000
+    run footprint              $PY deployment_footprint.py --repeats 200
   else
     run error_propagation      $PY error_propagation_eval.py --skip-mimic
   fi

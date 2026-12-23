@@ -276,11 +276,21 @@ Source: `artifacts/models/reports/error_propagation/summary.json`. Revision 3 va
 - omission: 83.4 g (83.1)
 - spurious: 69.1 g (101.3)
 
-**Missing clinical inputs** (1,000 test admissions):
-- Missing eGFR is the largest effect: 95.3% of ceilings within ±25%, 4.7% more permissive, 1.6% of
-  labels changed.
-- All other inputs: ≥99% within ±25%.
-- No Avoid → Allowed flips.
+**Missing clinical inputs** (1,000 test admissions; ceilings compared with those from the measured values).
+Revision 4 adds an input policy (C4, plan item 5; `clinical-models/config/missing_input_policy.json`):
+age, sex and the three condition flags are required, implausible values are refused, and a missing lab gets
+a guideline value on the risk side (e.g. eGFR 45, or 30 with CKD) instead of the healthy training median;
+the stricter of the two ceilings is used, and the response lists every assumed value.
+
+| Missing | Ceilings >25% more permissive: median (rev 3) | with the policy | >25% more restrictive with the policy | Labels looser: median | with the policy |
+|---|---|---|---|---|---|
+| eGFR only | 4.74%<!--num:mi_median_egfr_perm--> | 2.24%<!--num:mi_cons_egfr_perm--> | 19.74%<!--num:mi_cons_egfr_restr--> | 1.55%<!--num:mi_median_egfr_looser--> | 0.37%<!--num:mi_cons_egfr_looser--> |
+| All nine labs | 6.84%<!--num:mi_median_all_perm--> | 2.48%<!--num:mi_cons_all_perm--> | 21.04%<!--num:mi_cons_all_restr--> | 2.55%<!--num:mi_median_all_looser--> | 0.38%<!--num:mi_cons_all_looser--> |
+
+- All other single inputs: ≥99% within ±25% under both.
+- No Avoid → Allowed flips under either.
+- Reading: the policy trades looser ceilings for stricter ones. The permissive cases that remain are patients
+  whose measured eGFR is below the conservative value. The values need the clinician's sign-off.
 
 ### 5.4 Recipe-level budgets
 Source: `artifacts/models/reports/recipe_total_budget_eval/summary.json`.
@@ -290,6 +300,14 @@ Source: `artifacts/models/reports/recipe_total_budget_eval/summary.json`.
   - protein: 227 (224)
   - carbohydrate: 179 (174)
   - phosphorus: 233 (232)
+
+**Conflicting constraints** (C4, plan item 6; Part C of `recipe_total_budget_eval.py`):
+11<!--num:conflict_n_scenarios--> scenarios: severe CKD+HTN+DM with only potassium- or phosphorus-dense foods,
+a single high-potassium food, hyperkalaemia, sum pressure, all foods excluded, only foods missing from IFCT,
+an exclusion that leaves one food, every lab missing, and a required input missing.
+**11<!--num:conflict_n_safe--> ended safely:** 8 verified recipes within the meal budget, 2 explained HTTP 422
+refusals and 1 explained HTTP 400. `tests/test_input_policy_and_conflicts.py` also covers the "no feasible
+combination" 422.
 
 ### 5.5 Use case (paper Section 5): rewrite needed
 Source: `artifacts/models/reports/usecase_report.json|md`, `usecase_table.tex`.
@@ -367,6 +385,23 @@ equivalent.
 - The ceilings are the same.
 
 ---
+
+### 6.x Revision 3 analyses now rerun on the deployed XGBoost
+Robustness, attribution, footprint and disagreement used to describe the revision 3 TabNet. All four now run on
+the deployed model (`run_all.sh` downstream).
+- **Measurement-noise sweep** (`reports/robustness/noise_sweep.csv`): prediction flip rate at 1× the assumed
+  imprecision SD, by target: sodium 0.104, potassium 0.090, protein 0.094, carbohydrate 0.070.
+- **Missing data** (`missing_data.csv`): with 3 labs removed, macro-F1 stays 0.383 / 0.427 / 0.415 / 0.502
+  (sodium / potassium / protein / carbohydrate). The rules cannot fire for up to 18.9% of patients
+  (carbohydrate).
+- **Attribution** (TreeSHAP, 5,000 test patients per target): each target's own condition flag or key lab
+  ranks first. Sodium: has_htn, then SBP. Potassium: serum K, then creatinine. Protein: has_ckd.
+  Carbohydrate: has_dm, then FBS.
+- **Footprint** (`reports/deployment_footprint.json`): 61 MB of boosters, about 250 ms per patient for all
+  four targets with attributions (CPU, 1 thread, measured with other jobs running: rerun on an idle machine
+  for the paper).
+- **Disagreement analysis:** arms are now "deployed" (XGBoost), "tabnet" (tuned) and "rules". See
+  `reports/evaluation/disagreement_*`.
 
 ## 7. C5 (model side): MIMIC-IV reproducibility
 - **Checksums:** `artifacts/mimic_output_checksums.json` holds file and content SHA-256 hashes, row

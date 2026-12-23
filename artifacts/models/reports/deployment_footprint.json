@@ -1,28 +1,29 @@
 {
-  "generated_utc": "2026-09-25T13:17:10+00:00",
+  "generated_utc": "2026-12-23T14:16:50+00:00",
   "device": "cpu (1 thread)",
+  "risk_model": "xgboost",
   "n_targets": 4,
   "artifact_bytes": {
-    "tabnet_weights_all_targets": 872584,
-    "preprocessing_json": 56438,
-    "ifct_database_csv": 8589,
-    "total_model_artifacts": 929022
+    "model_weights_all_targets": 63280585,
+    "preprocessing_json": 1628,
+    "ifct_database_csv": 8487,
+    "total_model_artifacts": 63282213
   },
   "artifact_mb": {
-    "tabnet_weights_all_targets": 0.87,
-    "preprocessing_json": 0.06,
-    "ifct_database_csv": 0.009,
-    "total_model_artifacts": 0.93
+    "model_weights_all_targets": 63.28,
+    "preprocessing_json": 0.0,
+    "ifct_database_csv": 0.008,
+    "total_model_artifacts": 63.28
   },
-  "model_load_seconds": 1.77,
-  "peak_process_rss_mb": 661.0,
-  "rss_growth_during_load_mb": 156.8,
+  "model_load_seconds": 5.75,
+  "peak_process_rss_mb": 912.3,
+  "rss_growth_during_load_mb": 884.5,
   "inference_ms_per_patient_all_4_targets": {
     "n": 200,
-    "mean": 48.4,
-    "median": 47.63,
-    "p95": 56.69,
-    "min": 43.1,
-    "max": 66.49
+    "mean": 251.78,
+    "median": 248.3,
+    "p95": 308.93,
+    "min": 175.98,
+    "max": 349.31
   }
 }

@@ -1,0 +1,17 @@
+target,k_missing,n,deployed_f1,tabnet_f1,rules_f1,deployed_auroc,tabnet_auroc
+sodium_sensitivity,0,40645,0.4204,0.3888,0.3713,0.7578,0.7541
+sodium_sensitivity,1,40645,0.4082,0.3802,0.3686,0.7497,0.7443
+sodium_sensitivity,2,40645,0.3954,0.3697,0.3657,0.74,0.7333
+sodium_sensitivity,3,40645,0.384,0.3634,0.3623,0.7329,0.7235
+potassium_sensitivity,0,49803,0.4245,0.4144,0.3861,0.7323,0.7215
+potassium_sensitivity,1,49803,0.4262,0.4187,0.3875,0.7239,0.7136
+potassium_sensitivity,2,49803,0.4268,0.4208,0.3884,0.7154,0.7059
+potassium_sensitivity,3,49803,0.427,0.4213,0.3903,0.7066,0.6974
+protein_restriction,0,49705,0.4142,0.4045,0.3208,0.6775,0.6898
+protein_restriction,1,49705,0.4137,0.4085,0.3209,0.6728,0.6834
+protein_restriction,2,49705,0.4142,0.4116,0.3209,0.6683,0.678
+protein_restriction,3,49705,0.4167,0.4147,0.3211,0.663,0.6722
+carb_sensitivity,0,49530,0.5128,0.5078,0.3173,0.78,0.7771
+carb_sensitivity,1,49530,0.5109,0.5047,0.3366,0.7754,0.772
+carb_sensitivity,2,49530,0.5088,0.5015,0.3541,0.77,0.7659
+carb_sensitivity,3,49530,0.5015,0.4975,0.3734,0.764,0.7598

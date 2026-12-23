@@ -1,20 +1,21 @@
 """
 Where does the learned model add value over the guideline rules? (Reviewer 3 item 2, Reviewer 2 item 4)
 
-Held-out TEST set only, deployed TabNet vs the guideline rules vs the tuned XGBoost baseline. The model is
-not changed. Four analyses, all with patient-cluster bootstrap 95% CIs:
+Held-out TEST set only: the deployed model (revision 4: the tuned ordinal XGBoost, arm 'deployed') vs the
+guideline rules vs the tuned TabNet (arm 'tabnet', artifacts/models_r4/tabnet_tuned). Each model's own
+calibrated probabilities are used. No model is changed. Four analyses, all with patient-cluster bootstrap 95% CIs:
 
   1. Strata where a learned model should earn its place
        near_threshold / not_near_threshold   any rule feature within +-10% of one of its guideline cut-offs
        rules_cannot_fire / complete_inputs   >=1 input the rule needs is missing (the rule fails closed)
-       disagree / agree                      TabNet and the rules assign different tiers
-       confidence terciles                   TabNet's own confidence (decision score of the assigned tier)
-     per stratum: macro-F1, balanced accuracy, accuracy for each arm, and TabNet-minus-rules (and
-     TabNet-minus-XGBoost) differences; for 'disagree', who is right when they differ.
+       disagree / agree                      the deployed model and the rules assign different tiers
+       confidence terciles                   the deployed model's own confidence (decision score of the assigned tier)
+     per stratum: macro-F1, balanced accuracy, accuracy for each arm, and deployed-minus-rules (and
+     deployed-minus-TabNet) differences; for 'disagree', who is right when they differ.
   2. Decision curve: net benefit of flagging patients whose observed outcome is >= moderate (or high), for
-     TabNet's calibrated probability vs the rules' flag vs treat-all / treat-none.
-  3. Matched false-positive rate: sensitivity of TabNet when its threshold is set to the rules' false-positive rate.
-  4. Missing inputs: macro-F1 / AUROC of TabNet, XGBoost and the rules when 1-3 lab inputs are removed at random
+     the deployed model's calibrated probability vs the rules' flag vs treat-all / treat-none.
+  3. Matched false-positive rate: sensitivity of the deployed model when its threshold is set to the rules' false-positive rate.
+  4. Missing inputs: macro-F1 / AUROC of the deployed model, TabNet and the rules when 1-3 lab inputs are removed at random
      (same pool and mechanism as robustness_test.py).
 
 Macro-F1 uses labels [0,1,2] with zero_division=0, as everywhere else in this repo, so very small strata
@@ -25,8 +26,6 @@ that lack a class are deflated for ALL arms alike; compare arms within a stratum
 from __future__ import annotations
 
 import argparse
-import contextlib
-import io
 import json
 import warnings
 from pathlib import Path
@@ -36,9 +35,8 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-from baselines_gbm import DEFAULT_PARAMS, GBMStratifier
 from mimic_extract import SMALL_CELL
-from model1_artifacts import TARGETS, Model1Predictor, prior_correct
+from model1_artifacts import TARGETS, load_predictor
 from robustness_test import MISSING_POOL
 from train_model1 import LabelGenerator, load_frames
 
@@ -115,17 +113,12 @@ def main():
 
     OUT.mkdir(parents=True, exist_ok=True)
     df = load_frames(args.tag)
-    train = df[(df.split == "train") & (df.cv_fold != 0)]
-    val = df[(df.split == "train") & (df.cv_fold == 0)]
     test = df[df.split == "test"].reset_index(drop=True)
-    pred = Model1Predictor(ROOT / "artifacts" / "models")
+    pred = load_predictor(ROOT / "artifacts" / "models")                     # deployed (revision 4: XGBoost)
+    alt = load_predictor(ROOT / "artifacts" / "models_r4" / "tabnet_tuned")  # alternative architecture
     X = test[pred.feature_names].to_numpy(float)
     rules = LabelGenerator.predict(test)
 
-    params_path = OUT / "gbm_params.json"
-    params = json.loads(params_path.read_text())["params"]["xgb_raw"] if params_path.exists() else DEFAULT_PARAMS
-    with contextlib.redirect_stdout(io.StringIO()):
-        xgb = GBMStratifier("xgb_raw", params).fit(train, val)
 
     strata_rows, nb_rows, fpr_rows = [], [], []
     summary = {"n_boot": args.n_boot, "band": BAND, "targets": {}}
@@ -139,17 +132,18 @@ def main():
         dec = pred.predict_proba_matrix(X[m], target)
         dec = dec / dec.sum(1, keepdims=True)
         tp_ = dec.argmax(1)
-        cal = prior_correct(dec, pred.class_prior[target])
+        cal = pred.predict_proba_matrix(X[m], target, calibrated=True)     # each model's own calibration
         conf = dec.max(1)
-        xd = xgb.decision(d, target)
+        xd = alt.predict_proba_matrix(X[m], target)
+        xd = xd / xd.sum(1, keepdims=True)
         xp = xd.argmax(1)
-        xcal = prior_correct(xd, xgb.class_prior[target])
-        arms = {"tabnet": tp_, "xgboost": xp, "rules": rp}
+        xcal = alt.predict_proba_matrix(X[m], target, calibrated=True)
+        arms = {"deployed": tp_, "tabnet": xp, "rules": rp}
         masks = strata_masks(target, d, tp_, rp, conf)
         codes, uniq = pd.factorize(d["subject_id"].to_numpy())
 
         # ---- 1. strata: point estimates + cluster bootstrap on the differences
-        boots = {s: {k: [] for k in ("tabnet_minus_rules", "xgboost_minus_rules", "tabnet_minus_xgboost")} for s in masks}
+        boots = {s: {k: [] for k in ("deployed_minus_rules", "tabnet_minus_rules", "deployed_minus_tabnet")} for s in masks}
         for _ in range(args.n_boot):
             w = np.bincount(rng.integers(0, len(uniq), len(uniq)), minlength=len(uniq))[codes].astype(float)
             for s, mk in masks.items():
@@ -157,9 +151,9 @@ def main():
                 if ww.sum() == 0:
                     continue
                 f = {a: macro_f1(conf3(y[mk], arms[a][mk], ww)) for a in arms}
+                boots[s]["deployed_minus_rules"].append(f["deployed"] - f["rules"])
                 boots[s]["tabnet_minus_rules"].append(f["tabnet"] - f["rules"])
-                boots[s]["xgboost_minus_rules"].append(f["xgboost"] - f["rules"])
-                boots[s]["tabnet_minus_xgboost"].append(f["tabnet"] - f["xgboost"])
+                boots[s]["deployed_minus_tabnet"].append(f["deployed"] - f["tabnet"])
         for s, mk in masks.items():
             n = int(mk.sum())
             if n < SMALL_CELL:
@@ -170,7 +164,7 @@ def main():
             for a, p in arms.items():
                 for k, v in arm_stats(y[mk], p[mk], ones).items():
                     row[f"{a}_{k}"] = round(v, 4)
-            for a, pr in (("tabnet", cal), ("xgboost", xcal)):
+            for a, pr in (("deployed", cal), ("tabnet", xcal)):
                 row[f"{a}_auroc"] = (round(float(roc_auc_score(y[mk], pr[mk], multi_class="ovr", average="macro",
                                                               labels=[0, 1, 2])), 4)
                                      if len(np.unique(y[mk])) == 3 else np.nan)
@@ -180,7 +174,7 @@ def main():
                     row[f"{k}_f1_ci_low"], row[f"{k}_f1_ci_high"] = (round(float(np.quantile(vals, q)), 4) for q in (0.025, 0.975))
             if s == "disagree":
                 tc, rc = tp_[mk] == y[mk], rp[mk] == y[mk]
-                row["disagree_tabnet_only_right_pct"] = round(100 * float((tc & ~rc).mean()), 1)
+                row["disagree_deployed_only_right_pct"] = round(100 * float((tc & ~rc).mean()), 1)
                 row["disagree_rules_only_right_pct"] = round(100 * float((~tc & rc).mean()), 1)
                 row["disagree_both_wrong_pct"] = round(100 * float((~tc & ~rc).mean()), 1)
             strata_rows.append(row)
@@ -192,7 +186,7 @@ def main():
             flag = (rp >= thr).astype(int)
             n = len(ev)
             for pt in np.round(np.arange(0.05, 0.51, 0.05), 2):
-                for name, f in (("tabnet", (score >= pt)), ("rules", flag.astype(bool))):
+                for name, f in (("deployed", (score >= pt)), ("rules", flag.astype(bool))):
                     tp, fp = float((f & (ev == 1)).sum()), float((f & (ev == 0)).sum())
                     nb_rows.append({"target": target, "event": event_name, "threshold_prob": pt, "model": name,
                                     "net_benefit": round(tp / n - fp / n * pt / (1 - pt), 5)})
@@ -220,13 +214,13 @@ def main():
                 else:
                     d_tpr.append(t_tpr - r_tpr)
             fpr_rows.append({"target": target, "event": event_name, "rules_fpr": round(point[0], 4),
-                             "rules_sensitivity": round(point[1], 4), "tabnet_sensitivity_at_same_fpr": round(point[2], 4),
+                             "rules_sensitivity": round(point[1], 4), "deployed_sensitivity_at_same_fpr": round(point[2], 4),
                              "diff": round(point[2] - point[1], 4),
                              "diff_ci_low": round(float(np.quantile(d_tpr, 0.025)), 4),
                              "diff_ci_high": round(float(np.quantile(d_tpr, 0.975)), 4)})
         print(f"{target:<24} n={len(y):>6}  strata done")
 
-    # ---- 4. missing inputs: TabNet vs XGBoost vs rules
+    # ---- 4. missing inputs: deployed vs TabNet vs rules
     miss_rows = []
     for target in TARGETS:
         m = test[target].notna().to_numpy()
@@ -240,17 +234,18 @@ def main():
                     ranks = np.argsort(np.argsort(rng.random((len(nulled), len(MISSING_POOL))), axis=1), axis=1)
                     for j, col in enumerate(MISSING_POOL):
                         nulled.loc[ranks[:, j] < k, col] = np.nan
-                dec = pred.predict_proba_matrix(nulled[pred.feature_names].to_numpy(float), target)
-                cal = prior_correct(dec / dec.sum(1, keepdims=True), pred.class_prior[target])
-                xd = xgb.decision(nulled, target)
-                xcal = prior_correct(xd, xgb.class_prior[target])
+                Xn = nulled[pred.feature_names].to_numpy(float)
+                dec = pred.predict_proba_matrix(Xn, target)
+                cal = pred.predict_proba_matrix(Xn, target, calibrated=True)
+                xd = alt.predict_proba_matrix(Xn, target)
+                xcal = alt.predict_proba_matrix(Xn, target, calibrated=True)
                 rp = LabelGenerator.predict(nulled)[target].to_numpy()
                 ones = np.ones(len(y))
-                draws.append({"tabnet_f1": macro_f1(conf3(y, dec.argmax(1), ones)),
-                              "xgboost_f1": macro_f1(conf3(y, xd.argmax(1), ones)),
+                draws.append({"deployed_f1": macro_f1(conf3(y, dec.argmax(1), ones)),
+                              "tabnet_f1": macro_f1(conf3(y, xd.argmax(1), ones)),
                               "rules_f1": macro_f1(conf3(y, rp, ones)),
-                              "tabnet_auroc": roc_auc_score(y, cal, multi_class="ovr", average="macro", labels=[0, 1, 2]),
-                              "xgboost_auroc": roc_auc_score(y, xcal, multi_class="ovr", average="macro", labels=[0, 1, 2])})
+                              "deployed_auroc": roc_auc_score(y, cal, multi_class="ovr", average="macro", labels=[0, 1, 2]),
+                              "tabnet_auroc": roc_auc_score(y, xcal, multi_class="ovr", average="macro", labels=[0, 1, 2])})
             miss_rows.append({"target": target, "k_missing": k, "n": len(y),
                               **{key: round(float(np.mean([r[key] for r in draws])), 4) for key in draws[0]}})
         print(f"{target:<24} missing-input sweep done")
@@ -258,9 +253,9 @@ def main():
     pd.DataFrame(strata_rows).to_csv(OUT / "disagreement_strata.csv", index=False)
     pd.DataFrame(nb_rows).to_csv(OUT / "disagreement_net_benefit.csv", index=False)
     pd.DataFrame(fpr_rows).to_csv(OUT / "disagreement_matched_fpr.csv", index=False)
-    pd.DataFrame(miss_rows).to_csv(OUT / "disagreement_missing_xgb.csv", index=False)
+    pd.DataFrame(miss_rows).to_csv(OUT / "disagreement_missing_models.csv", index=False)
     (OUT / "disagreement_summary.json").write_text(json.dumps(
-        {"n_boot": args.n_boot, "band": BAND, "xgb_params": params,
+        {"n_boot": args.n_boot, "band": BAND, "deployed_model": "artifacts/models", "alternative_model": "artifacts/models_r4/tabnet_tuned",
          "matched_fpr": fpr_rows, "note": "Macro-F1 uses labels [0,1,2] with zero_division=0; compare arms within a stratum."},
         indent=2))
     print("wrote disagreement_* files to", OUT)

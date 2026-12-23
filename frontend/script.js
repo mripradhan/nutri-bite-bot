@@ -635,6 +635,19 @@ function renderRecommendations(data) {
     renderBudget(data.daily_budget);
     renderRecCards(data.recommendations);
 
+    // Revision 4 (C4): missing clinical inputs and the values used for them
+    let warn = document.getElementById("input-warnings");
+    if (!warn) {
+        warn = document.createElement("div");
+        warn.id = "input-warnings";
+        warn.className = "input-warnings";
+        section.prepend(warn);
+    }
+    const iw = data.input_warnings || [];
+    warn.style.display = iw.length ? "" : "none";
+    warn.innerHTML = iw.length ? `<strong>Some clinical values were missing</strong><ul>${
+        iw.map(w => `<li>${escapeHtml(w.message)}</li>`).join("")}</ul>` : "";
+
     section.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 

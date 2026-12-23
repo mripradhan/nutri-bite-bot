@@ -372,6 +372,16 @@ export default function IngredientSection() {
       {/* Results */}
       {recommendResult && (
         <div className="space-y-6 animate-fade-in">
+          {recommendResult.input_warnings && recommendResult.input_warnings.length > 0 && (
+            <div className="p-3 rounded-[4px] bg-risk-moderate/10 border border-risk-moderate/30 text-[12px] text-risk-moderate">
+              <p className="font-semibold mb-1">Some clinical values were missing</p>
+              <ul className="list-disc pl-5 space-y-0.5">
+                {recommendResult.input_warnings.map((w) => (
+                  <li key={w.input}>{w.message}</li>
+                ))}
+              </ul>
+            </div>
+          )}
           {/* Daily Budget Breakdown */}
           <div className="card">
             <div className="section-label mb-4">Daily Nutrient Budget & Consumption</div>

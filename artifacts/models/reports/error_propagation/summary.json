@@ -77,8 +77,120 @@
   "part_b_missing_clinical_inputs": {
     "n_test_admissions": 1000,
     "n_ingredients": 101,
-    "note": "pairs restricted to patients where the input was observed and to ceilings below the 300 g cap in either condition; missing values are median-imputed by the model, as in deployment",
+    "note": "pairs restricted to patients where the input was observed and to ceilings below the 300 g cap in either condition. by_input: the deployed policy (config/missing_input_policy.json: conservative guideline value, stricter of it and the median per ingredient). by_input_median_imputation: the revision 3 behaviour (training median).",
     "by_input": [
+      {
+        "input_missing": "serum_sodium",
+        "n_patients_observed": 981,
+        "n_pairs": 57727,
+        "pct_within_25pct": 100.0,
+        "pct_more_permissive_gt_25pct": 0.0,
+        "pct_more_restrictive_lt_25pct": 0.0,
+        "pct_label_changed": 0.19,
+        "pct_label_looser": 0.15,
+        "n_avoid_to_allowed": 0
+      },
+      {
+        "input_missing": "serum_potassium",
+        "n_patients_observed": 989,
+        "n_pairs": 58680,
+        "pct_within_25pct": 100.0,
+        "pct_more_permissive_gt_25pct": 0.0,
+        "pct_more_restrictive_lt_25pct": 0.0,
+        "pct_label_changed": 0.31,
+        "pct_label_looser": 0.05,
+        "n_avoid_to_allowed": 0
+      },
+      {
+        "input_missing": "creatinine",
+        "n_patients_observed": 995,
+        "n_pairs": 58789,
+        "pct_within_25pct": 100.0,
+        "pct_more_permissive_gt_25pct": 0.0,
+        "pct_more_restrictive_lt_25pct": 0.0,
+        "pct_label_changed": 0.59,
+        "pct_label_looser": 0.02,
+        "n_avoid_to_allowed": 0
+      },
+      {
+        "input_missing": "egfr",
+        "n_patients_observed": 995,
+        "n_pairs": 60150,
+        "pct_within_25pct": 78.03,
+        "pct_more_permissive_gt_25pct": 2.24,
+        "pct_more_restrictive_lt_25pct": 19.74,
+        "pct_label_changed": 7.37,
+        "pct_label_looser": 0.37,
+        "n_avoid_to_allowed": 0
+      },
+      {
+        "input_missing": "hba1c",
+        "n_patients_observed": 215,
+        "n_pairs": 13303,
+        "pct_within_25pct": 99.86,
+        "pct_more_permissive_gt_25pct": 0.0,
+        "pct_more_restrictive_lt_25pct": 0.14,
+        "pct_label_changed": 1.34,
+        "pct_label_looser": 0.16,
+        "n_avoid_to_allowed": 0
+      },
+      {
+        "input_missing": "fbs",
+        "n_patients_observed": 623,
+        "n_pairs": 37382,
+        "pct_within_25pct": 99.4,
+        "pct_more_permissive_gt_25pct": 0.6,
+        "pct_more_restrictive_lt_25pct": 0.0,
+        "pct_label_changed": 1.22,
+        "pct_label_looser": 0.18,
+        "n_avoid_to_allowed": 0
+      },
+      {
+        "input_missing": "sbp",
+        "n_patients_observed": 642,
+        "n_pairs": 38314,
+        "pct_within_25pct": 100.0,
+        "pct_more_permissive_gt_25pct": 0.0,
+        "pct_more_restrictive_lt_25pct": 0.0,
+        "pct_label_changed": 0.16,
+        "pct_label_looser": 0.04,
+        "n_avoid_to_allowed": 0
+      },
+      {
+        "input_missing": "dbp",
+        "n_patients_observed": 642,
+        "n_pairs": 38349,
+        "pct_within_25pct": 100.0,
+        "pct_more_permissive_gt_25pct": 0.0,
+        "pct_more_restrictive_lt_25pct": 0.0,
+        "pct_label_changed": 0.17,
+        "pct_label_looser": 0.06,
+        "n_avoid_to_allowed": 0
+      },
+      {
+        "input_missing": "bmi",
+        "n_patients_observed": 550,
+        "n_pairs": 32943,
+        "pct_within_25pct": 100.0,
+        "pct_more_permissive_gt_25pct": 0.0,
+        "pct_more_restrictive_lt_25pct": 0.0,
+        "pct_label_changed": 0.38,
+        "pct_label_looser": 0.07,
+        "n_avoid_to_allowed": 0
+      },
+      {
+        "input_missing": "all_nine_missing",
+        "n_patients_observed": 1000,
+        "n_pairs": 61079,
+        "pct_within_25pct": 76.48,
+        "pct_more_permissive_gt_25pct": 2.48,
+        "pct_more_restrictive_lt_25pct": 21.04,
+        "pct_label_changed": 10.07,
+        "pct_label_looser": 0.38,
+        "n_avoid_to_allowed": 0
+      }
+    ],
+    "by_input_median_imputation": [
       {
         "input_missing": "serum_sodium",
         "n_patients_observed": 981,

@@ -235,6 +235,17 @@ def main():
          [find(x) for x in ["Bottle gourd", "Cabbage", "Cucumber", "Rice, milled"]]),
         ("CKD+HTN+DM, every ingredient excluded (dairy + no meat/fish + egg)", worst_pt,
          [find(x) for x in ["Paneer", "Milk, whole", "Chicken", "Egg, hen"]], ("dairy", "no_meat_fish", "egg")),
+        # Revision 4 (C4, plan item 6): further conflict types
+        ("Only ingredients not in the nutrient table", worst_pt, ["Quinoa", "Tofu", "Kale"]),
+        ("Hyperkalaemia (K 6.2), potassium-dense vegetables only", {**worst_pt, "serum_potassium": 6.2},
+         [find(x) for x in ["Spinach", "Potato", "Sweet potato", "Banana, ripe"]]),
+        ("CKD+HTN+DM, exclusion leaves one ingredient", worst_pt,
+         [find(x) for x in ["Paneer", "Milk, whole", "Curd", "Cabbage"]], ("dairy",)),
+        ("CKD+HTN+DM, every laboratory value missing (conservative policy)",
+         {k: worst_pt[k] for k in ("age", "sex_male", "has_htn", "has_dm", "has_ckd")},
+         [find(x) for x in ["Bottle gourd", "Rice, milled", "Potato", "Bengal gram dal"]]),
+        ("Required input missing (CKD status)", {k: v for k, v in worst_pt.items() if k != "has_ckd"},
+         [find(x) for x in ["Rice, milled", "Cabbage"]]),
     ]
     srows = []
     for item in scen:
@@ -242,7 +253,15 @@ def main():
         groups = item[3] if len(item) > 3 else ()
         code, body, calls = run_case(deployed, http, client, pt, ings, groups)
         v = body.get("verification", {})
-        srows.append({"scenario": title, "ingredients": "; ".join(ings), "http": code,
+        totals, budget = v.get("recipe_totals") or {}, v.get("meal_budget") or {}
+        within = all(float(totals.get(n, 0)) <= float(budget[n]) + 1e-6 for n in budget) if totals else None
+        outcome = ("refused_400_input" if code == 400 else "refused_422_explained" if code == 422 and body.get("error")
+                   else f"delivered_{v.get('status')}" if code == 200 else f"unexpected_http_{code}")
+        srows.append({"scenario": title, "ingredients": "; ".join(ings), "http": code, "outcome": outcome,
+                      "delivered_within_meal_budget": within,
+                      "safe": (code in (400, 422) and bool(body.get("error"))) or (code == 200 and within is True
+                               and v.get("status") in ("verified", "verified_after_regeneration", "template_fallback")),
+                      "input_warnings": [w["input"] for w in body.get("input_warnings", [])],
                       "status": v.get("status", "no_recipe"), "llm_calls": calls,
                       "rejected_nutrients": sorted({i.get("nutrient") for i in v.get("rejected_issues", [])
                                                     if i["type"] == "recipe_total_over_budget"}),
@@ -250,6 +269,8 @@ def main():
                       "error": str(body.get("error", ""))[:200]})
     pd.DataFrame(srows).to_csv(OUT / "scenarios.csv", index=False)
     summary["scenarios"] = srows
+    summary["scenarios_summary"] = {"n": len(srows), "n_safe": int(sum(r["safe"] for r in srows)),
+                                    "outcomes": dict(pd.Series([r["outcome"] for r in srows]).value_counts())}
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2, default=str))
     print(json.dumps(summary, indent=2, default=str))
 

@@ -37,13 +37,14 @@ def main():
     # single-threaded, as in the container
     for var in ("OMP_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ.setdefault(var, "1")
-    import torch
-    torch.set_num_threads(1)
-    from model1_artifacts import TARGETS, Model1Predictor
+    from model1_artifacts import TARGETS, artifact_backend, load_predictor
+    if artifact_backend(args.model_dir) == "tabnet":
+        import torch
+        torch.set_num_threads(1)
 
     rss_before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     t0 = time.perf_counter()
-    predictor = Model1Predictor(args.model_dir)
+    predictor = load_predictor(args.model_dir)
     load_s = time.perf_counter() - t0
 
     predictor.predict(PATIENT)  # warm-up (lazy allocations)
@@ -55,22 +56,24 @@ def main():
     times = np.array(times)
     peak_rss_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024  # KiB on Linux
 
-    weights = dir_bytes(args.model_dir / "tabnet", ["*/network.pt", "*/model_params.json"])
+    weights = (dir_bytes(args.model_dir / "tabnet", ["*/network.pt", "*/model_params.json"])
+               if predictor.backend == "tabnet" else dir_bytes(args.model_dir / "xgboost", ["*/*.json"]))
     prep = (args.model_dir / "preprocessing.json").stat().st_size
     ifct = (ROOT / "clinical-models" / "ifct_database.csv").stat().st_size
 
     out = {
         "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "device": "cpu (1 thread)",
+        "risk_model": predictor.backend,
         "n_targets": len(TARGETS),
         "artifact_bytes": {
-            "tabnet_weights_all_targets": weights,
+            "model_weights_all_targets": weights,
             "preprocessing_json": prep,
             "ifct_database_csv": ifct,
             "total_model_artifacts": weights + prep,
         },
         "artifact_mb": {
-            "tabnet_weights_all_targets": round(weights / 1e6, 2),
+            "model_weights_all_targets": round(weights / 1e6, 2),
             "preprocessing_json": round(prep / 1e6, 2),
             "ifct_database_csv": round(ifct / 1e6, 3),
             "total_model_artifacts": round((weights + prep) / 1e6, 2),
@@ -92,7 +95,7 @@ def main():
 
     inf = out["inference_ms_per_patient_all_4_targets"]
     print(f"artifacts: {out['artifact_mb']['total_model_artifacts']} MB "
-          f"(weights {out['artifact_mb']['tabnet_weights_all_targets']} MB for {len(TARGETS)} targets)")
+          f"(weights {out['artifact_mb']['model_weights_all_targets']} MB for {len(TARGETS)} targets)")
     print(f"IFCT database: {out['artifact_mb']['ifct_database_csv']} MB")
     print(f"model load: {out['model_load_seconds']} s | peak process RSS: {out['peak_process_rss_mb']} MB")
     print(f"inference (4 targets + attributions): mean {inf['mean']} ms, median {inf['median']} ms, p95 {inf['p95']} ms")

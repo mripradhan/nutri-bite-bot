@@ -50,7 +50,7 @@ class Model2Config:
             "potassium_mg": 4700,   # DASH diet
             "protein_g": 56,        # 0.8g/kg for 70kg adult
             "carbs_g": 275,         # ~55% of 2000 kcal
-            "phosphorus_mg": 1250,  # RDA for adults
+            "phosphorus_mg": 1250,  # FDA Daily Value (the adult RDA is 700 mg); see config/budget_provenance.json
         },
         "ckd": {
             "sodium_mg": 2000,      # CKD Stage 3-4

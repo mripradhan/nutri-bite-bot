@@ -1,0 +1,29 @@
+{
+  "_about": "Revision 4, C4 (plan item 5): what the API does with missing or implausible clinical inputs (app.py, apply_input_policy). Required fields block the request (HTTP 400). A missing laboratory or vital value is replaced by a CONSERVATIVE value, a guideline threshold on the risk side of the training median, instead of the median (which describes a healthy patient: eGFR 82.6). A warning is returned and shown. Because a target that is not constrained in an input can move the other way, the ceilings are computed with both the conservative value and the median and the stricter is used per ingredient, so they are never more permissive than with median imputation. verify: true = for clinician sign-off.",
+  "required": ["age", "sex_male", "has_htn", "has_dm", "has_ckd"],
+  "plausible_range": {
+    "age": [18, 110], "sex_male": [0, 1], "has_htn": [0, 1], "has_dm": [0, 1], "has_ckd": [0, 1],
+    "serum_sodium": [110, 170], "serum_potassium": [2.0, 8.0], "creatinine": [0.2, 15.0], "egfr": [2, 150],
+    "hba1c": [3.5, 18.0], "fbs": [30, 600], "sbp": [70, 250], "dbp": [40, 150], "bmi": [12, 70]
+  },
+  "conservative_default": {
+    "egfr":            {"value": 45,  "basis": "KDIGO 2012: boundary of CKD G3a/G3b (treated as CKD stage 3)", "verify": true},
+    "creatinine":      {"value": 1.5, "basis": "above the usual adult upper reference limit (about 1.2-1.3 mg/dL)", "verify": true},
+    "serum_potassium": {"value": 5.0, "basis": "upper reference limit; hyperkalaemia from 5.0-5.5 mmol/L", "verify": true},
+    "hba1c":           {"value": 6.5, "basis": "ADA diagnostic threshold for diabetes (%)", "verify": true},
+    "fbs":             {"value": 126, "basis": "ADA diagnostic threshold for diabetes (mg/dL)", "verify": true},
+    "sbp":             {"value": 140, "basis": "ACC/AHA 2017 stage 2 / ESH grade 1 hypertension (mmHg)", "verify": true},
+    "dbp":             {"value": 90,  "basis": "ACC/AHA 2017 stage 2 / ESH grade 1 hypertension (mmHg)", "verify": true},
+    "serum_sodium":    {"value": null, "basis": "no monotone effect on any target: training median used", "verify": true},
+    "bmi":             {"value": null, "basis": "no monotone effect on any target: training median used", "verify": true}
+  },
+  "_condition_overrides": "used instead of the default when the patient has the condition, because the default would be milder than typical values in that group",
+  "condition_overrides": {
+    "has_ckd": {"egfr": {"value": 30, "basis": "KDIGO 2012: boundary of CKD G3b/G4", "verify": true},
+                "creatinine": {"value": 2.0, "basis": "typical of CKD G3b-G4", "verify": true}},
+    "has_dm":  {"hba1c": {"value": 8.0, "basis": "ADA: upper end of less-stringent individual targets (%)", "verify": true},
+                "fbs": {"value": 180, "basis": "ADA: peak postprandial target, used as a conservative fasting value (mg/dL)", "verify": true}},
+    "has_htn": {"sbp": {"value": 160, "basis": "ESH grade 2 hypertension (mmHg)", "verify": true},
+                "dbp": {"value": 100, "basis": "ESH grade 2 hypertension (mmHg)", "verify": true}}
+  }
+}

@@ -1101,3 +1101,89 @@ numbers:
   path: [bd_test, never_blind, delivered_with_absent_food, pct]
   decimals: 1
   script: clinical-models/end_to_end_eval.py
+# ── missing clinical inputs (C4, plan item 5): median imputation vs the deployed conservative policy ──
+- id: mi_median_all_perm
+  value: '6.84'
+  file: artifacts/models/reports/error_propagation/summary.json
+  path: [part_b_missing_clinical_inputs, by_input_median_imputation, {input_missing: all_nine_missing}, pct_more_permissive_gt_25pct]
+  decimals: 2
+  script: clinical-models/error_propagation_eval.py
+- id: mi_median_all_restr
+  value: '0.00'
+  file: artifacts/models/reports/error_propagation/summary.json
+  path: [part_b_missing_clinical_inputs, by_input_median_imputation, {input_missing: all_nine_missing}, pct_more_restrictive_lt_25pct]
+  decimals: 2
+  script: clinical-models/error_propagation_eval.py
+- id: mi_median_all_looser
+  value: '2.55'
+  file: artifacts/models/reports/error_propagation/summary.json
+  path: [part_b_missing_clinical_inputs, by_input_median_imputation, {input_missing: all_nine_missing}, pct_label_looser]
+  decimals: 2
+  script: clinical-models/error_propagation_eval.py
+- id: mi_median_egfr_perm
+  value: '4.74'
+  file: artifacts/models/reports/error_propagation/summary.json
+  path: [part_b_missing_clinical_inputs, by_input_median_imputation, {input_missing: egfr}, pct_more_permissive_gt_25pct]
+  decimals: 2
+  script: clinical-models/error_propagation_eval.py
+- id: mi_median_egfr_restr
+  value: '0.00'
+  file: artifacts/models/reports/error_propagation/summary.json
+  path: [part_b_missing_clinical_inputs, by_input_median_imputation, {input_missing: egfr}, pct_more_restrictive_lt_25pct]
+  decimals: 2
+  script: clinical-models/error_propagation_eval.py
+- id: mi_median_egfr_looser
+  value: '1.55'
+  file: artifacts/models/reports/error_propagation/summary.json
+  path: [part_b_missing_clinical_inputs, by_input_median_imputation, {input_missing: egfr}, pct_label_looser]
+  decimals: 2
+  script: clinical-models/error_propagation_eval.py
+- id: mi_cons_all_perm
+  value: '2.48'
+  file: artifacts/models/reports/error_propagation/summary.json
+  path: [part_b_missing_clinical_inputs, by_input, {input_missing: all_nine_missing}, pct_more_permissive_gt_25pct]
+  decimals: 2
+  script: clinical-models/error_propagation_eval.py
+- id: mi_cons_all_restr
+  value: '21.04'
+  file: artifacts/models/reports/error_propagation/summary.json
+  path: [part_b_missing_clinical_inputs, by_input, {input_missing: all_nine_missing}, pct_more_restrictive_lt_25pct]
+  decimals: 2
+  script: clinical-models/error_propagation_eval.py
+- id: mi_cons_all_looser
+  value: '0.38'
+  file: artifacts/models/reports/error_propagation/summary.json
+  path: [part_b_missing_clinical_inputs, by_input, {input_missing: all_nine_missing}, pct_label_looser]
+  decimals: 2
+  script: clinical-models/error_propagation_eval.py
+- id: mi_cons_egfr_perm
+  value: '2.24'
+  file: artifacts/models/reports/error_propagation/summary.json
+  path: [part_b_missing_clinical_inputs, by_input, {input_missing: egfr}, pct_more_permissive_gt_25pct]
+  decimals: 2
+  script: clinical-models/error_propagation_eval.py
+- id: mi_cons_egfr_restr
+  value: '19.74'
+  file: artifacts/models/reports/error_propagation/summary.json
+  path: [part_b_missing_clinical_inputs, by_input, {input_missing: egfr}, pct_more_restrictive_lt_25pct]
+  decimals: 2
+  script: clinical-models/error_propagation_eval.py
+- id: mi_cons_egfr_looser
+  value: '0.37'
+  file: artifacts/models/reports/error_propagation/summary.json
+  path: [part_b_missing_clinical_inputs, by_input, {input_missing: egfr}, pct_label_looser]
+  decimals: 2
+  script: clinical-models/error_propagation_eval.py
+# ── conflicting constraints (C4, plan item 6) ──
+- id: conflict_n_scenarios
+  value: '11'
+  file: artifacts/models/reports/recipe_total_budget_eval/summary.json
+  path: [scenarios_summary, n]
+  decimals: 0
+  script: clinical-models/recipe_total_budget_eval.py
+- id: conflict_n_safe
+  value: '11'
+  file: artifacts/models/reports/recipe_total_budget_eval/summary.json
+  path: [scenarios_summary, n_safe]
+  decimals: 0
+  script: clinical-models/recipe_total_budget_eval.py
