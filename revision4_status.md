@@ -1,12 +1,13 @@
 # Revision 4 status: what is done and what is left
 
-Status on 2026-12-23, branch `revision-4` (4 commits not yet pushed). This covers Reviewer 2's comments
+Status on 2026-12-23, branch `revision-4` (3 commits not yet pushed). This covers Reviewer 2's comments
 C1–C5. Details are in `revision4_plan.md` (the plan) and `revision4_manuscript_handover.md` (numbers for
 the manuscript).
 
-**Summary.** The code, the analyses and the reproducibility tooling are mostly done. What remains is
-mainly people's work: writing the independent benchmark cases, the clinician reviews, a few decisions,
-and the manuscript and response letter.
+**Summary.** All the code, analyses and reproducibility tooling that M can do alone are done. The live
+Groq run is about 40% through, limited by the daily quota. What remains is people's work: the independent
+benchmark cases, the clinician sign-offs and reviews, four decisions, the manuscript and response letter, and
+the release.
 
 ## Decisions needed first
 
@@ -21,46 +22,61 @@ and the manuscript and response letter.
 
 **Done**
 - Equal-budget tuning (25 trials per target per model) and the statistical comparison: Nadeau–Bengio test, DeLong test and bootstrap, with Holm correction.
-- The deployed model is the tuned ordinal XGBoost, monotone by construction. The Revision 3 TabNet is kept in `artifacts/models/_legacy_pre_revision4`.
-- Every downstream result was regenerated: Table 9, sensitivity, error propagation, use case and recipe budgets.
+- The deployed model is the tuned ordinal XGBoost, monotone by construction. The Revision 3 TabNet is kept in `artifacts/models/_legacy_pre_revision4`; the tuned TabNet in `artifacts/models_r4/tabnet_tuned`.
+- Every downstream result regenerated: Table 9, sensitivity, error propagation, use case and recipe budgets.
+- Robustness, attribution, footprint and disagreement now run on the deployed XGBoost (disagreement keeps TabNet as the comparison arm; attribution is TreeSHAP on a seeded 5,000-patient sample per target). All in `run_all.sh`.
+- Footprint: 61 MB of boosters, median 164 ms per patient for all four targets with attributions (CPU, 1 thread), model load 6.6 s.
+- **Clean rebuild:** retrained from commit `0dcde60` with a clean tree. Preprocessing and all eight boosters are byte-identical to the deployed ones; the manifest now records `clinical_models_dirty: false`. No result changed.
+- `README.md` describes the deployed model (features, architecture, test table, TabNet comparison, artifacts, verifier, confirmation, input policy).
 
 **Left**
 - [ ] New architecture-independent title, plus manuscript and letter text (G).
-- [x] Robustness, footprint, attribution and disagreement now run on the deployed XGBoost (disagreement keeps TabNet as the comparison arm; attribution is TreeSHAP on a seeded 5,000-patient sample per target). Wired into `run_all.sh`.
-- [ ] Old Table 6 no longer exists. Restructure it as in handover Sections 2.3 and 3.
-- [x] Clean rebuild: retrained the tuned XGBoost from commit `0dcde60` (clean tree). Preprocessing and all eight boosters are byte-identical to the deployed ones, so only the manifest changed (`clinical_models_dirty: false`); no downstream result changes.
-- [x] `README.md` updated to the deployed ordinal XGBoost (features, architecture, test table, TabNet comparison, artifacts, verifier, confirmation, input policy).
+- [ ] Old Table 6 no longer exists. Restructure it as in handover Sections 2.3 and 3 (G).
 
 ## C2: assumptions, monotonicity, budget traceability
 
 **Done**
 - Per-target monotonic constraints, checked empirically: 0% violations for the deployed model.
 - `config/budget_provenance.json` (status of every budget cell) and `config/design_parameters.json` (19 parameters), with tests and supplement tables S5/S6.
+- Phosphorus 1,250 mg comment corrected to "FDA Daily Value (the adult RDA is 700 mg)".
 
 **Left**
 - [ ] Clinician sign-off on the constraint table and the budget provenance (clinician slot 1).
 - [ ] D2 and D3.
-- [x] Phosphorus 1,250 mg comment corrected to "FDA Daily Value (the adult RDA is 700 mg)".
-- [ ] Manuscript text.
+- [ ] Manuscript text (G).
 
 ## C3: whole-recipe verifier and independent benchmark
 
 **Done**
 - `recipe_verifier.py` checks the whole recipe: steps, notes, serving suggestions, quantities in the text, salt anywhere, synonyms, units and negations. The app prompt is updated.
 - Tests: every recipe route goes through the verifier; the 102 development verdicts are pinned; new foods are picked up from data.
-- Development set (102 Revision 3 cases): 0 false acceptances and 0 false rejections. These cases were used while building the verifier, so they are not an independent test.
+- Development set (102 Revision 3 cases): 0 false acceptances and 0 false rejections. These cases were used while building the verifier, so they are not an independent test (supplement table S13 until the benchmark replaces it).
 - Benchmark harness `verifier_benchmark_r4.py` (validate → freeze by hash → score with Wilson CIs), `benchmark_r4/AUTHOR_GUIDE.md`, and a blind packet of 20 real model drafts.
-- Adequacy and feasibility evaluation (`recipe_adequacy_eval.py`).
+- Adequacy and feasibility evaluation (`recipe_adequacy_eval.py`, table S12).
+
+**In progress**
+- **Live evaluation with the real Groq model** (`openai/gpt-oss-120b`): 94 of 240 cases done, stopped by the free-tier daily quota. So far:
+
+  | Measure | Result |
+  |---|---|
+  | First drafts failing the verifier | 7/94 (7.5%, 95% CI 3.7–14.6%): 4 unlisted food, 3 unattributed quantity |
+  | Delivered after regeneration | 7, all verified |
+  | Template fallbacks | 0 |
+  | Quantities over a ceiling in delivered recipes | 0/563 |
+
+  Resume each day from `clinical-models/` (it continues where it stopped):
+  `python3 recipe_verifier_eval_at_scale.py --run --sleep 3 --out-dir ../artifacts/models/reports/recipe_verifier_eval_r4`
+  About two more days of quota. Then add the results to the ledger and commit (the folder is not committed yet).
 
 **Left**
-- [ ] **G or the clinician writes the benchmark cases** (at least 15 in each of 11 categories) and labels the 20 live drafts. M freezes them and scores them. This is the main open item for the reviewer.
+- [ ] **G or the clinician writes the benchmark cases** (at least 15 in each of 11 categories) and labels the 20 live drafts. M then freezes and scores them. This is the main open item for the reviewer.
 - [ ] Optional: a second annotator on a blind subset.
-- [ ] **Live 240-case evaluation with the real Groq model: running** (`recipe_verifier_eval_at_scale.py --run --out-dir ../artifacts/models/reports/recipe_verifier_eval_r4`). It resumes where it stopped: rerun the same command after a quota stop, then `--summarize --out-dir ...` and add the results to the ledger. No `--audit` pass yet, to save quota.
+- [ ] Optional: the `--audit` pass on the live run (more quota).
 - [ ] D1.
 - [ ] Clinician rates 20 recipes (clinician slot 3).
-- [ ] Manuscript text.
+- [ ] Manuscript text (G).
 
-## C4: ingredient confirmation and end-to-end validation
+## C4: ingredient confirmation, end-to-end validation, missing inputs, conflicts
 
 **Done**
 - `ingredient_confirmation.py`:
@@ -70,52 +86,56 @@ and the manuscript and response letter.
   - unsupported foods are blocked, never mapped silently.
 - The API refuses unconfirmed detector items. Both frontends have the confirmation step.
 - Detector class map: 21 of 26 classes map to IFCT, covering 21 of the 101 foods.
-- Detector evaluation (`detector_eval.py`):
+- Detector evaluation (`detector_eval.py`, table S7):
 
   | Set | Ingredient-level precision | Ingredient-level recall |
   |---|---|---|
   | Detector's own test split (not independent) | 0.954 | 0.952 |
   | Bangladesh test split (independent) | 0.123 | 0.006 |
 
-- Simulated errors under scripted user models (`confirmation_error_eval.py`): recipes over the meal budget fall from 46.3% to 0% (always corrects), 5.0% (corrects 80%, else "not sure") and 25.0% (never corrects, "not sure").
-- End-to-end image runs (`end_to_end_eval.py`), 475 images: no delivered recipe went over a budget except under blind confirmation or without the mechanism. On the independent images 80–87% of runs deliver no recipe.
+- Simulated errors under scripted user models (`confirmation_error_eval.py`, table S8): recipes over the meal budget fall from 46.3% to 0% (always corrects), 5.0% (corrects 80%, else "not sure") and 25.0% (never corrects, "not sure").
+- End-to-end image runs (`end_to_end_eval.py`, table S9), 475 images: no delivered recipe went over a budget except under blind confirmation or without the mechanism. On the independent images 80–87% of runs deliver no recipe.
+- **Missing clinical inputs** (`config/missing_input_policy.json`, `app.apply_input_policy`, table S10):
+  - Age, sex and the three condition flags are required (HTTP 400); implausible or non-numeric values are refused (400).
+  - A missing lab gets a guideline value on the risk side (eGFR 45, or 30 with CKD; K 5.0; HbA1c 6.5, or 8.0 with DM; etc.). The stricter of that and the median is used per ingredient. `input_warnings` is returned and shown in both UIs.
+  - On 1,000 MIMIC test admissions with all nine labs missing, ceilings more than 25% looser than with the measured values: 6.84% with median imputation (Revision 3) vs 2.48% with the policy; looser labels 2.55% vs 0.38%. The price: 21.0% of ceilings more than 25% stricter.
+- **Conflicting constraints** (`recipe_total_budget_eval.py` Part C, table S11): 11 scenarios (severe CKD+HTN+DM with only potassium- or phosphorus-dense foods, a single high-K food, hyperkalaemia, sum pressure, all excluded, only unsupported foods, an exclusion leaving one food, all labs missing, a required input missing). 11/11 safe: 8 verified within the meal budget, 2 explained 422, 1 explained 400.
+- Tests: `tests/test_ingredient_confirmation.py`, `tests/test_input_policy_and_conflicts.py`.
 
 **Left**
-- [x] **Missing clinical inputs (plan item 5):** `config/missing_input_policy.json` + `app.apply_input_policy`. Age, sex and the three condition flags are required (HTTP 400); implausible or non-numeric values are refused (400). A missing lab gets a guideline value on the risk side (eGFR 45, or 30 with CKD; K 5.0; HbA1c 6.5/8.0 with DM; etc.), the stricter of that and the median is used per ingredient, and `input_warnings` is returned and shown in both UIs. MIMIC test admissions (n=1,000), all nine labs missing, ceilings >25% looser than with the measured values: 6.84% with median imputation (revision 3) vs 2.48% with the policy; labels looser 2.55% vs 0.38%; the price is 21.0% of ceilings >25% stricter. Tests: `tests/test_input_policy_and_conflicts.py`.
-- [ ] Clinician: sign off the conservative values and condition overrides (`verify: true` entries in `missing_input_policy.json`).
-- [x] **Conflicting constraints (plan item 6):** 11 scenarios in `recipe_total_budget_eval.py` Part C (severe CKD+HTN+DM with potassium- or phosphorus-dense foods only, single high-K food, hyperkalaemia, sum pressure, all excluded, only unsupported foods, exclusion leaves one food, all labs missing, required input missing): 11/11 safe (8 verified within the meal budget, 2 explained 422, 1 explained 400). Tests cover the same plus the no-feasible-combination 422.
-- [ ] Optional: end-to-end runs with the real language model instead of the adversarial stand-in.
-- [ ] D4, and two separate results subsections in the manuscript ("Complete pipeline (images)" vs "Manually provided ingredient lists"), with every table marked as one or the other.
+- [ ] Clinician sign-off on the conservative lab values and condition overrides (`verify: true` entries in `missing_input_policy.json`).
+- [ ] D4, and two separate results subsections in the manuscript ("Complete pipeline (images)" vs "Manually provided ingredient lists"), with every table marked as one or the other (G).
 - [ ] State the limits: partial class overlap, domain shift, scripted rather than real users. FoodSeg103 was dropped under the 4-day cut.
+- [ ] Optional: end-to-end runs with the real language model instead of the adversarial stand-in.
 
 ## C5: reproducibility package
 
 **Done**
 - `run_all.sh` regenerates everything in order (`--skip-mimic` for people without PhysioNet access). MIMIC outputs are released as scripts plus checksums only.
-- Numbers ledger `artifacts/numbers_ledger.yaml` (180 entries) and `scripts/check_numbers.py`, run by tests and by `run_all.sh`.
+- Numbers ledger `artifacts/numbers_ledger.yaml` (189 entries) and `scripts/check_numbers.py`, run by tests and by `run_all.sh`. The handover doc has 22 tagged numbers, all matching.
+- Supplement tables S3–S6 (`export_r4_supplement.py`) and S7–S13 (`export_c34_supplement.py`) in `artifacts/models/reports/supplement/`, all compile.
+- Licence and attribution notes: `DATA_SOURCES.md` (MIMIC-IV, IFCT 2017, Roboflow project, Bangladesh dataset, Groq model). Images are not redistributed.
 
 **Left**
-- [ ] Tag every number in the manuscript, supplement and letter: `\lnum{id}{value}` in LaTeX (preamble: `\newcommand{\lnum}[2]{#2}`), `value<!--num:id-->` in Markdown. `check_numbers.py --suggest` lists untagged values.
-- [x] Supplement tables: S3–S6 (`export_r4_supplement.py`) and S7–S13 (`export_c34_supplement.py`: detector, confirmation, end-to-end, missing inputs, conflicts, adequacy, verifier development set) in `artifacts/models/reports/supplement/`, all compile. S13 is replaced by the frozen benchmark once it exists.
-- [ ] Package the supplementary archive (zip of the tables, configs and ledger) once the manuscript numbers are final.
-- [x] Attribution and licence notes: `DATA_SOURCES.md` (MIMIC-IV, IFCT 2017, Roboflow project, Bangladesh dataset, Groq model). Images are not redistributed.
-- [ ] Resolve the three **to verify** items in `DATA_SOURCES.md` before release: weights trained on MIMIC-IV, the IFCT 101-food extract, and publishing logged LLM drafts.
-- [ ] Package and **Zenodo release** (public: confirm before publishing).
-- [ ] Push `revision-4` (from a Windows terminal: `git push origin revision-4`).
-- [ ] Check the uncommitted change in the `bitebot-recipe-generator` submodule.
+- [ ] Tag every number in the manuscript, supplement and letter once G has written them: `\lnum{id}{value}` in LaTeX (preamble: `\newcommand{\lnum}[2]{#2}`), `value<!--num:id-->` in Markdown. `check_numbers.py --suggest` lists untagged values.
+- [ ] Resolve the three **to verify** items in `DATA_SOURCES.md`: releasing weights trained on MIMIC-IV, redistributing the IFCT 101-food extract, and publishing logged LLM drafts.
+- [ ] Package the supplementary archive (tables, configs, ledger) once the manuscript numbers are final.
+- [ ] **Zenodo release** (public: confirm before publishing).
+- [ ] Push `revision-4` from a Windows terminal: `git push origin revision-4`.
+- [ ] Check the uncommitted change in the `bitebot-recipe-generator` submodule (yours, untouched).
 
 ## Who does what next
 
 | Owner | Next steps |
 |---|---|
-| **G** | Benchmark cases + live-draft labels; manuscript and letter (C1–C4); title; D1 and D4 with the clinician |
-| **Clinician** | Constraint table and budget provenance sign-off; D1, D2; rate 20 recipes; optional second annotator |
-| **M** | Freeze and score the benchmark; missing-inputs and conflicting-constraints items; live Groq rerun; TabNet-only analyses; clean rebuild; tag numbers; supplement archive; Zenodo (after confirmation) |
+| **G** | Benchmark cases + live-draft labels; manuscript and letter (C1–C4); title; Table 6 restructure; D1 and D4 with the clinician |
+| **Clinician** | Sign-offs: constraint table, budget provenance, missing-input values; D1, D2; rate 20 recipes; optional second annotator |
+| **M** | Resume the live Groq run daily and record it; freeze and score the benchmark when delivered; tag manuscript numbers; `DATA_SOURCES.md` checks; supplement archive; push; Zenodo (after confirmation) |
 
 ## How to check everything
 
 ```bash
-python -m pytest tests -q                  # 91 tests
+python -m pytest tests -q                  # 100 tests
 python scripts/check_numbers.py            # every reported number against its artifact
 ./run_all.sh downstream                    # regenerate all downstream results
 ```
