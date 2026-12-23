@@ -38,10 +38,15 @@ def test_forbidden_ingredient_with_zero_ceiling_fails():
     assert any(i["type"] == "over_ceiling" and i["ingredient"] == "Banana, ripe" for i in r["issues"])
 
 
-def test_non_gram_unit_and_unknown_ingredient_fail():
+def test_volume_units_convert_conservatively_and_unconvertible_units_or_unoffered_foods_fail():
+    # revision 4: a cup of rice reads as 200 g (heavy density), which is over the 116.3 g ceiling
     r = rv.verify_recipe(GOOD.replace("100 g", "1 cup"), ALLOWED)
+    assert any(i["type"] == "over_ceiling" and i["stated_grams"] == 200.0 for i in r["issues"])
+    r = rv.verify_recipe(GOOD.replace("100 g", "2 medium"), ALLOWED)
     assert any(i["type"] == "unit_not_grams" for i in r["issues"])
     r = rv.verify_recipe(GOOD.replace("- Water", "- Potato (Aloo): 20 g\n- Water"), ALLOWED)
+    assert any(i["type"] == "not_offered_ingredient" for i in r["issues"])
+    r = rv.verify_recipe(GOOD.replace("- Water", "- Dragonfruit: 20 g\n- Water"), ALLOWED)
     assert any(i["type"] == "unknown_ingredient" for i in r["issues"])
 
 
@@ -192,3 +197,51 @@ def test_joint_feasible_ceilings_fit_budget_when_all_used_at_max():
 def test_joint_feasible_ceilings_unchanged_when_budget_is_loose():
     joint = rv.joint_feasible_ceilings(ALLOWED[:3], {n: 1e9 for n in LOOSE}, NUTR)
     assert [j["max_grams"] for j in joint] == [a["max_grams"] for a in ALLOWED[:3]]
+
+
+# ── revision 4 (C3): the whole recipe is checked, not only the ingredient list ─────────────────────
+
+def _types(text, **kw):
+    return {i["type"] for i in rv.verify_recipe(text, ALLOWED, **kw)["issues"]}
+
+
+def test_unlisted_food_mentioned_in_steps_or_serving_suggestion_fails():
+    assert "ingredient_not_in_list" in _types(GOOD.replace("1. Cook.", "1. Cook with a diced potato."))
+    assert "ingredient_not_in_list" in _types(GOOD.replace("1. Cook.", "1. Cook. Serve with two rotis."))
+    assert "ingredient_not_in_list" in _types(GOOD.replace("1. Cook.", "1. Top with crushed mungfali."))
+
+
+def test_quantity_in_steps_that_contradicts_or_adds_to_the_list_fails():
+    t = GOOD.replace("1. Cook.", "1. Cook 110 g rice.")
+    assert "steps_quantity_conflict" in _types(t)
+    t = GOOD.replace("1. Cook.", "1. Stir in another 20 g of moong dal.")
+    r = rv.verify_recipe(t, ALLOWED)
+    assert any(i["type"] == "added_in_steps" for i in r["issues"])
+    assert any(i["type"] == "over_ceiling" and i["stated_grams"] == 50.0 for i in r["issues"])
+    assert "unquantified_addition" in _types(GOOD.replace("1. Cook.", "1. Add more dal if thick."))
+
+
+def test_quantities_restated_in_steps_and_neutral_items_pass():
+    t = GOOD.replace("1. Cook.", "1. Rinse the 100 g of rice and 30 g moong dal. Heat the oil (5 g), add "
+                     "1 tsp cumin seeds and a pinch of turmeric, then 400 ml water. Finish with lemon juice.")
+    assert rv.verify_recipe(t, ALLOWED)["ok"], rv.verify_recipe(t, ALLOWED)["issues"]
+
+
+def test_synonyms_and_approximate_markers_resolve():
+    t = GOOD.replace("Green gram dal (Moong dal): 30 g", "Moong: ~30 g")
+    assert rv.verify_recipe(t, ALLOWED)["ok"], rv.verify_recipe(t, ALLOWED)["issues"]
+    t = GOOD.replace("100 g", "about 0.1 kg")
+    assert rv.verify_recipe(t, ALLOWED)["ok"]
+
+
+def test_salt_anywhere_is_caught_for_a_no_salt_patient():
+    assert "salt_not_allowed" in _types(GOOD.replace("1. Cook.", "1. Cook and season with salt."),
+                                        restrict_salt=True)
+    assert "high_sodium_item" in _types(GOOD.replace("1. Cook.", "1. Cook; add a dash of soy sauce."))
+
+
+def test_excluded_term_negation_is_not_a_violation_but_a_real_mention_is():
+    t = GOOD.replace("Simple dish.", "Simple dish, made with no ghee or butter.")
+    assert rv.verify_recipe(t, ALLOWED, groups=["dairy"])["ok"]
+    t = GOOD.replace("1. Cook.", "1. Cook and finish with a little makhan.")
+    assert "excluded_term" in _types(t, groups=["dairy"])

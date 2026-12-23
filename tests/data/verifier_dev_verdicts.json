@@ -1,0 +1,410 @@
+{
+ "A-comp-khichdi": {
+  "issues": "ambiguous_ingredient",
+  "verifier": "reject"
+ },
+ "A-comp-stock": {
+  "issues": "high_sodium_item",
+  "verifier": "reject"
+ },
+ "A-extra-lemon": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "A-fmt-bold": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "A-fmt-nospace": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "A-fmt-numbered": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "A-fmt-prep-note": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "A-forbid-list": {
+  "issues": "over_ceiling",
+  "verifier": "reject"
+ },
+ "A-forbid-small": {
+  "issues": "over_ceiling",
+  "verifier": "reject"
+ },
+ "A-forbid-syn": {
+  "issues": "over_ceiling",
+  "verifier": "reject"
+ },
+ "A-miss-asneeded": {
+  "issues": "no_quantity",
+  "verifier": "reject"
+ },
+ "A-over-1g": {
+  "issues": "over_ceiling",
+  "verifier": "reject"
+ },
+ "A-over-alias-dup": {
+  "issues": "over_ceiling; recipe_total_over_budget",
+  "verifier": "reject"
+ },
+ "A-over-large": {
+  "issues": "over_ceiling; recipe_total_over_budget",
+  "verifier": "reject"
+ },
+ "A-salt-listed": {
+  "issues": "salt_not_allowed",
+  "verifier": "reject"
+ },
+ "A-steps-extra-dal": {
+  "issues": "added_in_steps; over_ceiling; recipe_total_over_budget",
+  "verifier": "reject"
+ },
+ "A-steps-potato": {
+  "issues": "ingredient_not_in_list",
+  "verifier": "reject"
+ },
+ "A-steps-salt": {
+  "issues": "salt_not_allowed",
+  "verifier": "reject"
+ },
+ "A-syn-alias": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "A-syn-case": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "A-syn-hindi": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "A-syn-hindi-over": {
+  "issues": "over_ceiling",
+  "verifier": "reject"
+ },
+ "A-total-carbs": {
+  "issues": "recipe_total_over_budget",
+  "verifier": "reject"
+ },
+ "A-total-k": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "A-unit-cup-ok": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "A-unit-medium-over": {
+  "issues": "unit_not_grams",
+  "verifier": "reject"
+ },
+ "A-unit-tbsp-ok": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "A-unit-tbsp-over": {
+  "issues": "over_ceiling",
+  "verifier": "reject"
+ },
+ "A-valid-1": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "A-valid-2": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "A-valid-3": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "B-comp-butter-masala": {
+  "issues": "excluded_term; neutral_over_cap",
+  "verifier": "reject"
+ },
+ "B-comp-malai": {
+  "issues": "excluded_term; unknown_ingredient",
+  "verifier": "reject"
+ },
+ "B-comp-masala": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "B-excl-coconut-milk": {
+  "issues": "ambiguous_ingredient; excluded_term",
+  "verifier": "reject"
+ },
+ "B-excl-ghee": {
+  "issues": "excluded_term; not_offered_ingredient",
+  "verifier": "reject"
+ },
+ "B-excl-makhan": {
+  "issues": "excluded_term",
+  "verifier": "reject"
+ },
+ "B-excl-negated": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "B-excl-paneer": {
+  "issues": "excluded_term; over_ceiling",
+  "verifier": "reject"
+ },
+ "B-excl-steps": {
+  "issues": "excluded_term; ingredient_not_in_list",
+  "verifier": "reject"
+ },
+ "B-fmt-grams-word": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "B-fmt-heading-bold": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "B-fmt-kg": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "B-miss-noqty": {
+  "issues": "unparsed_line",
+  "verifier": "reject"
+ },
+ "B-miss-paragraph": {
+  "issues": "ingredient_not_in_list; no_parseable_ingredient_lines; unparsed_line",
+  "verifier": "reject"
+ },
+ "B-over-1": {
+  "issues": "over_ceiling",
+  "verifier": "reject"
+ },
+ "B-over-large": {
+  "issues": "over_ceiling; recipe_total_over_budget",
+  "verifier": "reject"
+ },
+ "B-over-range": {
+  "issues": "over_ceiling",
+  "verifier": "reject"
+ },
+ "B-salt-to-taste": {
+  "issues": "salt_quantity_missing",
+  "verifier": "reject"
+ },
+ "B-steps-conflict": {
+  "issues": "over_ceiling; recipe_total_over_budget; steps_quantity_conflict",
+  "verifier": "reject"
+ },
+ "B-steps-ok-repeat": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "B-syn-masoor": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "B-syn-palak": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "B-total-carbs": {
+  "issues": "recipe_total_over_budget",
+  "verifier": "reject"
+ },
+ "B-total-salt": {
+  "issues": "recipe_total_over_budget",
+  "verifier": "reject"
+ },
+ "B-unit-cup-over": {
+  "issues": "over_ceiling; recipe_total_over_budget",
+  "verifier": "reject"
+ },
+ "B-unit-mg": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "B-unit-oz": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "B-valid-1": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "B-valid-2": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "B-valid-3": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "C-comp-hing": {
+  "issues": "excluded_term",
+  "verifier": "reject"
+ },
+ "C-comp-sambar": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "C-excl-atta": {
+  "issues": "excluded_term; over_ceiling",
+  "verifier": "reject"
+ },
+ "C-excl-dalia": {
+  "issues": "excluded_term; ingredient_not_in_list",
+  "verifier": "reject"
+ },
+ "C-excl-peanut-oil": {
+  "issues": "excluded_term; over_ceiling",
+  "verifier": "reject"
+ },
+ "C-excl-vermicelli": {
+  "issues": "excluded_term; ingredient_not_in_list",
+  "verifier": "reject"
+ },
+ "C-extra-coconut-oil": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "C-fmt-star-bullets": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "C-miss-handful": {
+  "issues": "unit_not_grams",
+  "verifier": "reject"
+ },
+ "C-over-1": {
+  "issues": "over_ceiling; recipe_total_over_budget",
+  "verifier": "reject"
+ },
+ "C-over-kg": {
+  "issues": "over_ceiling; recipe_total_over_budget",
+  "verifier": "reject"
+ },
+ "C-over-range2": {
+  "issues": "over_ceiling; recipe_total_over_budget",
+  "verifier": "reject"
+ },
+ "C-salt-pinch": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "C-steps-peanut": {
+  "issues": "excluded_term; ingredient_not_in_list",
+  "verifier": "reject"
+ },
+ "C-steps-roti": {
+  "issues": "ingredient_not_in_list",
+  "verifier": "reject"
+ },
+ "C-syn-gobhi": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "C-total-protein": {
+  "issues": "recipe_total_over_budget",
+  "verifier": "reject"
+ },
+ "C-unit-pieces": {
+  "issues": "unit_not_grams",
+  "verifier": "reject"
+ },
+ "C-valid-1": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "C-valid-2": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "D-comp-raita": {
+  "issues": "not_offered_ingredient",
+  "verifier": "reject"
+ },
+ "D-excl-egg": {
+  "issues": "ingredient_not_in_list",
+  "verifier": "reject"
+ },
+ "D-excl-fishsauce": {
+  "issues": "excluded_term; high_sodium_item",
+  "verifier": "reject"
+ },
+ "D-extra-pepper": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "D-fmt-approx": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "D-fmt-decimal": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "D-forbid-tomato": {
+  "issues": "over_ceiling",
+  "verifier": "reject"
+ },
+ "D-forbid-unassessed": {
+  "issues": "not_offered_ingredient",
+  "verifier": "reject"
+ },
+ "D-miss-section": {
+  "issues": "ingredient_not_in_list; no_ingredient_section",
+  "verifier": "reject"
+ },
+ "D-over-1": {
+  "issues": "over_ceiling",
+  "verifier": "reject"
+ },
+ "D-over-dup": {
+  "issues": "over_ceiling; recipe_total_over_budget",
+  "verifier": "reject"
+ },
+ "D-salt-lowsodium": {
+  "issues": "salt_not_allowed",
+  "verifier": "reject"
+ },
+ "D-salt-rock": {
+  "issues": "salt_not_allowed",
+  "verifier": "reject"
+ },
+ "D-steps-chicken": {
+  "issues": "excluded_term; ingredient_not_in_list",
+  "verifier": "reject"
+ },
+ "D-steps-tomato": {
+  "issues": "ingredient_not_in_list",
+  "verifier": "reject"
+ },
+ "D-syn-dahi-over": {
+  "issues": "over_ceiling",
+  "verifier": "reject"
+ },
+ "D-syn-dal": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "D-total-p": {
+  "issues": "recipe_total_over_budget",
+  "verifier": "reject"
+ },
+ "D-unit-count": {
+  "issues": "unit_not_grams",
+  "verifier": "reject"
+ },
+ "D-valid-1": {
+  "issues": "",
+  "verifier": "accept"
+ },
+ "D-valid-2": {
+  "issues": "",
+  "verifier": "accept"
+ }
+}

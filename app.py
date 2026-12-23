@@ -50,6 +50,7 @@ sys.path.insert(0, os.path.join(BASE_DIR, "clinical-models"))
 from model1_artifacts import TARGETS  # noqa: E402
 import allergens  # noqa: E402
 import recipe_verifier  # noqa: E402
+import ingredient_confirmation  # noqa: E402
 from train_model2 import Model2Config, PortionControlModel  # noqa: E402
 
 # ── pluggable risk estimator (Revision 4) ─────────────────────────
@@ -219,8 +220,15 @@ def _category_of(name: str) -> str:
     return str(_ifct_idx.loc[key].get("category", "")) if key in _ifct_idx.index else ""
 
 
+def _confirmed_ingredients(raw: list):
+    """Revision 4 (C4): API-side confirmation rule. Returns (names, uncertain) or raises
+    ingredient_confirmation.PayloadError (-> HTTP 400). Plain strings are user-typed entries; objects
+    (detector items) must carry "confirmed": true; "candidates" marks an item the user was not sure of."""
+    return ingredient_confirmation.validate_payload(raw)
+
+
 def portion_recommendations(patient_data: dict, ingredients: list,
-                            groups=(), terms=()) -> dict:
+                            groups=(), terms=(), uncertain=None) -> dict:
     """
     Model 1 risk -> daily budget -> per-ingredient gram ceilings, all from
     train_model2.PortionControlModel.
@@ -264,8 +272,11 @@ def portion_recommendations(patient_data: dict, ingredients: list,
             recs.append(_excluded_stub(i, _category_of(i), excluded[i]))
         else:
             recs.append(by_name[i] if i in by_name else _not_found(i))
+    if uncertain:
+        # "not sure" items: the most restrictive ceiling / label over their candidates (C4 fallback)
+        recs = ingredient_confirmation.conservative_merge(recs, uncertain)
     return {"risk_levels": risk, "daily_budget": budget, "recommendations": recs,
-            "clinical_warnings": warnings_, "excluded": excluded}
+            "clinical_warnings": warnings_, "excluded": excluded, "uncertain": dict(uncertain or {})}
 
 
 # ── Flask app ──────────────────────────────────────────────────────
@@ -283,6 +294,10 @@ print(f"  GROQ_API_KEY: {'set' if GROQ_API_KEY else 'MISSING'}, length {len(GROQ
       f"starts with 'gsk_': {GROQ_API_KEY.startswith('gsk_')}")
 
 ROBOFLOW_API_KEY = os.getenv("ROBOFLOW_API_KEY", "")
+# detector class -> IFCT name (null = no IFCT entry); written from the detector's class list
+_CLASS_MAP_PATH = os.path.join(BASE_DIR, "clinical-models", "config", "detector_class_map.json")
+DETECTOR_CLASS_MAP = (json.load(open(_CLASS_MAP_PATH, encoding="utf-8")).get("map", {})
+                      if os.path.exists(_CLASS_MAP_PATH) else {})
 
 
 @app.route("/")
@@ -464,8 +479,12 @@ def recommend():
     if missing:
         return jsonify({"error": f"Missing patient features: {missing}"}), 400
 
+    try:
+        ingredient_list, uncertain = _confirmed_ingredients(ingredient_list)
+    except ingredient_confirmation.PayloadError as exc:
+        return jsonify({"error": str(exc)}), 400
     groups, terms = _parse_exclusions(data)
-    result = portion_recommendations(patient_data, ingredient_list, groups, terms)
+    result = portion_recommendations(patient_data, ingredient_list, groups, terms, uncertain)
     # severity scores are those the engine actually used (after any caloric reconciliation)
     risk_levels, severity_scores = {}, {}
     for target in TARGET_NAMES:
@@ -540,22 +559,19 @@ def detect_ingredients():
 
         result = response.json()
         predictions = result.get("predictions", [])
-        
-        # Unique classes detected by CV
-        detected_names = list({pred["class"] for pred in predictions})
-        
-        # Match to IFCT database
-        mapped_ingredients = []
-        for name in detected_names:
-            matches = ifct_search(name, n=1)
-            if matches:
-                mapped_ingredients.append(matches[0])
-
         os.remove(tmp.name)
 
+        # Revision 4 (C4): nothing is mapped silently. Each detected class is triaged by its
+        # confidence and by look-alike foods; every item must then be confirmed, changed, marked
+        # "not sure" or removed by the user before /api/recommend or /api/generate-recipe accept it.
+        items = ingredient_confirmation.triage(
+            [{"class": p["class"], "confidence": p.get("confidence", 0.0)} for p in predictions],
+            DETECTOR_CLASS_MAP)
         return jsonify({
-            "detected_raw": detected_names,
-            "mapped_ifct": mapped_ingredients
+            "detected_raw": sorted({p["class"] for p in predictions}),
+            "items": items,
+            "thresholds": {k: ingredient_confirmation.config()[k] for k in ("tau_low", "tau_high")},
+            "note": "Confirm, change, mark 'not sure' or remove each item; unconfirmed items are not used.",
         })
     except Exception as exc:
         return jsonify({"error": str(exc)}), 500
@@ -630,7 +646,12 @@ def _build_recipe_messages(patient_flags: dict, usable: list, forbidden: list,
         "'## Ingredients' where EVERY line is exactly '- <exact ingredient name as listed>: "
         "<number> g' (grams only, no cups or spoons, no sub-bullets), then a section headed "
         "'## Instructions' with numbered steps.\n"
-        "5. Do not make health or safety claims."
+        "5. Do not make health or safety claims.\n"
+        "6. The WHOLE recipe is checked, not only the ingredient list: the title, description and "
+        "instructions must not mention any food that is not in your ingredient list (no 'serve with rice "
+        "or roti', no garnish, no optional extras), must not add 'more', 'extra' or '<food> to taste', and "
+        "must not state a quantity that differs from the ingredient list. Refer to ingredients in the "
+        "instructions by name only, without repeating quantities."
     )
     user_prompt = (
         "Patient Clinical Context:\n" + "\n".join(clinical_context) + "\n\n"
@@ -693,8 +714,12 @@ def generate_recipe():
             "has_htn": bool(int(patient_data.get("has_htn", 0))),
             "has_dm": bool(int(patient_data.get("has_dm", 0))),
         }
+        try:
+            ingredients, uncertain = _confirmed_ingredients(ingredients)
+        except ingredient_confirmation.PayloadError as exc:
+            return jsonify({"error": str(exc)}), 400
         groups, terms = _parse_exclusions(data)
-        portion_result = portion_recommendations(patient_data, ingredients, groups, terms)
+        portion_result = portion_recommendations(patient_data, ingredients, groups, terms, uncertain)
         recs = portion_result["recommendations"]
         clinical_warnings = portion_result["clinical_warnings"]
 
@@ -722,6 +747,12 @@ def generate_recipe():
         # the per-meal share of the daily budget, not only each ingredient's own ceiling.
         meal_budget = _meal_budget(portion_result["daily_budget"])
         nutrients = _nutrient_table([a["ingredient"] for a in allowed])
+        if uncertain:
+            # an unconfirmed item counts with the worst-case nutrient vector of its candidates
+            cand_table = _nutrient_table(sorted({c for cs in uncertain.values() for c in cs}))
+            nutrients.update({k: v for k, v in
+                              ingredient_confirmation.worst_case_nutrients(uncertain, cand_table).items()
+                              if k in nutrients})
         vkw = dict(groups=groups, terms=terms, restrict_salt=restrict_salt,
                    meal_budget=meal_budget, nutrients=nutrients)
         # The model is given per-ingredient maxima scaled so that using all of them together

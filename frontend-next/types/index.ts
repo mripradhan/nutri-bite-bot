@@ -152,10 +152,27 @@ export interface RecipeResult {
 
 // ─── Detect Result ──────────────────────────────────────────────────────────
 
+export type DetectStatus = 'prefilled' | 'confirm' | 'dropped' | 'unsupported'
+
+export interface DetectItem {
+  detected_class: string
+  confidence: number
+  ingredient: string | null
+  alternatives: string[]
+  status: DetectStatus
+  reason?: string
+  message?: string
+}
+
 export interface DetectResult {
   detected_raw: string[]
-  mapped_ifct: string[]
+  items: DetectItem[]
+  thresholds: { tau_low: number; tau_high: number }
+  note: string
 }
+
+/** IFCT name -> candidate foods, for detected items the user marked "not sure" */
+export type UncertainMap = Record<string, string[]>
 
 // ─── Model Info ─────────────────────────────────────────────────────────────
 

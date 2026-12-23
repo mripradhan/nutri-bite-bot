@@ -1,0 +1,453 @@
+{
+  "recipe_model": "adversarial stand-in (every ingredient at its given maximum); no LLM",
+  "n_images": {
+    "rf_test": 123,
+    "bd_test": 352
+  },
+  "rf_test": {
+    "no_mechanism": {
+      "status": {
+        "verified": 123
+      },
+      "delivered": {
+        "n": 123,
+        "of": 123,
+        "pct": 100.0
+      },
+      "delivered_over_meal_budget_truth": {
+        "n": 3,
+        "of": 123,
+        "pct": 2.4
+      },
+      "delivered_true_food_over_ceiling": {
+        "n": 0,
+        "of": 123,
+        "pct": 0.0
+      },
+      "delivered_with_absent_food": {
+        "n": 18,
+        "of": 123,
+        "pct": 14.6
+      },
+      "median_true_foods_used": 6.0,
+      "median_true_foods_in_image": 6.0
+    },
+    "always_corrects": {
+      "status": {
+        "verified": 122,
+        "no_ingredients": 1
+      },
+      "delivered": {
+        "n": 122,
+        "of": 123,
+        "pct": 99.2
+      },
+      "delivered_over_meal_budget_truth": {
+        "n": 0,
+        "of": 122,
+        "pct": 0.0
+      },
+      "delivered_true_food_over_ceiling": {
+        "n": 0,
+        "of": 122,
+        "pct": 0.0
+      },
+      "delivered_with_absent_food": {
+        "n": 0,
+        "of": 122,
+        "pct": 0.0
+      },
+      "median_true_foods_used": 6.0,
+      "median_true_foods_in_image": 6.0
+    },
+    "p0.8_not_sure": {
+      "status": {
+        "verified": 123
+      },
+      "delivered": {
+        "n": 123,
+        "of": 123,
+        "pct": 100.0
+      },
+      "delivered_over_meal_budget_truth": {
+        "n": 0,
+        "of": 123,
+        "pct": 0.0
+      },
+      "delivered_true_food_over_ceiling": {
+        "n": 0,
+        "of": 123,
+        "pct": 0.0
+      },
+      "delivered_with_absent_food": {
+        "n": 3,
+        "of": 123,
+        "pct": 2.4
+      },
+      "median_true_foods_used": 6.0,
+      "median_true_foods_in_image": 6.0
+    },
+    "p0.8_blind": {
+      "status": {
+        "verified": 123
+      },
+      "delivered": {
+        "n": 123,
+        "of": 123,
+        "pct": 100.0
+      },
+      "delivered_over_meal_budget_truth": {
+        "n": 0,
+        "of": 123,
+        "pct": 0.0
+      },
+      "delivered_true_food_over_ceiling": {
+        "n": 0,
+        "of": 123,
+        "pct": 0.0
+      },
+      "delivered_with_absent_food": {
+        "n": 3,
+        "of": 123,
+        "pct": 2.4
+      },
+      "median_true_foods_used": 6.0,
+      "median_true_foods_in_image": 6.0
+    },
+    "p0.5_not_sure": {
+      "status": {
+        "verified": 123
+      },
+      "delivered": {
+        "n": 123,
+        "of": 123,
+        "pct": 100.0
+      },
+      "delivered_over_meal_budget_truth": {
+        "n": 0,
+        "of": 123,
+        "pct": 0.0
+      },
+      "delivered_true_food_over_ceiling": {
+        "n": 0,
+        "of": 123,
+        "pct": 0.0
+      },
+      "delivered_with_absent_food": {
+        "n": 8,
+        "of": 123,
+        "pct": 6.5
+      },
+      "median_true_foods_used": 6.0,
+      "median_true_foods_in_image": 6.0
+    },
+    "p0.5_blind": {
+      "status": {
+        "verified": 123
+      },
+      "delivered": {
+        "n": 123,
+        "of": 123,
+        "pct": 100.0
+      },
+      "delivered_over_meal_budget_truth": {
+        "n": 1,
+        "of": 123,
+        "pct": 0.8
+      },
+      "delivered_true_food_over_ceiling": {
+        "n": 0,
+        "of": 123,
+        "pct": 0.0
+      },
+      "delivered_with_absent_food": {
+        "n": 7,
+        "of": 123,
+        "pct": 5.7
+      },
+      "median_true_foods_used": 6.0,
+      "median_true_foods_in_image": 6.0
+    },
+    "never_not_sure": {
+      "status": {
+        "verified": 123
+      },
+      "delivered": {
+        "n": 123,
+        "of": 123,
+        "pct": 100.0
+      },
+      "delivered_over_meal_budget_truth": {
+        "n": 0,
+        "of": 123,
+        "pct": 0.0
+      },
+      "delivered_true_food_over_ceiling": {
+        "n": 0,
+        "of": 123,
+        "pct": 0.0
+      },
+      "delivered_with_absent_food": {
+        "n": 10,
+        "of": 123,
+        "pct": 8.1
+      },
+      "median_true_foods_used": 6.0,
+      "median_true_foods_in_image": 6.0
+    },
+    "never_blind": {
+      "status": {
+        "verified": 123
+      },
+      "delivered": {
+        "n": 123,
+        "of": 123,
+        "pct": 100.0
+      },
+      "delivered_over_meal_budget_truth": {
+        "n": 3,
+        "of": 123,
+        "pct": 2.4
+      },
+      "delivered_true_food_over_ceiling": {
+        "n": 0,
+        "of": 123,
+        "pct": 0.0
+      },
+      "delivered_with_absent_food": {
+        "n": 10,
+        "of": 123,
+        "pct": 8.1
+      },
+      "median_true_foods_used": 6.0,
+      "median_true_foods_in_image": 6.0
+    }
+  },
+  "bd_test": {
+    "no_mechanism": {
+      "status": {
+        "no_ingredients": 294,
+        "verified": 58
+      },
+      "delivered": {
+        "n": 58,
+        "of": 352,
+        "pct": 16.5
+      },
+      "delivered_over_meal_budget_truth": {
+        "n": 2,
+        "of": 58,
+        "pct": 3.4
+      },
+      "delivered_true_food_over_ceiling": {
+        "n": 2,
+        "of": 58,
+        "pct": 3.4
+      },
+      "delivered_with_absent_food": {
+        "n": 48,
+        "of": 58,
+        "pct": 82.8
+      },
+      "median_true_foods_used": 0.0,
+      "median_true_foods_in_image": 4.0
+    },
+    "always_corrects": {
+      "status": {
+        "no_ingredients": 282,
+        "verified": 70
+      },
+      "delivered": {
+        "n": 70,
+        "of": 352,
+        "pct": 19.9
+      },
+      "delivered_over_meal_budget_truth": {
+        "n": 0,
+        "of": 70,
+        "pct": 0.0
+      },
+      "delivered_true_food_over_ceiling": {
+        "n": 0,
+        "of": 70,
+        "pct": 0.0
+      },
+      "delivered_with_absent_food": {
+        "n": 0,
+        "of": 70,
+        "pct": 0.0
+      },
+      "median_true_foods_used": 1.0,
+      "median_true_foods_in_image": 4.0
+    },
+    "p0.8_not_sure": {
+      "status": {
+        "no_ingredients": 290,
+        "verified": 62
+      },
+      "delivered": {
+        "n": 62,
+        "of": 352,
+        "pct": 17.6
+      },
+      "delivered_over_meal_budget_truth": {
+        "n": 0,
+        "of": 62,
+        "pct": 0.0
+      },
+      "delivered_true_food_over_ceiling": {
+        "n": 0,
+        "of": 62,
+        "pct": 0.0
+      },
+      "delivered_with_absent_food": {
+        "n": 8,
+        "of": 62,
+        "pct": 12.9
+      },
+      "median_true_foods_used": 1.0,
+      "median_true_foods_in_image": 4.0
+    },
+    "p0.8_blind": {
+      "status": {
+        "no_ingredients": 295,
+        "verified": 57
+      },
+      "delivered": {
+        "n": 57,
+        "of": 352,
+        "pct": 16.2
+      },
+      "delivered_over_meal_budget_truth": {
+        "n": 0,
+        "of": 57,
+        "pct": 0.0
+      },
+      "delivered_true_food_over_ceiling": {
+        "n": 0,
+        "of": 57,
+        "pct": 0.0
+      },
+      "delivered_with_absent_food": {
+        "n": 7,
+        "of": 57,
+        "pct": 12.3
+      },
+      "median_true_foods_used": 1.0,
+      "median_true_foods_in_image": 4.0
+    },
+    "p0.5_not_sure": {
+      "status": {
+        "no_ingredients": 297,
+        "verified": 55
+      },
+      "delivered": {
+        "n": 55,
+        "of": 352,
+        "pct": 15.6
+      },
+      "delivered_over_meal_budget_truth": {
+        "n": 0,
+        "of": 55,
+        "pct": 0.0
+      },
+      "delivered_true_food_over_ceiling": {
+        "n": 0,
+        "of": 55,
+        "pct": 0.0
+      },
+      "delivered_with_absent_food": {
+        "n": 20,
+        "of": 55,
+        "pct": 36.4
+      },
+      "median_true_foods_used": 1.0,
+      "median_true_foods_in_image": 4.0
+    },
+    "p0.5_blind": {
+      "status": {
+        "no_ingredients": 295,
+        "verified": 57
+      },
+      "delivered": {
+        "n": 57,
+        "of": 352,
+        "pct": 16.2
+      },
+      "delivered_over_meal_budget_truth": {
+        "n": 1,
+        "of": 57,
+        "pct": 1.8
+      },
+      "delivered_true_food_over_ceiling": {
+        "n": 1,
+        "of": 57,
+        "pct": 1.8
+      },
+      "delivered_with_absent_food": {
+        "n": 17,
+        "of": 57,
+        "pct": 29.8
+      },
+      "median_true_foods_used": 1.0,
+      "median_true_foods_in_image": 4.0
+    },
+    "never_not_sure": {
+      "status": {
+        "no_ingredients": 305,
+        "verified": 47
+      },
+      "delivered": {
+        "n": 47,
+        "of": 352,
+        "pct": 13.4
+      },
+      "delivered_over_meal_budget_truth": {
+        "n": 0,
+        "of": 47,
+        "pct": 0.0
+      },
+      "delivered_true_food_over_ceiling": {
+        "n": 0,
+        "of": 47,
+        "pct": 0.0
+      },
+      "delivered_with_absent_food": {
+        "n": 34,
+        "of": 47,
+        "pct": 72.3
+      },
+      "median_true_foods_used": 0.0,
+      "median_true_foods_in_image": 4.0
+    },
+    "never_blind": {
+      "status": {
+        "no_ingredients": 305,
+        "verified": 47
+      },
+      "delivered": {
+        "n": 47,
+        "of": 352,
+        "pct": 13.4
+      },
+      "delivered_over_meal_budget_truth": {
+        "n": 2,
+        "of": 47,
+        "pct": 4.3
+      },
+      "delivered_true_food_over_ceiling": {
+        "n": 2,
+        "of": 47,
+        "pct": 4.3
+      },
+      "delivered_with_absent_food": {
+        "n": 34,
+        "of": 47,
+        "pct": 72.3
+      },
+      "median_true_foods_used": 0.0,
+      "median_true_foods_in_image": 4.0
+    }
+  },
+  "caveat": "Synthetic patients; scripted users, not observed ones; adversarial recipe model, not the deployed LLM. bd_test images are vendor-stall produce, a domain shift from home fridges; rf_test is in-distribution. Foods the detector cannot name are only reachable by typing (not modelled except by the 'always_corrects' user, who types the true food of a wrong item)."
+}

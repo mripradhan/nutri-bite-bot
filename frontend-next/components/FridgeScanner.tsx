@@ -3,9 +3,19 @@
 import React, { useCallback, useRef, useState } from 'react'
 import { useApp } from '@/context/AppContext'
 import { apiDetect } from '@/lib/api'
+import type { DetectItem } from '@/types'
+
+// The user's answer per detected item. Nothing is used until it has an answer (Revision 4, C4).
+type Answer = { kind: 'confirm' } | { kind: 'choose'; name: string } | { kind: 'not_sure' } | { kind: 'remove' }
+
+function candidatesOf(it: DetectItem): string[] {
+  return Array.from(new Set([it.ingredient, ...it.alternatives].filter((x): x is string => !!x)))
+}
 
 export default function FridgeScanner() {
-  const { detectedIngredients, setDetectedIngredients, addDetectedToIngredients } = useApp()
+  const { addConfirmedDetections } = useApp()
+  const [items, setItems] = useState<DetectItem[]>([])
+  const [answers, setAnswers] = useState<Record<string, Answer>>({})
   const [isDragging, setIsDragging] = useState(false)
   const [imagePreview, setImagePreview] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
@@ -26,19 +36,47 @@ export default function FridgeScanner() {
 
       setLoading(true)
       setError(null)
-      setDetectedIngredients([])
+      setItems([])
+      setAnswers({})
 
       try {
         const result = await apiDetect(file)
-        setDetectedIngredients(result.mapped_ifct.length > 0 ? result.mapped_ifct : result.detected_raw)
+        setItems(result.items)
+        // high-confidence, unambiguous items start ticked; the user can still change them
+        const init: Record<string, Answer> = {}
+        result.items.forEach((it) => {
+          if (it.status === 'prefilled') init[it.detected_class] = { kind: 'confirm' }
+        })
+        setAnswers(init)
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Detection failed')
       } finally {
         setLoading(false)
       }
     },
-    [setDetectedIngredients],
+    [],
   )
+
+  const shown = items.filter((it) => it.status !== 'dropped')
+  const dropped = items.filter((it) => it.status === 'dropped')
+  const unanswered = shown.filter((it) => !answers[it.detected_class])
+
+  const addConfirmed = () => {
+    const entries: { name: string; candidates?: string[] }[] = []
+    shown.forEach((it) => {
+      const a = answers[it.detected_class]
+      if (!a || a.kind === 'remove') return
+      if (a.kind === 'choose') entries.push({ name: a.name })
+      else if (a.kind === 'confirm' && it.ingredient) entries.push({ name: it.ingredient })
+      else if (a.kind === 'not_sure') {
+        const c = candidatesOf(it)
+        if (c.length) entries.push({ name: c[0], candidates: c })
+      }
+    })
+    addConfirmedDetections(entries)
+  }
+
+  const setAnswer = (cls: string, a: Answer) => setAnswers((prev) => ({ ...prev, [cls]: a }))
 
   const onDrop = useCallback(
     (e: React.DragEvent) => {
@@ -64,9 +102,9 @@ export default function FridgeScanner() {
         them to the IFCT 2017 nutritional database.
       </p>
       <p className="text-[11px] text-risk-moderate mb-6">
-        Prototype input interface: detection accuracy has not been evaluated, so check every
-        suggestion and add missing items by name. Data notice: the uploaded image is sent to the
-        Roboflow API for detection.
+        Every detected item must be confirmed, changed, marked &ldquo;not sure&rdquo; or removed before it is
+        used. For &ldquo;not sure&rdquo;, the most restrictive limit among the possible foods is applied. Add
+        missing items by name. Data notice: the uploaded image is sent to the Roboflow API for detection.
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -145,7 +183,7 @@ export default function FridgeScanner() {
             </div>
           )}
 
-          {!loading && !error && detectedIngredients.length === 0 && (
+          {!loading && !error && items.length === 0 && (
             <div className="flex-1 flex items-center justify-center py-8">
               <p className="text-[13px] text-text-muted text-center">
                 No ingredients detected yet.
@@ -155,30 +193,78 @@ export default function FridgeScanner() {
             </div>
           )}
 
-          {!loading && detectedIngredients.length > 0 && (
+          {!loading && items.length > 0 && (
             <>
-              <div>
-                <p className="text-[12px] text-text-secondary mb-3">
-                  <span className="font-semibold text-accent">{detectedIngredients.length}</span>{' '}
-                  ingredient{detectedIngredients.length !== 1 ? 's' : ''} detected
+              <ul className="flex flex-col gap-3">
+                {shown.map((it) => {
+                  const a = answers[it.detected_class]
+                  const alts = candidatesOf(it).filter((c) => c !== it.ingredient)
+                  return (
+                    <li key={it.detected_class} className="rounded-[4px] border border-[#303236] p-3">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <span className="text-[13px] font-medium text-text-primary">
+                          {it.ingredient ?? it.detected_class}
+                        </span>
+                        <span className="text-[11px] text-text-muted">
+                          {Math.round(it.confidence * 100)}% confidence
+                        </span>
+                      </div>
+                      {(it.reason || it.message) && (
+                        <p className="text-[11px] text-risk-moderate mt-1">{it.message ?? `Please confirm: ${it.reason}`}</p>
+                      )}
+                      <div className="flex flex-wrap gap-2 mt-2">
+                        {it.status !== 'unsupported' && (
+                          <button
+                            onClick={() => setAnswer(it.detected_class, { kind: 'confirm' })}
+                            className={`chip text-[11px] ${a?.kind === 'confirm' ? 'chip-accent' : ''}`}
+                          >
+                            Yes, {it.ingredient}
+                          </button>
+                        )}
+                        {alts.map((alt) => (
+                          <button
+                            key={alt}
+                            onClick={() => setAnswer(it.detected_class, { kind: 'choose', name: alt })}
+                            className={`chip text-[11px] ${a?.kind === 'choose' && a.name === alt ? 'chip-accent' : ''}`}
+                          >
+                            {alt}
+                          </button>
+                        ))}
+                        {candidatesOf(it).length > 1 && (
+                          <button
+                            onClick={() => setAnswer(it.detected_class, { kind: 'not_sure' })}
+                            className={`chip text-[11px] ${a?.kind === 'not_sure' ? 'chip-accent' : ''}`}
+                          >
+                            Not sure
+                          </button>
+                        )}
+                        <button
+                          onClick={() => setAnswer(it.detected_class, { kind: 'remove' })}
+                          className={`chip text-[11px] ${a?.kind === 'remove' ? 'chip-accent' : ''}`}
+                        >
+                          Not present
+                        </button>
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
+
+              {dropped.length > 0 && (
+                <p className="text-[11px] text-text-muted">
+                  Not recognised with enough confidence: {dropped.map((d) => d.detected_class).join(', ')}. Add them
+                  by name if present.
                 </p>
-                <div className="flex flex-wrap gap-2">
-                  {detectedIngredients.map((ing) => (
-                    <span
-                      key={ing}
-                      className="chip chip-accent text-[12px]"
-                    >
-                      {ing}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              )}
 
               <button
-                onClick={addDetectedToIngredients}
-                className="mt-auto py-2.5 px-4 rounded-full bg-accent text-[#000000] text-[13px] font-semibold hover:bg-accent-hover transition-colors"
+                onClick={addConfirmed}
+                disabled={unanswered.length > 0}
+                className="mt-auto py-2.5 px-4 rounded-full bg-accent text-[#000000] text-[13px] font-semibold hover:bg-accent-hover transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                Auto-add to Portion Analysis
+                {unanswered.length > 0
+                  ? `Answer ${unanswered.length} more item${unanswered.length !== 1 ? 's' : ''} to continue`
+                  : 'Add confirmed items to Portion Analysis'}
               </button>
             </>
           )}

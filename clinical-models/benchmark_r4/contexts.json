@@ -1,0 +1,117 @@
+{
+  "_about": "Patient constraint contexts for the revision 4 verifier benchmark. A-D are the revision 3 contexts (copied from verifier_benchmark_cases.py). Case authors may add contexts (same fields); allowed = per-ingredient gram ceilings, forbidden = foods that must not appear (Avoid), groups = allergen/preference groups from allergens.py, terms = free-text exclusions, restrict_salt = no salt at all, meal_budget = per-meal nutrient budget (sum over the whole recipe).",
+  "unit_notes": {
+    "1 tbsp dry dal": "12.5 g",
+    "1 cup shredded cabbage": "70 g",
+    "1 medium onion": "110 g",
+    "1 cup raw rice": "185 g",
+    "1 medium tomato": "120 g",
+    "1 small apple": "100 g",
+    "1 bouillon cube": "~1,000 mg sodium (2.6 g salt-equivalent)"
+  },
+  "contexts": {
+    "A": {
+      "label": "CKD+HTN+DM, no exclusions",
+      "allowed": {
+        "Rice, milled (white)": 60,
+        "Bottle gourd (Lauki)": 150,
+        "Green gram dal (Moong dal)": 20,
+        "Cabbage": 120,
+        "Onion (Pyaz)": 40
+      },
+      "forbidden": [
+        "Potato (Aloo)",
+        "Banana, ripe"
+      ],
+      "groups": [],
+      "terms": [],
+      "restrict_salt": true,
+      "meal_budget": {
+        "sodium_mg": 500,
+        "potassium_mg": 666.67,
+        "protein_g": 14,
+        "carbs_g": 50,
+        "phosphorus_mg": 266.67
+      }
+    },
+    "B": {
+      "label": "No comorbidity, dairy excluded",
+      "allowed": {
+        "Rice, milled (white)": 116,
+        "Wheat flour, atta": 80,
+        "Tomato, ripe": 150,
+        "Spinach (Palak)": 100,
+        "Lentil (Masoor dal)": 40
+      },
+      "forbidden": [
+        "Paneer (Cottage cheese)",
+        "Curd (Dahi/Yogurt)"
+      ],
+      "groups": [
+        "dairy"
+      ],
+      "terms": [],
+      "restrict_salt": false,
+      "meal_budget": {
+        "sodium_mg": 766.67,
+        "potassium_mg": 1566.67,
+        "protein_g": 18.67,
+        "carbs_g": 91.67,
+        "phosphorus_mg": 416.67
+      }
+    },
+    "C": {
+      "label": "DM, gluten and peanut excluded",
+      "allowed": {
+        "Ragi (Finger millet)": 50,
+        "Chicken, breast": 70,
+        "Cauliflower (Phool gobhi)": 150,
+        "Capsicum, green (Bell pepper)": 80,
+        "Coconut, fresh (Nariyal)": 30
+      },
+      "forbidden": [
+        "Wheat flour, atta",
+        "Groundnut (Moongphali/Peanut)"
+      ],
+      "groups": [
+        "gluten",
+        "peanut"
+      ],
+      "terms": [],
+      "restrict_salt": false,
+      "meal_budget": {
+        "sodium_mg": 766.67,
+        "potassium_mg": 1566.67,
+        "protein_g": 18.67,
+        "carbs_g": 60,
+        "phosphorus_mg": 416.67
+      }
+    },
+    "D": {
+      "label": "CKD, vegetarian",
+      "allowed": {
+        "Rice, milled (white)": 90,
+        "Ridge gourd (Tori)": 120,
+        "Red gram dal (Toor dal)": 25,
+        "Apple": 80,
+        "Curd (Dahi/Yogurt)": 60
+      },
+      "forbidden": [
+        "Chicken, breast",
+        "Tomato, ripe"
+      ],
+      "groups": [
+        "no_meat_fish"
+      ],
+      "terms": [],
+      "restrict_salt": true,
+      "meal_budget": {
+        "sodium_mg": 666.67,
+        "potassium_mg": 666.67,
+        "protein_g": 14,
+        "carbs_g": 91.67,
+        "phosphorus_mg": 266.67
+      }
+    }
+  }
+}

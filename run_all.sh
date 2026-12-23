@@ -126,6 +126,18 @@ stage_downstream() {
   run usecase_report           $PY usecase_report.py
   run export_supplement        $PY export_supplement_tables.py
   run export_r4_supplement     $PY export_r4_supplement.py
+  run export_provenance        $PY export_provenance_tables.py
+  run recipe_adequacy          $PY recipe_adequacy_eval.py
+  run confirmation_errors      $PY confirmation_error_eval.py   # needs error_propagation first
+  run detector_eval_score      $PY detector_eval.py score        # offline, from cached predictions
+  run end_to_end               $PY end_to_end_eval.py           # from cached detector predictions
+  run check_numbers            $PY ../scripts/check_numbers.py  # every reported number vs its artifact
+  # whole-recipe verifier benchmark: the frozen independent set when it exists, else the dev set only
+  if [ -f benchmark_r4/FROZEN.json ]; then
+    run verifier_benchmark_r4  $PY verifier_benchmark_r4.py run
+  else
+    run verifier_benchmark_r4  $PY verifier_benchmark_r4.py run --dev-only
+  fi
 }
 
 stage_rescore() {

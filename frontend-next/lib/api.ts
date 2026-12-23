@@ -9,6 +9,7 @@ import type {
   Exclusions,
   AllergenGroup,
   RecipeResult,
+  UncertainMap,
 } from '@/types'
 
 const API_BASE =
@@ -89,16 +90,28 @@ export async function apiPredict(patient: PatientData): Promise<PredictionResult
   })
 }
 
+/**
+ * Ingredient entries for the API. A plain string is a food the user typed or confirmed; a food the
+ * user marked "not sure" after detection is sent with its candidates, and the backend then uses the
+ * most restrictive limit of all of them (Revision 4, C4).
+ */
+export function ingredientPayload(names: string[], uncertain: UncertainMap = {}) {
+  return names.map((n) =>
+    uncertain[n] ? { name: n, confirmed: true, source: 'detector', candidates: uncertain[n] } : n,
+  )
+}
+
 export async function apiRecommend(
   patient: PatientData,
   ingredients: string[],
   exclusions: Exclusions = { groups: [], terms: [] },
+  uncertain: UncertainMap = {},
 ): Promise<RecommendResult> {
   return apiFetch<RecommendResult>('/api/recommend', {
     method: 'POST',
     body: JSON.stringify({
       patient: toPayload(patient),
-      ingredients,
+      ingredients: ingredientPayload(ingredients, uncertain),
       allergies: exclusions.groups,
       exclusion_terms: exclusions.terms,
     }),
@@ -112,13 +125,14 @@ export interface RecipeRequestBody {
   cuisine: string
   time_constraint: string
   exclusions?: Exclusions
+  uncertain?: UncertainMap
 }
 
 export async function apiGenerateRecipe(body: RecipeRequestBody): Promise<RecipeResult> {
   // The backend reads `time_limit`, not `time_constraint`
   const backendBody = {
     patient: body.patient,
-    ingredients: body.ingredients,
+    ingredients: ingredientPayload(body.ingredients, body.uncertain),
     equipment: body.equipment,
     cuisine: body.cuisine,
     time_limit: body.time_constraint,

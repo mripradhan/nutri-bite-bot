@@ -1,0 +1,67 @@
+{
+  "n_errors": 1410,
+  "n_cases": 240,
+  "silent_propagation": "0 by construction: the API refuses unconfirmed detector items (tests/test_ingredient_confirmation.py)",
+  "no_mechanism_pct": {
+    "over_meal_budget": 46.31,
+    "true_over_ceiling": 4.04,
+    "avoid_shown_usable": 0.0,
+    "exclusion_leak": 0.5
+  },
+  "user_models_pct": {
+    "always_corrects": {
+      "over_meal_budget": 0.0,
+      "true_over_ceiling": 0.0,
+      "avoid_shown_usable": 0.0,
+      "exclusion_leak": 0.0
+    },
+    "p0.8_else_not_sure": {
+      "over_meal_budget": 4.99,
+      "true_over_ceiling": 0.55,
+      "avoid_shown_usable": 0.0,
+      "exclusion_leak": 0.09
+    },
+    "p0.8_else_blind_confirm": {
+      "over_meal_budget": 9.26,
+      "true_over_ceiling": 0.81,
+      "avoid_shown_usable": 0.0,
+      "exclusion_leak": 0.1
+    },
+    "p0.5_else_not_sure": {
+      "over_meal_budget": 12.48,
+      "true_over_ceiling": 1.38,
+      "avoid_shown_usable": 0.0,
+      "exclusion_leak": 0.21
+    },
+    "p0.5_else_blind_confirm": {
+      "over_meal_budget": 23.16,
+      "true_over_ceiling": 2.02,
+      "avoid_shown_usable": 0.0,
+      "exclusion_leak": 0.25
+    },
+    "never_not_sure": {
+      "over_meal_budget": 24.96,
+      "true_over_ceiling": 2.77,
+      "avoid_shown_usable": 0.0,
+      "exclusion_leak": 0.43
+    },
+    "never_blind_confirm": {
+      "over_meal_budget": 46.31,
+      "true_over_ceiling": 4.04,
+      "avoid_shown_usable": 0.0,
+      "exclusion_leak": 0.5
+    }
+  },
+  "fallback_coverage": {
+    "pct_true_food_among_candidates": 31.28,
+    "median_n_candidates": 5.0,
+    "not_sure_when_true_among_candidates_pct": {
+      "over_meal_budget": 0.0,
+      "true_over_ceiling": 0.0,
+      "avoid_shown_usable": 0.0,
+      "exclusion_leak": 0.0
+    },
+    "not_sure_ceiling_never_above_true_when_covered": true
+  },
+  "caveat": "Substitution errors are simulated as a random same-category food, which is often not a visual look-alike, so the curated look-alike candidates cover only part of them; real detector confusions are measured separately on labelled images. User behaviour is modelled, not observed (no user study)."
+}

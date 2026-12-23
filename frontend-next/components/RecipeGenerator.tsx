@@ -21,7 +21,7 @@ function friendlyError(err: unknown): string {
 }
 
 export default function RecipeGenerator() {
-  const { patientData, selectedIngredients, recipeOutput, setRecipeOutput, exclusions } = useApp()
+  const { patientData, selectedIngredients, recipeOutput, setRecipeOutput, exclusions, uncertain } = useApp()
   const [result, setResult] = useState<RecipeResult | null>(null)
   const [equipment, setEquipment] = useState('Standard kitchen (stovetop, oven)')
   const [cuisine, setCuisine] = useState('Any')
@@ -44,6 +44,7 @@ export default function RecipeGenerator() {
       const res = await apiGenerateRecipe({
         patient: toPayload(patientData),
         ingredients: selectedIngredients,
+        uncertain,
         equipment,
         cuisine,
         time_constraint: timeConstraint,

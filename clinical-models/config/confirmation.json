@@ -1,0 +1,140 @@
+{
+  "_about": "Revision 4, C4: ingredient-confirmation settings (ingredient_confirmation.py). tau_low / tau_high from detector_eval.py: chosen on the detector's own test split (rf_test, in-distribution) because on the independent Bangladesh images no confidence reaches useful precision; every value here is a design choice.",
+  "tau_low": 0.45,
+  "tau_high": 0.8,
+  "top_k": 3,
+  "profile_divergence_threshold": 0.5,
+  "_profile_divergence": "two foods 'differ a lot' if, for at least one of sodium, potassium, phosphorus, protein, carbohydrate per 100 g, |a-b| / max(a,b) >= this threshold (and max(a,b) is not negligible: sodium/potassium/phosphorus >= 20 mg, protein/carbs >= 2 g)",
+  "confusable_groups": {
+    "_source": "curated look-alike groups (same appearance raw or cooked); to be extended with the confusion pairs observed in the detector evaluation. Only members that are IFCT names are used.",
+    "split_dals": [
+      "Bengal gram dal (Chana dal)",
+      "Black gram dal (Urad dal)",
+      "Green gram dal (Moong dal)",
+      "Lentil (Masoor dal)",
+      "Red gram dal (Toor dal)"
+    ],
+    "whole_pulses": [
+      "Bengal gram, whole (Kabuli chana)",
+      "Black gram, whole",
+      "Green gram, whole",
+      "Peas, dry (Matar)",
+      "Rajmah (Kidney beans)",
+      "Soybean"
+    ],
+    "tubers": [
+      "Potato (Aloo)",
+      "Sweet potato (Shakarkand)",
+      "Yam (Suran)",
+      "Colocasia (Arbi)",
+      "Tapioca (Cassava)"
+    ],
+    "flours_and_millets": [
+      "Wheat flour, atta",
+      "Ragi (Finger millet)",
+      "Jowar (Sorghum)",
+      "Bajra (Pearl millet)",
+      "Maize, dry",
+      "Barley"
+    ],
+    "rice": [
+      "Rice, milled (white)",
+      "Rice, brown"
+    ],
+    "leafy_greens": [
+      "Spinach (Palak)",
+      "Amaranth leaves, green",
+      "Fenugreek leaves (Methi)",
+      "Mustard leaves (Sarson)",
+      "Colocasia leaves (Arbi leaves)",
+      "Drumstick leaves (Moringa)",
+      "Agathi leaves",
+      "Lettuce",
+      "Cauliflower leaves"
+    ],
+    "gourds": [
+      "Bottle gourd (Lauki)",
+      "Ridge gourd (Tori)",
+      "Ash gourd (Petha)",
+      "Cucumber",
+      "Bitter gourd (Karela)"
+    ],
+    "white_dairy": [
+      "Paneer (Cottage cheese)",
+      "Khoya (Mawa)",
+      "Curd (Dahi/Yogurt)"
+    ],
+    "milk": [
+      "Milk, cow (whole)",
+      "Milk, buffalo"
+    ],
+    "banana_plantain": [
+      "Banana, ripe",
+      "Plantain, green (Raw banana)"
+    ],
+    "green_pods_and_chillies": [
+      "Green chillies (Hari mirch)",
+      "Capsicum, green (Bell pepper)",
+      "Ladies finger (Bhindi/Okra)",
+      "Cluster beans (Gawar)",
+      "Drumstick (Moringa pod)"
+    ],
+    "red_roots": [
+      "Beetroot (Chukandar)",
+      "Carrot (Gajar)",
+      "Radish (Mooli)"
+    ],
+    "chicken": [
+      "Chicken, breast",
+      "Chicken, leg"
+    ],
+    "coconut": [
+      "Coconut, fresh (Nariyal)",
+      "Coconut, dry (Copra)"
+    ],
+    "nuts": [
+      "Almonds (Badam)",
+      "Cashewnut (Kaju)",
+      "Groundnut (Moongphali/Peanut)",
+      "Walnuts (Akhrot)"
+    ],
+    "fish": [
+      "Sardine (Mathi)",
+      "Pomfret (White)",
+      "Rohu fish"
+    ]
+  },
+  "observed_confusions": [
+    [
+      "Onion (Pyaz)",
+      "Tomato, ripe",
+      16
+    ],
+    [
+      "Bottle gourd (Lauki)",
+      "Cabbage",
+      4
+    ],
+    [
+      "Bitter gourd (Karela)",
+      "Coriander leaves (Dhania)",
+      4
+    ],
+    [
+      "Cabbage",
+      "Cucumber",
+      4
+    ],
+    [
+      "Cabbage",
+      "Plantain, green (Raw banana)",
+      3
+    ],
+    [
+      "Brinjal (Eggplant)",
+      "Cucumber",
+      3
+    ]
+  ],
+  "_observed_confusions": "IFCT pairs confused >= 3 times by the detector on bd_valid + rf_test (detector_eval.py, bd_test held out): [a, b, count]"
+}

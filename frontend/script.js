@@ -526,9 +526,20 @@ function addIngredient(name) {
     document.getElementById("autocomplete-dropdown").style.display = "none";
 }
 
+// Revision 4 (C4): detected foods the user marked "not sure": name -> candidate foods. Sent to the
+// API with their candidates; the backend applies the most restrictive limit among them.
+const uncertainCandidates = {};
+
+function ingredientPayload() {
+    return selectedIngredients.map(n => uncertainCandidates[n]
+        ? { name: n, confirmed: true, source: "detector", candidates: uncertainCandidates[n] }
+        : n);
+}
+
 function removeIngredient(name) {
     const idx = selectedIngredients.indexOf(name);
     if (idx >= 0) selectedIngredients.splice(idx, 1);
+    delete uncertainCandidates[name];
     renderSelectedIngredients();
     updateRecommendButton();
 }
@@ -596,7 +607,7 @@ async function runRecommendation() {
         const res = await fetchWithWakeup(`${API_BASE}/api/recommend`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ patient, ingredients: selectedIngredients }),
+            body: JSON.stringify({ patient, ingredients: ingredientPayload() }),
         });
 
         if (!res.ok) {
@@ -703,7 +714,39 @@ function renderRecCards(recommendations) {
 //  PHASE 3: FRIDGE SCANNER & RECIPE GENERATOR
 // ══════════════════════════════════════════════════════════════════
 
-let detectedMapppedIngredients = [];
+let detectedMapppedIngredients = [];   // triaged items from /api/detect
+const detectionAnswers = {};           // detected_class -> {kind: confirm|choose|not_sure|remove, name?}
+
+function escapeHtml(t) {
+    return String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function renderDetectionItems() {
+    const box = document.getElementById("detected-badges");
+    const items = detectedMapppedIngredients.filter(it => it.status !== "dropped");
+    const dropped = detectedMapppedIngredients.filter(it => it.status === "dropped");
+    box.innerHTML = items.map((it, i) => {
+        const a = detectionAnswers[it.detected_class];
+        const cands = [...new Set([it.ingredient, ...(it.alternatives || [])].filter(Boolean))];
+        const btn = (label, ans, on) => `<button type="button" class="detection-badge${on ? " selected" : ""}"
+            data-i="${i}" data-ans='${escapeHtml(JSON.stringify(ans))}'>${escapeHtml(label)}${on ? " &#10003;" : ""}</button>`;
+        const opts = [];
+        if (it.status !== "unsupported") opts.push(btn(`Yes, ${it.ingredient}`, { kind: "confirm" }, a && a.kind === "confirm"));
+        cands.filter(c => c !== it.ingredient).forEach(c =>
+            opts.push(btn(c, { kind: "choose", name: c }, a && a.kind === "choose" && a.name === c)));
+        if (cands.length > 1) opts.push(btn("Not sure", { kind: "not_sure" }, a && a.kind === "not_sure"));
+        opts.push(btn("Not present", { kind: "remove" }, a && a.kind === "remove"));
+        const why = it.message || (it.reason ? `Please confirm: ${it.reason}` : "");
+        return `<div class="detection-item"><strong>${escapeHtml(it.ingredient || it.detected_class)}</strong>
+            <small>${Math.round(it.confidence * 100)}% confidence${why ? " &middot; " + escapeHtml(why) : ""}</small>
+            <div>${opts.join(" ")}</div></div>`;
+    }).join("") + (dropped.length ? `<p class="detection-dropped">Not recognised with enough confidence:
+        ${dropped.map(d => escapeHtml(d.detected_class)).join(", ")}. Add them by name if present.</p>` : "");
+    box.querySelectorAll("button[data-ans]").forEach(b => b.addEventListener("click", () => {
+        detectionAnswers[items[+b.dataset.i].detected_class] = JSON.parse(b.dataset.ans);
+        renderDetectionItems();
+    }));
+}
 
 document.addEventListener("DOMContentLoaded", () => {
     initFridgeScanner();
@@ -742,7 +785,22 @@ function initFridgeScanner() {
     });
 
     document.getElementById("btn-auto-add").addEventListener("click", () => {
-        detectedMapppedIngredients.forEach(ing => addIngredient(ing));
+        const items = detectedMapppedIngredients.filter(it => it.status !== "dropped");
+        const unanswered = items.filter(it => !detectionAnswers[it.detected_class]);
+        if (unanswered.length) {
+            showError(`Confirm, change, mark 'not sure' or remove every detected item first (${unanswered.length} left).`);
+            return;
+        }
+        items.forEach(it => {
+            const a = detectionAnswers[it.detected_class];
+            const cands = [...new Set([it.ingredient, ...(it.alternatives || [])].filter(Boolean))];
+            if (a.kind === "confirm" && it.ingredient) addIngredient(it.ingredient);
+            else if (a.kind === "choose") addIngredient(a.name);
+            else if (a.kind === "not_sure" && cands.length) {
+                addIngredient(cands[0]);
+                if (cands.length > 1) uncertainCandidates[cands[0]] = cands;
+            }
+        });
         showError("Ingredients added! Scroll down to Portion Analysis, wait for it to run, then click 'Get Portion Recommendations' before generating a recipe.", true);
 
         // Scroll to portion analysis
@@ -799,18 +857,16 @@ async function handleFridgeImage(file) {
 
         const data = await res.json();
 
-        if (data.mapped_ifct.length === 0) {
-            badgesContainer.innerHTML = `<span class="detection-badge" style="color:var(--risk-high)">No matching ingredients found.</span>`;
-            detectedMapppedIngredients = [];
+        detectedMapppedIngredients = data.items || [];
+        for (const k of Object.keys(detectionAnswers)) delete detectionAnswers[k];
+        detectedMapppedIngredients.forEach(it => {
+            if (it.status === "prefilled") detectionAnswers[it.detected_class] = { kind: "confirm" };
+        });
+        if (detectedMapppedIngredients.length === 0) {
+            badgesContainer.innerHTML = `<span class="detection-badge" style="color:var(--risk-high)">No ingredients detected.</span>`;
             return;
         }
-
-        detectedMapppedIngredients = data.mapped_ifct;
-        badgesContainer.innerHTML = data.mapped_ifct.map(ing => `
-            <span class="detection-badge">
-                ${ing} <span class="match-icon">&#10003;</span>
-            </span>
-        `).join("");
+        renderDetectionItems();
 
     } catch (err) {
         showError(err.message);
@@ -882,7 +938,7 @@ async function generateClinicalRecipe() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 patient,
-                ingredients: selectedIngredients,
+                ingredients: ingredientPayload(),
                 equipment,
                 cuisine,
                 time_limit

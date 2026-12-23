@@ -1,0 +1,57 @@
+{
+  "_about": "Revision 4, Reviewer 2 comment 2 (C2b): the source of every daily nutrient budget in train_model2.Model2Config.daily_budgets. One entry per base condition and nutrient; combination rows are derived by the rule in 'combination_rule' and checked by tests/test_provenance.py. Status values: guideline-exact (the number is stated in the source), guideline-derived (computed from a per-kg or per-energy recommendation at a stated reference), guideline-superseded (stated in a source that has since been replaced by a different value), practice-convention (common clinical practice; the cited guideline gives no number), design-choice (chosen by the authors; no source gives the number). 'verify' marks a citation detail (section/page) still to be checked against the document before submission. Draft for clinician sign-off; no value has been validated by dietitians.",
+  "reference_adult": {"body_weight_kg": 70, "energy_kcal_per_day": 2000,
+                      "note": "Per-kg and per-energy recommendations are converted at this reference adult; the budgets therefore ignore body weight, energy needs, CKD stage within CKD, dialysis status and serum potassium (stated as a limitation)."},
+  "statuses": ["guideline-exact", "guideline-derived", "guideline-superseded", "practice-convention", "design-choice"],
+  "base": {
+    "healthy": {
+      "sodium_mg": {"value": 2300, "status": "guideline-exact",
+                    "source": "Dietary Guidelines for Americans 2020-2025; NASEM Dietary Reference Intakes for Sodium and Potassium (2019), Chronic Disease Risk Reduction intake",
+                    "statement": "Limit sodium to less than 2,300 mg per day for adults.", "verify": true},
+      "potassium_mg": {"value": 4700, "status": "guideline-superseded",
+                       "source": "IOM Dietary Reference Intakes for Water, Potassium, Sodium, Chloride and Sulfate (2004), Adequate Intake",
+                       "statement": "AI 4.7 g/day (2004). Replaced by NASEM (2019): AI 3,400 mg/day for men and 2,600 mg/day for women. The value is an intake target, used here as a ceiling.",
+                       "verify": true},
+      "protein_g": {"value": 56, "status": "guideline-derived",
+                    "source": "IOM Dietary Reference Intakes for Energy and Macronutrients (2005), RDA",
+                    "statement": "RDA 0.8 g/kg/day; 0.8 x 70 kg = 56 g. An adequacy target, used here as a ceiling.", "verify": true},
+      "carbs_g": {"value": 275, "status": "guideline-exact",
+                  "source": "US FDA Nutrition Facts label Daily Value (21 CFR 101.9, 2016 rule), 2,000 kcal diet",
+                  "statement": "Daily Value for total carbohydrate 275 g (55% of 2,000 kcal). A labelling reference, not an intake limit.", "verify": true},
+      "phosphorus_mg": {"value": 1250, "status": "guideline-exact",
+                        "source": "US FDA Nutrition Facts label Daily Value (21 CFR 101.9, 2016 rule)",
+                        "statement": "Daily Value for phosphorus 1,250 mg. (The adult RDA is 700 mg/day; the code comment 'RDA for adults' is wrong.)", "verify": true}
+    },
+    "htn": {
+      "sodium_mg": {"value": 1500, "status": "guideline-exact",
+                    "source": "2017 ACC/AHA Guideline for the Prevention, Detection, Evaluation and Management of High Blood Pressure in Adults, nonpharmacological interventions",
+                    "statement": "Optimal goal <1,500 mg/day sodium; aim for at least a 1,000 mg/day reduction in most adults.", "verify": true}
+    },
+    "dm": {
+      "carbs_g": {"value": 180, "status": "design-choice",
+                  "source": "ADA Standards of Care in Diabetes (2024), section 5 (Facilitating Positive Health Behaviors)",
+                  "statement": "ADA states there is no ideal percentage of calories from carbohydrate and that intake should be individualised; it gives no daily maximum. 180 g was chosen by the authors.", "verify": true}
+    },
+    "ckd": {
+      "sodium_mg": {"value": 2000, "status": "guideline-exact",
+                    "source": "KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in CKD, recommendation 2.1.1",
+                    "statement": "Sodium intake <2 g/day (<90 mmol/day) in patients with high BP and CKD. (KDOQI 2020 nutrition guideline: <2.3 g/day.)", "verify": true},
+      "potassium_mg": {"value": 2000, "status": "practice-convention",
+                       "source": "KDOQI Clinical Practice Guideline for Nutrition in CKD: 2020 Update, section on potassium",
+                       "statement": "KDOQI 2020 recommends adjusting dietary potassium to keep serum potassium in the normal range and gives no fixed daily amount. 2,000 mg/day is a common clinical convention.", "verify": true},
+      "protein_g": {"value": 42, "status": "guideline-derived",
+                    "source": "KDOQI Clinical Practice Guideline for Nutrition in CKD: 2020 Update, protein recommendations",
+                    "statement": "Metabolically stable CKD 3-5 not on dialysis: 0.55-0.6 g/kg/day (low-protein diet); with diabetes 0.6-0.8 g/kg/day. 0.6 x 70 kg = 42 g. Applied to all CKD stages and to dialysis patients, for whom the guideline recommends more.", "verify": true},
+      "phosphorus_mg": {"value": 800, "status": "guideline-superseded",
+                        "source": "KDOQI Clinical Practice Guidelines for Bone Metabolism and Disease in CKD (2003)",
+                        "statement": "Restrict dietary phosphorus to 800-1,000 mg/day when serum phosphorus or PTH is elevated (lower bound used). KDOQI 2020 instead recommends adjusting intake to maintain normal serum phosphate, without a fixed number.", "verify": true}
+    }
+  },
+  "combination_rule": "Each combination row takes, per nutrient, the most restrictive (minimum) value of its component base rows; a base row inherits 'healthy' for nutrients it does not list. Exceptions are listed in 'combination_exceptions'.",
+  "combination_exceptions": {
+    "ckd_dm.carbs_g": {"value": 150, "status": "design-choice",
+                       "statement": "Lower than the minimum of the component rows (CKD 275 g, T2DM 180 g). Chosen by the authors; no source gives this number. The revision 3 response letter described it as following the most restrictive applicable limit, which is not accurate."},
+    "ckd_htn_dm.carbs_g": {"value": 150, "status": "design-choice",
+                           "statement": "As ckd_dm.carbs_g."}
+  }
+}

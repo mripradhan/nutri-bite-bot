@@ -174,6 +174,7 @@ export default function IngredientSection() {
     recommendResult,
     setRecommendResult,
     exclusions,
+    uncertain,
   } = useApp()
 
   const [query, setQuery] = useState('')
@@ -238,7 +239,7 @@ export default function IngredientSection() {
     setLoading(true)
     setError(null)
     try {
-      const result = await apiRecommend(patientData, selectedIngredients, exclusions)
+      const result = await apiRecommend(patientData, selectedIngredients, exclusions, uncertain)
       setRecommendResult(result)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Recommendation failed')

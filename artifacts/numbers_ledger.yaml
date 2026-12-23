@@ -1,0 +1,1103 @@
+_about: 'Revision 4 (C5) numbers ledger: every number reported in the manuscript, supplement and response letter, with the
+  artifact and script that produce it. Checked by scripts/check_numbers.py (tests/test_numbers_ledger.py). Values are as printed;
+  change a value only together with the documents that print it.'
+documents: [revision4_manuscript_handover.md]
+numbers:
+- id: m1_na_xgb_f1
+  value: '0.420'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, sodium_sensitivity, point, xgboost, f1_macro]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_na_xgb_f1_lo
+  value: '0.413'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, sodium_sensitivity, ci95, xgboost, f1_macro, 0]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_na_xgb_f1_hi
+  value: '0.428'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, sodium_sensitivity, ci95, xgboost, f1_macro, 1]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_na_rules_f1
+  value: '0.371'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, sodium_sensitivity, point, rules, f1_macro]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_na_xgb_balacc
+  value: '0.518'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, sodium_sensitivity, point, xgboost, balanced_accuracy]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_na_xgb_auroc
+  value: '0.758'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, sodium_sensitivity, point, xgboost, auroc_ovr_macro]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_na_ece_cal
+  value: '0.029'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, sodium_sensitivity, calibration, ece_calibrated]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_na_india_f1
+  value: '0.442'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, sodium_sensitivity, india_weighted, point, xgboost, f1_macro]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: hpo_na_xgboost_best
+  value: '0.418'
+  file: artifacts/models/reports/hpo/hpo_summary.json
+  path: [xgboost/sodium_sensitivity, best_mean_macro_f1]
+  decimals: 3
+  script: clinical-models/hpo_search.py
+- id: hpo_na_tabnet_best
+  value: '0.401'
+  file: artifacts/models/reports/hpo/hpo_summary.json
+  path: [tabnet/sodium_sensitivity, best_mean_macro_f1]
+  decimals: 3
+  script: clinical-models/hpo_search.py
+- id: cmp_na_cv_f1_diff
+  value: '0.022'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - &id001 {family: cv, target: sodium_sensitivity, metric: f1_macro}
+  - diff_xgb_minus_tabnet
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_na_cv_f1_lo
+  value: '0.013'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id001
+  - ci95_low
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_na_cv_f1_hi
+  value: '0.031'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id001
+  - ci95_high
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_na_cv_f1_pholm
+  value: '0.005'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id001
+  - p_holm
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_na_test_f1_diff
+  value: '0.032'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - &id002 {family: test, target: sodium_sensitivity, metric: f1_macro}
+  - diff_xgb_minus_tabnet
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_na_test_f1_lo
+  value: '0.026'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id002
+  - ci95_low
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_na_test_f1_hi
+  value: '0.037'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id002
+  - ci95_high
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_na_test_f1_pholm
+  value: '0.007'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id002
+  - p_holm
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: m1_k_xgb_f1
+  value: '0.424'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, potassium_sensitivity, point, xgboost, f1_macro]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_k_xgb_f1_lo
+  value: '0.419'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, potassium_sensitivity, ci95, xgboost, f1_macro, 0]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_k_xgb_f1_hi
+  value: '0.431'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, potassium_sensitivity, ci95, xgboost, f1_macro, 1]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_k_rules_f1
+  value: '0.386'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, potassium_sensitivity, point, rules, f1_macro]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_k_xgb_balacc
+  value: '0.488'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, potassium_sensitivity, point, xgboost, balanced_accuracy]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_k_xgb_auroc
+  value: '0.732'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, potassium_sensitivity, point, xgboost, auroc_ovr_macro]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_k_ece_cal
+  value: '0.010'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, potassium_sensitivity, calibration, ece_calibrated]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_k_india_f1
+  value: '0.428'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, potassium_sensitivity, india_weighted, point, xgboost, f1_macro]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: hpo_k_xgboost_best
+  value: '0.422'
+  file: artifacts/models/reports/hpo/hpo_summary.json
+  path: [xgboost/potassium_sensitivity, best_mean_macro_f1]
+  decimals: 3
+  script: clinical-models/hpo_search.py
+- id: hpo_k_tabnet_best
+  value: '0.416'
+  file: artifacts/models/reports/hpo/hpo_summary.json
+  path: [tabnet/potassium_sensitivity, best_mean_macro_f1]
+  decimals: 3
+  script: clinical-models/hpo_search.py
+- id: cmp_k_cv_f1_diff
+  value: '0.011'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - &id003 {family: cv, target: potassium_sensitivity, metric: f1_macro}
+  - diff_xgb_minus_tabnet
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_k_cv_f1_lo
+  value: '0.003'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id003
+  - ci95_low
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_k_cv_f1_hi
+  value: '0.019'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id003
+  - ci95_high
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_k_cv_f1_pholm
+  value: '0.083'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id003
+  - p_holm
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_k_test_f1_diff
+  value: '0.010'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - &id004 {family: test, target: potassium_sensitivity, metric: f1_macro}
+  - diff_xgb_minus_tabnet
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_k_test_f1_lo
+  value: '0.006'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id004
+  - ci95_low
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_k_test_f1_hi
+  value: '0.014'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id004
+  - ci95_high
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_k_test_f1_pholm
+  value: '0.007'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id004
+  - p_holm
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: m1_prot_xgb_f1
+  value: '0.414'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, protein_restriction, point, xgboost, f1_macro]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_prot_xgb_f1_lo
+  value: '0.409'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, protein_restriction, ci95, xgboost, f1_macro, 0]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_prot_xgb_f1_hi
+  value: '0.420'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, protein_restriction, ci95, xgboost, f1_macro, 1]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_prot_rules_f1
+  value: '0.321'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, protein_restriction, point, rules, f1_macro]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_prot_xgb_balacc
+  value: '0.479'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, protein_restriction, point, xgboost, balanced_accuracy]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_prot_xgb_auroc
+  value: '0.678'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, protein_restriction, point, xgboost, auroc_ovr_macro]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_prot_ece_cal
+  value: '0.022'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, protein_restriction, calibration, ece_calibrated]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_prot_india_f1
+  value: '0.423'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, protein_restriction, india_weighted, point, xgboost, f1_macro]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: hpo_prot_xgboost_best
+  value: '0.419'
+  file: artifacts/models/reports/hpo/hpo_summary.json
+  path: [xgboost/protein_restriction, best_mean_macro_f1]
+  decimals: 3
+  script: clinical-models/hpo_search.py
+- id: hpo_prot_tabnet_best
+  value: '0.408'
+  file: artifacts/models/reports/hpo/hpo_summary.json
+  path: [tabnet/protein_restriction, best_mean_macro_f1]
+  decimals: 3
+  script: clinical-models/hpo_search.py
+- id: cmp_prot_cv_f1_diff
+  value: '0.014'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - &id005 {family: cv, target: protein_restriction, metric: f1_macro}
+  - diff_xgb_minus_tabnet
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_cv_f1_lo
+  value: '-0.000'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id005
+  - ci95_low
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_cv_f1_hi
+  value: '0.028'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id005
+  - ci95_high
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_cv_f1_pholm
+  value: '0.323'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id005
+  - p_holm
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_test_f1_diff
+  value: '0.010'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - &id006 {family: test, target: protein_restriction, metric: f1_macro}
+  - diff_xgb_minus_tabnet
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_test_f1_lo
+  value: '0.006'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id006
+  - ci95_low
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_test_f1_hi
+  value: '0.013'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id006
+  - ci95_high
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_test_f1_pholm
+  value: '0.007'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id006
+  - p_holm
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: m1_carb_xgb_f1
+  value: '0.513'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, carb_sensitivity, point, xgboost, f1_macro]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_carb_xgb_f1_lo
+  value: '0.507'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, carb_sensitivity, ci95, xgboost, f1_macro, 0]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_carb_xgb_f1_hi
+  value: '0.519'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, carb_sensitivity, ci95, xgboost, f1_macro, 1]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_carb_rules_f1
+  value: '0.317'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, carb_sensitivity, point, rules, f1_macro]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_carb_xgb_balacc
+  value: '0.538'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, carb_sensitivity, point, xgboost, balanced_accuracy]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_carb_xgb_auroc
+  value: '0.780'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, carb_sensitivity, point, xgboost, auroc_ovr_macro]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_carb_ece_cal
+  value: '0.022'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, carb_sensitivity, calibration, ece_calibrated]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_carb_india_f1
+  value: '0.507'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, carb_sensitivity, india_weighted, point, xgboost, f1_macro]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: hpo_carb_xgboost_best
+  value: '0.507'
+  file: artifacts/models/reports/hpo/hpo_summary.json
+  path: [xgboost/carb_sensitivity, best_mean_macro_f1]
+  decimals: 3
+  script: clinical-models/hpo_search.py
+- id: hpo_carb_tabnet_best
+  value: '0.503'
+  file: artifacts/models/reports/hpo/hpo_summary.json
+  path: [tabnet/carb_sensitivity, best_mean_macro_f1]
+  decimals: 3
+  script: clinical-models/hpo_search.py
+- id: cmp_carb_cv_f1_diff
+  value: '0.005'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - &id007 {family: cv, target: carb_sensitivity, metric: f1_macro}
+  - diff_xgb_minus_tabnet
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_carb_cv_f1_lo
+  value: '-0.003'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id007
+  - ci95_low
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_carb_cv_f1_hi
+  value: '0.013'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id007
+  - ci95_high
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_carb_cv_f1_pholm
+  value: '0.757'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id007
+  - p_holm
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_carb_test_f1_diff
+  value: '0.005'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - &id008 {family: test, target: carb_sensitivity, metric: f1_macro}
+  - diff_xgb_minus_tabnet
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_carb_test_f1_lo
+  value: '0.001'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id008
+  - ci95_low
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_carb_test_f1_hi
+  value: '0.009'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id008
+  - ci95_high
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_carb_test_f1_pholm
+  value: '0.150'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path:
+  - rows
+  - *id008
+  - p_holm
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: t9_xgboost_within25
+  value: '79.3'
+  file: artifacts/models/reports/evaluation/ceiling_sensitivity_summary.json
+  path: [part_b, scenarios, xgboost, nutrient_bound_pairs, pct_within_25pct]
+  decimals: 1
+  script: clinical-models/ceiling_sensitivity.py
+- id: t9_xgboost_permissive
+  value: '20.1'
+  file: artifacts/models/reports/evaluation/ceiling_sensitivity_summary.json
+  path: [part_b, scenarios, xgboost, nutrient_bound_pairs, pct_over_permissive_gt_25pct]
+  decimals: 1
+  script: clinical-models/ceiling_sensitivity.py
+- id: t9_xgboost_same_label
+  value: '89.9'
+  file: artifacts/models/reports/evaluation/ceiling_sensitivity_summary.json
+  path: [part_b, scenarios, xgboost, nutrient_bound_pairs, pct_same_portion_label]
+  decimals: 1
+  script: clinical-models/ceiling_sensitivity.py
+- id: t9_rules_within25
+  value: '50.8'
+  file: artifacts/models/reports/evaluation/ceiling_sensitivity_summary.json
+  path: [part_b, scenarios, rules, nutrient_bound_pairs, pct_within_25pct]
+  decimals: 1
+  script: clinical-models/ceiling_sensitivity.py
+- id: t9_rules_permissive
+  value: '8.5'
+  file: artifacts/models/reports/evaluation/ceiling_sensitivity_summary.json
+  path: [part_b, scenarios, rules, nutrient_bound_pairs, pct_over_permissive_gt_25pct]
+  decimals: 1
+  script: clinical-models/ceiling_sensitivity.py
+- id: t9_rules_same_label
+  value: '77.2'
+  file: artifacts/models/reports/evaluation/ceiling_sensitivity_summary.json
+  path: [part_b, scenarios, rules, nutrient_bound_pairs, pct_same_portion_label]
+  decimals: 1
+  script: clinical-models/ceiling_sensitivity.py
+- id: t9_constant_within25
+  value: '44.1'
+  file: artifacts/models/reports/evaluation/ceiling_sensitivity_summary.json
+  path: [part_b, scenarios, constant, nutrient_bound_pairs, pct_within_25pct]
+  decimals: 1
+  script: clinical-models/ceiling_sensitivity.py
+- id: t9_constant_permissive
+  value: '13.1'
+  file: artifacts/models/reports/evaluation/ceiling_sensitivity_summary.json
+  path: [part_b, scenarios, constant, nutrient_bound_pairs, pct_over_permissive_gt_25pct]
+  decimals: 1
+  script: clinical-models/ceiling_sensitivity.py
+- id: t9_constant_same_label
+  value: '74.0'
+  file: artifacts/models/reports/evaluation/ceiling_sensitivity_summary.json
+  path: [part_b, scenarios, constant, nutrient_bound_pairs, pct_same_portion_label]
+  decimals: 1
+  script: clinical-models/ceiling_sensitivity.py
+- id: mono_xgb_max_pct_violating
+  value: '0.0'
+  file: artifacts/models/reports/monotonicity/deployed_xgboost.json
+  path: [results, '*', '*', calibrated, pct_patients_with_violation]
+  decimals: 1
+  agg: max
+  script: clinical-models/monotonicity_check.py
+- id: sig_within25_min
+  value: '77.3'
+  file: artifacts/models/reports/parameter_sensitivity/summary.json
+  path: [part1_sigmoid, rows, '*', xgboost_pct_within25_of_oracle]
+  decimals: 1
+  agg: min
+  script: clinical-models/parameter_sensitivity.py
+- id: sig_adv_rules_min
+  value: '27.0'
+  file: artifacts/models/reports/parameter_sensitivity/summary.json
+  path: [part1_sigmoid, rows, '*', xgboost_minus_rules_within25]
+  decimals: 1
+  agg: min
+  script: clinical-models/parameter_sensitivity.py
+- id: sig_within25_max
+  value: '80.7'
+  file: artifacts/models/reports/parameter_sensitivity/summary.json
+  path: [part1_sigmoid, rows, '*', xgboost_pct_within25_of_oracle]
+  decimals: 1
+  agg: max
+  script: clinical-models/parameter_sensitivity.py
+- id: sig_adv_rules_max
+  value: '29.0'
+  file: artifacts/models/reports/parameter_sensitivity/summary.json
+  path: [part1_sigmoid, rows, '*', xgboost_minus_rules_within25]
+  decimals: 1
+  agg: max
+  script: clinical-models/parameter_sensitivity.py
+- id: ep_n_errors
+  value: '1410'
+  file: artifacts/models/reports/error_propagation/summary.json
+  path: [part_a_simulated_recognition_errors, substitution, n_errors_simulated]
+  decimals: 0
+  script: clinical-models/error_propagation_eval.py
+- id: ep_over_meal_budget
+  value: '46.3'
+  file: artifacts/models/reports/error_propagation/summary.json
+  path: [part_a_simulated_recognition_errors, substitution, downstream_template, pct_recipe_eaten_over_meal_budget]
+  decimals: 1
+  script: clinical-models/error_propagation_eval.py
+- id: ep_true_over_ceiling
+  value: '4.0'
+  file: artifacts/models/reports/error_propagation/summary.json
+  path: [part_a_simulated_recognition_errors, substitution, downstream_template, pct_true_food_eaten_over_its_ceiling]
+  decimals: 1
+  script: clinical-models/error_propagation_eval.py
+- id: ep_within25
+  value: '58.8'
+  file: artifacts/models/reports/error_propagation/summary.json
+  path: [part_a_simulated_recognition_errors, substitution, shown_ceiling_vs_true__pairs_both_nonzero, pct_within_25pct]
+  decimals: 1
+  script: clinical-models/error_propagation_eval.py
+- id: ep_exclusion_leaks
+  value: '7'
+  file: artifacts/models/reports/error_propagation/summary.json
+  path: [part_a_simulated_recognition_errors, substitution, n_exclusion_leaks]
+  decimals: 0
+  script: clinical-models/error_propagation_eval.py
+- id: rb_worst_over_n
+  value: '240'
+  file: artifacts/models/reports/recipe_total_budget_eval/summary.json
+  path: [before, worst_case_any_nutrient_over_meal_budget, n]
+  decimals: 0
+  script: clinical-models/recipe_total_budget_eval.py
+- id: rb_delivered_over_any
+  value: '0'
+  file: artifacts/models/reports/recipe_total_budget_eval/summary.json
+  path: [after, delivered_over_meal_budget_independent_recount, '*']
+  decimals: 0
+  agg: sum
+  script: clinical-models/recipe_total_budget_eval.py
+- id: adq_as_given_ub_kcal
+  value: '251'
+  file: artifacts/models/reports/recipe_adequacy_eval/summary.json
+  path: [as_given, upper_bound, median_kcal]
+  decimals: 0
+  script: clinical-models/recipe_adequacy_eval.py
+- id: adq_as_given_ub_protein
+  value: '12.2'
+  file: artifacts/models/reports/recipe_adequacy_eval/summary.json
+  path: [as_given, upper_bound, median_protein_g]
+  decimals: 1
+  script: clinical-models/recipe_adequacy_eval.py
+- id: adq_as_given_ub_energy25_oil
+  value: '31.7'
+  file: artifacts/models/reports/recipe_adequacy_eval/summary.json
+  path: [as_given, upper_bound, energy_ge25pct_with_10g_oil, pct]
+  decimals: 1
+  script: clinical-models/recipe_adequacy_eval.py
+- id: adq_as_given_ub_protein_ok
+  value: '35.0'
+  file: artifacts/models/reports/recipe_adequacy_eval/summary.json
+  path: [as_given, upper_bound, protein_ge_minimum, pct]
+  decimals: 1
+  script: clinical-models/recipe_adequacy_eval.py
+- id: adq_as_given_scale_median
+  value: '0.32'
+  file: artifacts/models/reports/recipe_adequacy_eval/summary.json
+  path: [as_given, scale_factor, median]
+  decimals: 2
+  script: clinical-models/recipe_adequacy_eval.py
+- id: adq_as_given_bind_potassium
+  value: '148'
+  file: artifacts/models/reports/recipe_adequacy_eval/summary.json
+  path: [as_given, binding_nutrient, potassium_mg]
+  decimals: 0
+  script: clinical-models/recipe_adequacy_eval.py
+- id: adq_all_strata_ub_kcal
+  value: '250'
+  file: artifacts/models/reports/recipe_adequacy_eval/summary.json
+  path: [all_strata, upper_bound, median_kcal]
+  decimals: 0
+  script: clinical-models/recipe_adequacy_eval.py
+- id: adq_all_strata_ub_protein
+  value: '11.7'
+  file: artifacts/models/reports/recipe_adequacy_eval/summary.json
+  path: [all_strata, upper_bound, median_protein_g]
+  decimals: 1
+  script: clinical-models/recipe_adequacy_eval.py
+- id: adq_all_strata_ub_energy25_oil
+  value: '24.2'
+  file: artifacts/models/reports/recipe_adequacy_eval/summary.json
+  path: [all_strata, upper_bound, energy_ge25pct_with_10g_oil, pct]
+  decimals: 1
+  script: clinical-models/recipe_adequacy_eval.py
+- id: adq_all_strata_ub_protein_ok
+  value: '30.4'
+  file: artifacts/models/reports/recipe_adequacy_eval/summary.json
+  path: [all_strata, upper_bound, protein_ge_minimum, pct]
+  decimals: 1
+  script: clinical-models/recipe_adequacy_eval.py
+- id: adq_all_strata_scale_median
+  value: '0.33'
+  file: artifacts/models/reports/recipe_adequacy_eval/summary.json
+  path: [all_strata, scale_factor, median]
+  decimals: 2
+  script: clinical-models/recipe_adequacy_eval.py
+- id: adq_all_strata_bind_potassium
+  value: '1212'
+  file: artifacts/models/reports/recipe_adequacy_eval/summary.json
+  path: [all_strata, binding_nutrient, potassium_mg]
+  decimals: 0
+  script: clinical-models/recipe_adequacy_eval.py
+- id: adq_htn0dm0ckd1_ub_energy25_oil
+  value: '6.7'
+  file: artifacts/models/reports/recipe_adequacy_eval/summary.json
+  path: [all_strata_by_stratum, htn0dm0ckd1, upper_bound, energy_ge25pct_with_10g_oil, pct]
+  decimals: 1
+  script: clinical-models/recipe_adequacy_eval.py
+- id: adq_htn1dm1ckd1_ub_energy25_oil
+  value: '5.8'
+  file: artifacts/models/reports/recipe_adequacy_eval/summary.json
+  path: [all_strata_by_stratum, htn1dm1ckd1, upper_bound, energy_ge25pct_with_10g_oil, pct]
+  decimals: 1
+  script: clinical-models/recipe_adequacy_eval.py
+- id: conf_always_corrects_over_budget
+  value: '0.00'
+  file: artifacts/models/reports/confirmation_error_eval/summary.json
+  path: [user_models_pct, always_corrects, over_meal_budget]
+  decimals: 2
+  script: clinical-models/confirmation_error_eval.py
+- id: conf_p08_else_not_sure_over_budget
+  value: '4.99'
+  file: artifacts/models/reports/confirmation_error_eval/summary.json
+  path: [user_models_pct, p0.8_else_not_sure, over_meal_budget]
+  decimals: 2
+  script: clinical-models/confirmation_error_eval.py
+- id: conf_p08_else_blind_confirm_over_budget
+  value: '9.26'
+  file: artifacts/models/reports/confirmation_error_eval/summary.json
+  path: [user_models_pct, p0.8_else_blind_confirm, over_meal_budget]
+  decimals: 2
+  script: clinical-models/confirmation_error_eval.py
+- id: conf_p05_else_not_sure_over_budget
+  value: '12.48'
+  file: artifacts/models/reports/confirmation_error_eval/summary.json
+  path: [user_models_pct, p0.5_else_not_sure, over_meal_budget]
+  decimals: 2
+  script: clinical-models/confirmation_error_eval.py
+- id: conf_p05_else_blind_confirm_over_budget
+  value: '23.16'
+  file: artifacts/models/reports/confirmation_error_eval/summary.json
+  path: [user_models_pct, p0.5_else_blind_confirm, over_meal_budget]
+  decimals: 2
+  script: clinical-models/confirmation_error_eval.py
+- id: conf_never_not_sure_over_budget
+  value: '24.96'
+  file: artifacts/models/reports/confirmation_error_eval/summary.json
+  path: [user_models_pct, never_not_sure, over_meal_budget]
+  decimals: 2
+  script: clinical-models/confirmation_error_eval.py
+- id: conf_never_blind_confirm_over_budget
+  value: '46.31'
+  file: artifacts/models/reports/confirmation_error_eval/summary.json
+  path: [user_models_pct, never_blind_confirm, over_meal_budget]
+  decimals: 2
+  script: clinical-models/confirmation_error_eval.py
+- id: conf_true_in_candidates
+  value: '31.3'
+  file: artifacts/models/reports/confirmation_error_eval/summary.json
+  path: [fallback_coverage, pct_true_food_among_candidates]
+  decimals: 1
+  script: clinical-models/confirmation_error_eval.py
+- id: vb_dev_n
+  value: '102'
+  file: artifacts/models/reports/verifier_benchmark_r4/summary.json
+  path: [development_set, overall, n]
+  decimals: 0
+  script: clinical-models/verifier_benchmark_r4.py
+- id: vb_dev_sensitivity
+  value: '1.000'
+  file: artifacts/models/reports/verifier_benchmark_r4/summary.json
+  path: [development_set, overall, sensitivity, rate]
+  decimals: 3
+  script: clinical-models/verifier_benchmark_r4.py
+- id: vb_dev_specificity
+  value: '1.000'
+  file: artifacts/models/reports/verifier_benchmark_r4/summary.json
+  path: [development_set, overall, specificity, rate]
+  decimals: 3
+  script: clinical-models/verifier_benchmark_r4.py
+- id: det_rf_test_prec_at_tau_high
+  value: '0.953'
+  file: artifacts/models/reports/detector_eval/summary.json
+  path: [rf_test, box_precision_at_tau_high]
+  decimals: 3
+  script: clinical-models/detector_eval.py
+- id: det_rf_test_img_precision_04
+  value: '0.954'
+  file: artifacts/models/reports/detector_eval/summary.json
+  path: [rf_test, image_level, tau_0.4, precision]
+  decimals: 3
+  script: clinical-models/detector_eval.py
+- id: det_rf_test_img_recall_04
+  value: '0.952'
+  file: artifacts/models/reports/detector_eval/summary.json
+  path: [rf_test, image_level, tau_0.4, recall_on_detectable]
+  decimals: 3
+  script: clinical-models/detector_eval.py
+- id: det_rf_test_coverage
+  value: '1.000'
+  file: artifacts/models/reports/detector_eval/summary.json
+  path: [rf_test, image_level, tau_0.4, coverage]
+  decimals: 3
+  script: clinical-models/detector_eval.py
+- id: det_rf_test_boxes_correct
+  value: '920'
+  file: artifacts/models/reports/detector_eval/summary.json
+  path: [rf_test, box_outcomes, correct]
+  decimals: 0
+  script: clinical-models/detector_eval.py
+- id: det_bd_test_prec_at_tau_high
+  value: '0.000'
+  file: artifacts/models/reports/detector_eval/summary.json
+  path: [bd_test, box_precision_at_tau_high]
+  decimals: 3
+  script: clinical-models/detector_eval.py
+- id: det_bd_test_img_precision_04
+  value: '0.123'
+  file: artifacts/models/reports/detector_eval/summary.json
+  path: [bd_test, image_level, tau_0.4, precision]
+  decimals: 3
+  script: clinical-models/detector_eval.py
+- id: det_bd_test_img_recall_04
+  value: '0.006'
+  file: artifacts/models/reports/detector_eval/summary.json
+  path: [bd_test, image_level, tau_0.4, recall_on_detectable]
+  decimals: 3
+  script: clinical-models/detector_eval.py
+- id: det_bd_test_coverage
+  value: '0.841'
+  file: artifacts/models/reports/detector_eval/summary.json
+  path: [bd_test, image_level, tau_0.4, coverage]
+  decimals: 3
+  script: clinical-models/detector_eval.py
+- id: det_bd_test_boxes_correct
+  value: '21'
+  file: artifacts/models/reports/detector_eval/summary.json
+  path: [bd_test, box_outcomes, correct]
+  decimals: 0
+  script: clinical-models/detector_eval.py
+- id: det_tau_low
+  value: '0.45'
+  file: artifacts/models/reports/detector_eval/summary.json
+  path: [thresholds_chosen_on_rf_test, tau_low]
+  decimals: 2
+  script: clinical-models/detector_eval.py
+- id: det_tau_high
+  value: '0.80'
+  file: artifacts/models/reports/detector_eval/summary.json
+  path: [thresholds_chosen_on_rf_test, tau_high]
+  decimals: 2
+  script: clinical-models/detector_eval.py
+- id: e2e_rf_test_no_mechanism_delivered
+  value: '100.0'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [rf_test, no_mechanism, delivered, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_rf_test_no_mechanism_over_meal_budget_truth
+  value: '2.4'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [rf_test, no_mechanism, delivered_over_meal_budget_truth, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_rf_test_no_mechanism_with_absent_food
+  value: '14.6'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [rf_test, no_mechanism, delivered_with_absent_food, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_rf_test_always_corrects_delivered
+  value: '99.2'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [rf_test, always_corrects, delivered, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_rf_test_always_corrects_over_meal_budget_truth
+  value: '0.0'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [rf_test, always_corrects, delivered_over_meal_budget_truth, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_rf_test_always_corrects_with_absent_food
+  value: '0.0'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [rf_test, always_corrects, delivered_with_absent_food, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_rf_test_p08_not_sure_delivered
+  value: '100.0'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [rf_test, p0.8_not_sure, delivered, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_rf_test_p08_not_sure_over_meal_budget_truth
+  value: '0.0'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [rf_test, p0.8_not_sure, delivered_over_meal_budget_truth, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_rf_test_p08_not_sure_with_absent_food
+  value: '2.4'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [rf_test, p0.8_not_sure, delivered_with_absent_food, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_rf_test_p05_blind_delivered
+  value: '100.0'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [rf_test, p0.5_blind, delivered, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_rf_test_p05_blind_over_meal_budget_truth
+  value: '0.8'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [rf_test, p0.5_blind, delivered_over_meal_budget_truth, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_rf_test_p05_blind_with_absent_food
+  value: '5.7'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [rf_test, p0.5_blind, delivered_with_absent_food, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_rf_test_never_not_sure_delivered
+  value: '100.0'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [rf_test, never_not_sure, delivered, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_rf_test_never_not_sure_over_meal_budget_truth
+  value: '0.0'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [rf_test, never_not_sure, delivered_over_meal_budget_truth, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_rf_test_never_not_sure_with_absent_food
+  value: '8.1'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [rf_test, never_not_sure, delivered_with_absent_food, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_rf_test_never_blind_delivered
+  value: '100.0'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [rf_test, never_blind, delivered, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_rf_test_never_blind_over_meal_budget_truth
+  value: '2.4'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [rf_test, never_blind, delivered_over_meal_budget_truth, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_rf_test_never_blind_with_absent_food
+  value: '8.1'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [rf_test, never_blind, delivered_with_absent_food, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_bd_test_no_mechanism_delivered
+  value: '16.5'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [bd_test, no_mechanism, delivered, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_bd_test_no_mechanism_over_meal_budget_truth
+  value: '3.4'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [bd_test, no_mechanism, delivered_over_meal_budget_truth, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_bd_test_no_mechanism_with_absent_food
+  value: '82.8'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [bd_test, no_mechanism, delivered_with_absent_food, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_bd_test_always_corrects_delivered
+  value: '19.9'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [bd_test, always_corrects, delivered, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_bd_test_always_corrects_over_meal_budget_truth
+  value: '0.0'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [bd_test, always_corrects, delivered_over_meal_budget_truth, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_bd_test_always_corrects_with_absent_food
+  value: '0.0'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [bd_test, always_corrects, delivered_with_absent_food, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_bd_test_p08_not_sure_delivered
+  value: '17.6'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [bd_test, p0.8_not_sure, delivered, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_bd_test_p08_not_sure_over_meal_budget_truth
+  value: '0.0'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [bd_test, p0.8_not_sure, delivered_over_meal_budget_truth, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_bd_test_p08_not_sure_with_absent_food
+  value: '12.9'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [bd_test, p0.8_not_sure, delivered_with_absent_food, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_bd_test_p05_blind_delivered
+  value: '16.2'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [bd_test, p0.5_blind, delivered, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_bd_test_p05_blind_over_meal_budget_truth
+  value: '1.8'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [bd_test, p0.5_blind, delivered_over_meal_budget_truth, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_bd_test_p05_blind_with_absent_food
+  value: '29.8'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [bd_test, p0.5_blind, delivered_with_absent_food, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_bd_test_never_not_sure_delivered
+  value: '13.4'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [bd_test, never_not_sure, delivered, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_bd_test_never_not_sure_over_meal_budget_truth
+  value: '0.0'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [bd_test, never_not_sure, delivered_over_meal_budget_truth, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_bd_test_never_not_sure_with_absent_food
+  value: '72.3'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [bd_test, never_not_sure, delivered_with_absent_food, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_bd_test_never_blind_delivered
+  value: '13.4'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [bd_test, never_blind, delivered, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_bd_test_never_blind_over_meal_budget_truth
+  value: '4.3'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [bd_test, never_blind, delivered_over_meal_budget_truth, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py
+- id: e2e_bd_test_never_blind_with_absent_food
+  value: '72.3'
+  file: artifacts/models/reports/end_to_end_eval/summary.json
+  path: [bd_test, never_blind, delivered_with_absent_food, pct]
+  decimals: 1
+  script: clinical-models/end_to_end_eval.py

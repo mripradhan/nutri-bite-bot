@@ -1,7 +1,7 @@
 'use client'
 
 import React, { createContext, useContext, useState, useCallback } from 'react'
-import type { PatientData, PredictionResult, RecommendResult, Exclusions } from '@/types'
+import type { PatientData, PredictionResult, RecommendResult, Exclusions, UncertainMap } from '@/types'
 
 // ─── Default patient (healthy preset) ────────────────────────────────────────
 const DEFAULT_PATIENT: PatientData = {
@@ -43,10 +43,10 @@ interface AppContextValue {
   recipeOutput: string
   setRecipeOutput: React.Dispatch<React.SetStateAction<string>>
 
-  detectedIngredients: string[]
-  setDetectedIngredients: React.Dispatch<React.SetStateAction<string[]>>
-
-  addDetectedToIngredients: () => void
+  /** foods confirmed (or marked "not sure") in the fridge scanner; only these are ever added */
+  addConfirmedDetections: (entries: { name: string; candidates?: string[] }[]) => void
+  /** foods the user marked "not sure": name -> candidates (sent to the API; most restrictive limit used) */
+  uncertain: UncertainMap
 }
 
 const AppContext = createContext<AppContextValue | null>(null)
@@ -59,7 +59,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [recommendResult, setRecommendResult] = useState<RecommendResult | null>(null)
   const [exclusions, setExclusions] = useState<Exclusions>({ groups: [], terms: [] })
   const [recipeOutput, setRecipeOutput] = useState<string>('')
-  const [detectedIngredients, setDetectedIngredients] = useState<string[]>([])
+  const [uncertain, setUncertain] = useState<UncertainMap>({})
 
   const addIngredient = useCallback((name: string) => {
     setSelectedIngredients((prev) =>
@@ -69,17 +69,29 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const removeIngredient = useCallback((name: string) => {
     setSelectedIngredients((prev) => prev.filter((i) => i !== name))
+    setUncertain((prev) => {
+      const { [name]: _removed, ...rest } = prev
+      return rest
+    })
   }, [])
 
-  const addDetectedToIngredients = useCallback(() => {
+  const addConfirmedDetections = useCallback((entries: { name: string; candidates?: string[] }[]) => {
     setSelectedIngredients((prev) => {
       const next = [...prev]
-      detectedIngredients.forEach((ing) => {
-        if (!next.includes(ing)) next.push(ing)
+      entries.forEach((e) => {
+        if (!next.includes(e.name)) next.push(e.name)
       })
       return next
     })
-  }, [detectedIngredients])
+    setUncertain((prev) => {
+      const next = { ...prev }
+      entries.forEach((e) => {
+        if (e.candidates && e.candidates.length > 1) next[e.name] = e.candidates
+        else delete next[e.name]
+      })
+      return next
+    })
+  }, [])
 
   return (
     <AppContext.Provider
@@ -98,9 +110,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setRecommendResult,
         recipeOutput,
         setRecipeOutput,
-        detectedIngredients,
-        setDetectedIngredients,
-        addDetectedToIngredients,
+        addConfirmedDetections,
+        uncertain,
       }}
     >
       {children}

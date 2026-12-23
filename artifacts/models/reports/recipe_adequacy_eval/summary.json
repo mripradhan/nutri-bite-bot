@@ -1,0 +1,809 @@
+{
+  "meal_budget_share": 0.3333333333333333,
+  "assumptions": {
+    "reference_height_m": {
+      "1": 1.65,
+      "0": 1.52
+    },
+    "activity_factor": 1.4,
+    "oil_kcal_10g": 90.0,
+    "protein_min_g_per_kg_day": {
+      "ckd": 0.6,
+      "other": 0.8
+    },
+    "min_usable_g": 10.0,
+    "min_staple_g": 30.0,
+    "min_ingredients": 3
+  },
+  "as_given": {
+    "runs": 240,
+    "no_usable_ingredient": 0,
+    "scale_factor": {
+      "p10": 0.23,
+      "median": 0.315,
+      "p90": 0.48
+    },
+    "scale_factor_below_0.5": {
+      "n": 224,
+      "of": 240,
+      "pct": 93.3
+    },
+    "feasible_ge3_ingredients_ge10g": {
+      "n": 239,
+      "of": 240,
+      "pct": 99.6
+    },
+    "staple_ge30g_when_offered": {
+      "n": 57,
+      "of": 149,
+      "pct": 38.3
+    },
+    "median_share_ingredients_lt10g": 0.0,
+    "binding_nutrient": {
+      "potassium_mg": 148,
+      "protein_g": 57,
+      "carbs_g": 20,
+      "phosphorus_mg": 15
+    },
+    "upper_bound": {
+      "median_kcal": 251.0,
+      "median_protein_g": 12.2,
+      "energy_ge25pct_food_only": {
+        "n": 42,
+        "of": 240,
+        "pct": 17.5
+      },
+      "energy_ge25pct_with_10g_oil": {
+        "n": 76,
+        "of": 240,
+        "pct": 31.7
+      },
+      "energy_ge30pct_with_10g_oil": {
+        "n": 45,
+        "of": 240,
+        "pct": 18.8
+      },
+      "protein_ge_minimum": {
+        "n": 84,
+        "of": 240,
+        "pct": 35.0
+      }
+    },
+    "template": {
+      "median_kcal": 244.0,
+      "median_protein_g": 11.4,
+      "energy_ge25pct_food_only": {
+        "n": 42,
+        "of": 240,
+        "pct": 17.5
+      },
+      "energy_ge25pct_with_10g_oil": {
+        "n": 74,
+        "of": 240,
+        "pct": 30.8
+      },
+      "energy_ge30pct_with_10g_oil": {
+        "n": 44,
+        "of": 240,
+        "pct": 18.3
+      },
+      "protein_ge_minimum": {
+        "n": 79,
+        "of": 240,
+        "pct": 32.9
+      }
+    }
+  },
+  "all_strata": {
+    "runs": 1920,
+    "no_usable_ingredient": 0,
+    "scale_factor": {
+      "p10": 0.228,
+      "median": 0.334,
+      "p90": 0.536
+    },
+    "scale_factor_below_0.5": {
+      "n": 1666,
+      "of": 1920,
+      "pct": 86.8
+    },
+    "feasible_ge3_ingredients_ge10g": {
+      "n": 1912,
+      "of": 1920,
+      "pct": 99.6
+    },
+    "staple_ge30g_when_offered": {
+      "n": 362,
+      "of": 1192,
+      "pct": 30.4
+    },
+    "median_share_ingredients_lt10g": 0.0,
+    "binding_nutrient": {
+      "potassium_mg": 1212,
+      "protein_g": 464,
+      "carbs_g": 168,
+      "phosphorus_mg": 76
+    },
+    "upper_bound": {
+      "median_kcal": 250.0,
+      "median_protein_g": 11.7,
+      "energy_ge25pct_food_only": {
+        "n": 254,
+        "of": 1920,
+        "pct": 13.2
+      },
+      "energy_ge25pct_with_10g_oil": {
+        "n": 464,
+        "of": 1920,
+        "pct": 24.2
+      },
+      "energy_ge30pct_with_10g_oil": {
+        "n": 272,
+        "of": 1920,
+        "pct": 14.2
+      },
+      "protein_ge_minimum": {
+        "n": 584,
+        "of": 1920,
+        "pct": 30.4
+      }
+    },
+    "template": {
+      "median_kcal": 235.0,
+      "median_protein_g": 11.0,
+      "energy_ge25pct_food_only": {
+        "n": 250,
+        "of": 1920,
+        "pct": 13.0
+      },
+      "energy_ge25pct_with_10g_oil": {
+        "n": 448,
+        "of": 1920,
+        "pct": 23.3
+      },
+      "energy_ge30pct_with_10g_oil": {
+        "n": 266,
+        "of": 1920,
+        "pct": 13.9
+      },
+      "protein_ge_minimum": {
+        "n": 520,
+        "of": 1920,
+        "pct": 27.1
+      }
+    }
+  },
+  "all_strata_by_stratum": {
+    "htn0dm0ckd0": {
+      "runs": 240,
+      "no_usable_ingredient": 0,
+      "scale_factor": {
+        "p10": 0.241,
+        "median": 0.353,
+        "p90": 0.559
+      },
+      "scale_factor_below_0.5": {
+        "n": 199,
+        "of": 240,
+        "pct": 82.9
+      },
+      "feasible_ge3_ingredients_ge10g": {
+        "n": 240,
+        "of": 240,
+        "pct": 100.0
+      },
+      "staple_ge30g_when_offered": {
+        "n": 80,
+        "of": 149,
+        "pct": 53.7
+      },
+      "median_share_ingredients_lt10g": 0.0,
+      "binding_nutrient": {
+        "protein_g": 109,
+        "potassium_mg": 100,
+        "phosphorus_mg": 19,
+        "carbs_g": 12
+      },
+      "upper_bound": {
+        "median_kcal": 347.0,
+        "median_protein_g": 18.1,
+        "energy_ge25pct_food_only": {
+          "n": 64,
+          "of": 240,
+          "pct": 26.7
+        },
+        "energy_ge25pct_with_10g_oil": {
+          "n": 110,
+          "of": 240,
+          "pct": 45.8
+        },
+        "energy_ge30pct_with_10g_oil": {
+          "n": 68,
+          "of": 240,
+          "pct": 28.3
+        },
+        "protein_ge_minimum": {
+          "n": 128,
+          "of": 240,
+          "pct": 53.3
+        }
+      },
+      "template": {
+        "median_kcal": 337.0,
+        "median_protein_g": 17.2,
+        "energy_ge25pct_food_only": {
+          "n": 64,
+          "of": 240,
+          "pct": 26.7
+        },
+        "energy_ge25pct_with_10g_oil": {
+          "n": 107,
+          "of": 240,
+          "pct": 44.6
+        },
+        "energy_ge30pct_with_10g_oil": {
+          "n": 67,
+          "of": 240,
+          "pct": 27.9
+        },
+        "protein_ge_minimum": {
+          "n": 117,
+          "of": 240,
+          "pct": 48.8
+        }
+      }
+    },
+    "htn0dm0ckd1": {
+      "runs": 240,
+      "no_usable_ingredient": 0,
+      "scale_factor": {
+        "p10": 0.217,
+        "median": 0.315,
+        "p90": 0.501
+      },
+      "scale_factor_below_0.5": {
+        "n": 216,
+        "of": 240,
+        "pct": 90.0
+      },
+      "feasible_ge3_ingredients_ge10g": {
+        "n": 238,
+        "of": 240,
+        "pct": 99.2
+      },
+      "staple_ge30g_when_offered": {
+        "n": 31,
+        "of": 149,
+        "pct": 20.8
+      },
+      "median_share_ingredients_lt10g": 0.167,
+      "binding_nutrient": {
+        "potassium_mg": 218,
+        "protein_g": 17,
+        "phosphorus_mg": 5
+      },
+      "upper_bound": {
+        "median_kcal": 158.0,
+        "median_protein_g": 7.6,
+        "energy_ge25pct_food_only": {
+          "n": 11,
+          "of": 240,
+          "pct": 4.6
+        },
+        "energy_ge25pct_with_10g_oil": {
+          "n": 16,
+          "of": 240,
+          "pct": 6.7
+        },
+        "energy_ge30pct_with_10g_oil": {
+          "n": 12,
+          "of": 240,
+          "pct": 5.0
+        },
+        "protein_ge_minimum": {
+          "n": 24,
+          "of": 240,
+          "pct": 10.0
+        }
+      },
+      "template": {
+        "median_kcal": 152.0,
+        "median_protein_g": 7.4,
+        "energy_ge25pct_food_only": {
+          "n": 10,
+          "of": 240,
+          "pct": 4.2
+        },
+        "energy_ge25pct_with_10g_oil": {
+          "n": 14,
+          "of": 240,
+          "pct": 5.8
+        },
+        "energy_ge30pct_with_10g_oil": {
+          "n": 11,
+          "of": 240,
+          "pct": 4.6
+        },
+        "protein_ge_minimum": {
+          "n": 19,
+          "of": 240,
+          "pct": 7.9
+        }
+      }
+    },
+    "htn0dm1ckd0": {
+      "runs": 240,
+      "no_usable_ingredient": 0,
+      "scale_factor": {
+        "p10": 0.243,
+        "median": 0.337,
+        "p90": 0.54
+      },
+      "scale_factor_below_0.5": {
+        "n": 202,
+        "of": 240,
+        "pct": 84.2
+      },
+      "feasible_ge3_ingredients_ge10g": {
+        "n": 240,
+        "of": 240,
+        "pct": 100.0
+      },
+      "staple_ge30g_when_offered": {
+        "n": 49,
+        "of": 149,
+        "pct": 32.9
+      },
+      "median_share_ingredients_lt10g": 0.0,
+      "binding_nutrient": {
+        "protein_g": 91,
+        "potassium_mg": 75,
+        "carbs_g": 64,
+        "phosphorus_mg": 10
+      },
+      "upper_bound": {
+        "median_kcal": 318.0,
+        "median_protein_g": 17.2,
+        "energy_ge25pct_food_only": {
+          "n": 42,
+          "of": 240,
+          "pct": 17.5
+        },
+        "energy_ge25pct_with_10g_oil": {
+          "n": 92,
+          "of": 240,
+          "pct": 38.3
+        },
+        "energy_ge30pct_with_10g_oil": {
+          "n": 46,
+          "of": 240,
+          "pct": 19.2
+        },
+        "protein_ge_minimum": {
+          "n": 117,
+          "of": 240,
+          "pct": 48.8
+        }
+      },
+      "template": {
+        "median_kcal": 313.0,
+        "median_protein_g": 16.6,
+        "energy_ge25pct_food_only": {
+          "n": 41,
+          "of": 240,
+          "pct": 17.1
+        },
+        "energy_ge25pct_with_10g_oil": {
+          "n": 91,
+          "of": 240,
+          "pct": 37.9
+        },
+        "energy_ge30pct_with_10g_oil": {
+          "n": 45,
+          "of": 240,
+          "pct": 18.8
+        },
+        "protein_ge_minimum": {
+          "n": 107,
+          "of": 240,
+          "pct": 44.6
+        }
+      }
+    },
+    "htn0dm1ckd1": {
+      "runs": 240,
+      "no_usable_ingredient": 0,
+      "scale_factor": {
+        "p10": 0.217,
+        "median": 0.316,
+        "p90": 0.496
+      },
+      "scale_factor_below_0.5": {
+        "n": 216,
+        "of": 240,
+        "pct": 90.0
+      },
+      "feasible_ge3_ingredients_ge10g": {
+        "n": 238,
+        "of": 240,
+        "pct": 99.2
+      },
+      "staple_ge30g_when_offered": {
+        "n": 21,
+        "of": 149,
+        "pct": 14.1
+      },
+      "median_share_ingredients_lt10g": 0.167,
+      "binding_nutrient": {
+        "potassium_mg": 213,
+        "protein_g": 15,
+        "carbs_g": 8,
+        "phosphorus_mg": 4
+      },
+      "upper_bound": {
+        "median_kcal": 158.0,
+        "median_protein_g": 7.5,
+        "energy_ge25pct_food_only": {
+          "n": 10,
+          "of": 240,
+          "pct": 4.2
+        },
+        "energy_ge25pct_with_10g_oil": {
+          "n": 14,
+          "of": 240,
+          "pct": 5.8
+        },
+        "energy_ge30pct_with_10g_oil": {
+          "n": 10,
+          "of": 240,
+          "pct": 4.2
+        },
+        "protein_ge_minimum": {
+          "n": 23,
+          "of": 240,
+          "pct": 9.6
+        }
+      },
+      "template": {
+        "median_kcal": 153.0,
+        "median_protein_g": 7.3,
+        "energy_ge25pct_food_only": {
+          "n": 10,
+          "of": 240,
+          "pct": 4.2
+        },
+        "energy_ge25pct_with_10g_oil": {
+          "n": 12,
+          "of": 240,
+          "pct": 5.0
+        },
+        "energy_ge30pct_with_10g_oil": {
+          "n": 10,
+          "of": 240,
+          "pct": 4.2
+        },
+        "protein_ge_minimum": {
+          "n": 17,
+          "of": 240,
+          "pct": 7.1
+        }
+      }
+    },
+    "htn1dm0ckd0": {
+      "runs": 240,
+      "no_usable_ingredient": 0,
+      "scale_factor": {
+        "p10": 0.241,
+        "median": 0.353,
+        "p90": 0.559
+      },
+      "scale_factor_below_0.5": {
+        "n": 199,
+        "of": 240,
+        "pct": 82.9
+      },
+      "feasible_ge3_ingredients_ge10g": {
+        "n": 240,
+        "of": 240,
+        "pct": 100.0
+      },
+      "staple_ge30g_when_offered": {
+        "n": 80,
+        "of": 149,
+        "pct": 53.7
+      },
+      "median_share_ingredients_lt10g": 0.0,
+      "binding_nutrient": {
+        "protein_g": 109,
+        "potassium_mg": 100,
+        "phosphorus_mg": 19,
+        "carbs_g": 12
+      },
+      "upper_bound": {
+        "median_kcal": 347.0,
+        "median_protein_g": 18.1,
+        "energy_ge25pct_food_only": {
+          "n": 64,
+          "of": 240,
+          "pct": 26.7
+        },
+        "energy_ge25pct_with_10g_oil": {
+          "n": 110,
+          "of": 240,
+          "pct": 45.8
+        },
+        "energy_ge30pct_with_10g_oil": {
+          "n": 68,
+          "of": 240,
+          "pct": 28.3
+        },
+        "protein_ge_minimum": {
+          "n": 128,
+          "of": 240,
+          "pct": 53.3
+        }
+      },
+      "template": {
+        "median_kcal": 337.0,
+        "median_protein_g": 17.2,
+        "energy_ge25pct_food_only": {
+          "n": 64,
+          "of": 240,
+          "pct": 26.7
+        },
+        "energy_ge25pct_with_10g_oil": {
+          "n": 107,
+          "of": 240,
+          "pct": 44.6
+        },
+        "energy_ge30pct_with_10g_oil": {
+          "n": 67,
+          "of": 240,
+          "pct": 27.9
+        },
+        "protein_ge_minimum": {
+          "n": 117,
+          "of": 240,
+          "pct": 48.8
+        }
+      }
+    },
+    "htn1dm0ckd1": {
+      "runs": 240,
+      "no_usable_ingredient": 0,
+      "scale_factor": {
+        "p10": 0.217,
+        "median": 0.315,
+        "p90": 0.501
+      },
+      "scale_factor_below_0.5": {
+        "n": 216,
+        "of": 240,
+        "pct": 90.0
+      },
+      "feasible_ge3_ingredients_ge10g": {
+        "n": 238,
+        "of": 240,
+        "pct": 99.2
+      },
+      "staple_ge30g_when_offered": {
+        "n": 31,
+        "of": 149,
+        "pct": 20.8
+      },
+      "median_share_ingredients_lt10g": 0.167,
+      "binding_nutrient": {
+        "potassium_mg": 218,
+        "protein_g": 17,
+        "phosphorus_mg": 5
+      },
+      "upper_bound": {
+        "median_kcal": 158.0,
+        "median_protein_g": 7.6,
+        "energy_ge25pct_food_only": {
+          "n": 11,
+          "of": 240,
+          "pct": 4.6
+        },
+        "energy_ge25pct_with_10g_oil": {
+          "n": 16,
+          "of": 240,
+          "pct": 6.7
+        },
+        "energy_ge30pct_with_10g_oil": {
+          "n": 12,
+          "of": 240,
+          "pct": 5.0
+        },
+        "protein_ge_minimum": {
+          "n": 24,
+          "of": 240,
+          "pct": 10.0
+        }
+      },
+      "template": {
+        "median_kcal": 152.0,
+        "median_protein_g": 7.4,
+        "energy_ge25pct_food_only": {
+          "n": 10,
+          "of": 240,
+          "pct": 4.2
+        },
+        "energy_ge25pct_with_10g_oil": {
+          "n": 14,
+          "of": 240,
+          "pct": 5.8
+        },
+        "energy_ge30pct_with_10g_oil": {
+          "n": 11,
+          "of": 240,
+          "pct": 4.6
+        },
+        "protein_ge_minimum": {
+          "n": 19,
+          "of": 240,
+          "pct": 7.9
+        }
+      }
+    },
+    "htn1dm1ckd0": {
+      "runs": 240,
+      "no_usable_ingredient": 0,
+      "scale_factor": {
+        "p10": 0.244,
+        "median": 0.337,
+        "p90": 0.54
+      },
+      "scale_factor_below_0.5": {
+        "n": 202,
+        "of": 240,
+        "pct": 84.2
+      },
+      "feasible_ge3_ingredients_ge10g": {
+        "n": 240,
+        "of": 240,
+        "pct": 100.0
+      },
+      "staple_ge30g_when_offered": {
+        "n": 49,
+        "of": 149,
+        "pct": 32.9
+      },
+      "median_share_ingredients_lt10g": 0.0,
+      "binding_nutrient": {
+        "protein_g": 91,
+        "potassium_mg": 75,
+        "carbs_g": 64,
+        "phosphorus_mg": 10
+      },
+      "upper_bound": {
+        "median_kcal": 318.0,
+        "median_protein_g": 17.2,
+        "energy_ge25pct_food_only": {
+          "n": 42,
+          "of": 240,
+          "pct": 17.5
+        },
+        "energy_ge25pct_with_10g_oil": {
+          "n": 92,
+          "of": 240,
+          "pct": 38.3
+        },
+        "energy_ge30pct_with_10g_oil": {
+          "n": 46,
+          "of": 240,
+          "pct": 19.2
+        },
+        "protein_ge_minimum": {
+          "n": 117,
+          "of": 240,
+          "pct": 48.8
+        }
+      },
+      "template": {
+        "median_kcal": 313.0,
+        "median_protein_g": 16.6,
+        "energy_ge25pct_food_only": {
+          "n": 41,
+          "of": 240,
+          "pct": 17.1
+        },
+        "energy_ge25pct_with_10g_oil": {
+          "n": 91,
+          "of": 240,
+          "pct": 37.9
+        },
+        "energy_ge30pct_with_10g_oil": {
+          "n": 45,
+          "of": 240,
+          "pct": 18.8
+        },
+        "protein_ge_minimum": {
+          "n": 107,
+          "of": 240,
+          "pct": 44.6
+        }
+      }
+    },
+    "htn1dm1ckd1": {
+      "runs": 240,
+      "no_usable_ingredient": 0,
+      "scale_factor": {
+        "p10": 0.217,
+        "median": 0.316,
+        "p90": 0.496
+      },
+      "scale_factor_below_0.5": {
+        "n": 216,
+        "of": 240,
+        "pct": 90.0
+      },
+      "feasible_ge3_ingredients_ge10g": {
+        "n": 238,
+        "of": 240,
+        "pct": 99.2
+      },
+      "staple_ge30g_when_offered": {
+        "n": 21,
+        "of": 149,
+        "pct": 14.1
+      },
+      "median_share_ingredients_lt10g": 0.167,
+      "binding_nutrient": {
+        "potassium_mg": 213,
+        "protein_g": 15,
+        "carbs_g": 8,
+        "phosphorus_mg": 4
+      },
+      "upper_bound": {
+        "median_kcal": 158.0,
+        "median_protein_g": 7.5,
+        "energy_ge25pct_food_only": {
+          "n": 10,
+          "of": 240,
+          "pct": 4.2
+        },
+        "energy_ge25pct_with_10g_oil": {
+          "n": 14,
+          "of": 240,
+          "pct": 5.8
+        },
+        "energy_ge30pct_with_10g_oil": {
+          "n": 10,
+          "of": 240,
+          "pct": 4.2
+        },
+        "protein_ge_minimum": {
+          "n": 23,
+          "of": 240,
+          "pct": 9.6
+        }
+      },
+      "template": {
+        "median_kcal": 153.0,
+        "median_protein_g": 7.3,
+        "energy_ge25pct_food_only": {
+          "n": 10,
+          "of": 240,
+          "pct": 4.2
+        },
+        "energy_ge25pct_with_10g_oil": {
+          "n": 12,
+          "of": 240,
+          "pct": 5.0
+        },
+        "energy_ge30pct_with_10g_oil": {
+          "n": 10,
+          "of": 240,
+          "pct": 4.2
+        },
+        "protein_ge_minimum": {
+          "n": 17,
+          "of": 240,
+          "pct": 7.1
+        }
+      }
+    }
+  },
+  "caveat": "Synthetic profiles with a reference height; the upper bound is a ceiling on what a compliant recipe can contain, not what a language model writes. Energy from IFCT 2017 energy values of the listed foods; cooking losses ignored. The thresholds are design choices for this analysis, not clinical targets."
+}

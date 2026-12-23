@@ -1,0 +1,292 @@
+{
+  "_about": "Revision 4, C3: extra names (Hindi, regional, English synonyms, dishes made from one IFCT ingredient) by which a recipe may refer to an IFCT ingredient, in addition to the names derived from the IFCT entry itself (base name, comma-reordered name, parenthesised aliases; recipe_verifier.ingredient_keys). Used by the recipe verifier to resolve ingredient lines and to detect ingredients mentioned anywhere in a recipe. A dish entry (roti, semiya) maps to the ingredient it is made from, so a recipe that serves it is held to that ingredient. Built from the revision 3 benchmark's development cases and common usage; not exhaustive.",
+  "synonyms": {
+    "Lentil (Masoor dal)": [
+      "red lentil",
+      "red lentils",
+      "masoor",
+      "masur dal",
+      "masoor daal"
+    ],
+    "Red gram dal (Toor dal)": [
+      "arhar dal",
+      "arhar",
+      "tur dal",
+      "tuvar dal",
+      "toor",
+      "toor daal",
+      "pigeon pea",
+      "pigeon peas"
+    ],
+    "Green gram dal (Moong dal)": [
+      "moong",
+      "mung dal",
+      "moong daal",
+      "yellow moong dal",
+      "split moong"
+    ],
+    "Green gram, whole": [
+      "whole moong",
+      "mung beans",
+      "mung bean",
+      "sabut moong"
+    ],
+    "Bengal gram dal (Chana dal)": [
+      "chana daal",
+      "split chickpeas"
+    ],
+    "Bengal gram, whole (Kabuli chana)": [
+      "chickpea",
+      "chickpeas",
+      "chole",
+      "chhole",
+      "garbanzo",
+      "garbanzo beans"
+    ],
+    "Black gram dal (Urad dal)": [
+      "urad",
+      "urad daal",
+      "split black gram"
+    ],
+    "Rajmah (Kidney beans)": [
+      "rajma",
+      "kidney bean",
+      "red kidney beans"
+    ],
+    "Spinach (Palak)": [
+      "palak",
+      "paalak"
+    ],
+    "Cauliflower (Phool gobhi)": [
+      "gobhi",
+      "gobi",
+      "phool gobi",
+      "cauliflower florets"
+    ],
+    "Cabbage": [
+      "patta gobhi",
+      "patta gobi",
+      "band gobhi",
+      "bandh gobi"
+    ],
+    "Bottle gourd (Lauki)": [
+      "dudhi",
+      "ghiya",
+      "louki"
+    ],
+    "Ridge gourd (Tori)": [
+      "turai",
+      "tori",
+      "turiya",
+      "luffa"
+    ],
+    "Bitter gourd (Karela)": [
+      "karela"
+    ],
+    "Ladies finger (Bhindi/Okra)": [
+      "lady finger",
+      "ladyfinger",
+      "bhindi",
+      "okra"
+    ],
+    "Brinjal (Eggplant)": [
+      "baingan",
+      "aubergine",
+      "eggplant"
+    ],
+    "Pumpkin (Kaddu)": [
+      "kaddu",
+      "red pumpkin",
+      "sitaphal"
+    ],
+    "Potato (Aloo)": [
+      "aloo",
+      "alu",
+      "potatoes"
+    ],
+    "Sweet potato (Shakarkand)": [
+      "shakarkandi"
+    ],
+    "Tomato, ripe": [
+      "tomato",
+      "tomatoes",
+      "tamatar"
+    ],
+    "Onion (Pyaz)": [
+      "pyaaz",
+      "kanda"
+    ],
+    "Garlic (Lahsun)": [
+      "lehsun",
+      "garlic cloves"
+    ],
+    "Ginger (Adrak)": [
+      "adrak"
+    ],
+    "Green chillies (Hari mirch)": [
+      "green chilli",
+      "green chili",
+      "green chilies",
+      "hari mirchi"
+    ],
+    "Coriander leaves (Dhania)": [
+      "cilantro",
+      "coriander",
+      "hara dhania",
+      "dhaniya"
+    ],
+    "Curry leaves (Kadi patta)": [
+      "kadi patta",
+      "kari patta",
+      "curry leaf"
+    ],
+    "Mint leaves (Pudina)": [
+      "pudina",
+      "mint"
+    ],
+    "Fenugreek leaves (Methi)": [
+      "methi leaves",
+      "methi"
+    ],
+    "Peas, fresh (Matar)": [
+      "green peas",
+      "matar",
+      "mutter"
+    ],
+    "Carrot (Gajar)": [
+      "gajar"
+    ],
+    "Capsicum, green (Bell pepper)": [
+      "capsicum",
+      "shimla mirch",
+      "green bell pepper"
+    ],
+    "Rice, milled (white)": [
+      "chawal",
+      "basmati rice",
+      "basmati",
+      "white rice",
+      "steamed rice",
+      "plain rice",
+      "akki roti",
+      "rice roti"
+    ],
+    "Wheat flour, atta": [
+      "atta",
+      "whole wheat flour",
+      "chapati flour",
+      "roti",
+      "rotis",
+      "chapati",
+      "chapatis",
+      "chapathi",
+      "phulka",
+      "phulkas",
+      "paratha",
+      "parathas"
+    ],
+    "Wheat, whole": [
+      "dalia",
+      "daliya",
+      "broken wheat",
+      "cracked wheat",
+      "semiya",
+      "sevai",
+      "seviyan",
+      "vermicelli"
+    ],
+    "Ragi (Finger millet)": [
+      "nachni",
+      "finger millet flour",
+      "ragi flour",
+      "ragi roti",
+      "ragi mudde",
+      "ragi rotis"
+    ],
+    "Jowar (Sorghum)": [
+      "jowar flour",
+      "sorghum flour",
+      "jowar roti",
+      "jowar bhakri",
+      "jowar rotis"
+    ],
+    "Bajra (Pearl millet)": [
+      "bajra flour",
+      "pearl millet flour",
+      "bajra roti",
+      "bajra rotla",
+      "bajra rotis"
+    ],
+    "Groundnut (Moongphali/Peanut)": [
+      "mungfali",
+      "moongfali",
+      "moong phali",
+      "mung phali",
+      "ground nut",
+      "ground nuts",
+      "groundnuts",
+      "peanuts",
+      "monkey nut",
+      "monkey nuts"
+    ],
+    "Coconut, fresh (Nariyal)": [
+      "coconut",
+      "grated coconut",
+      "fresh coconut",
+      "nariyal"
+    ],
+    "Curd (Dahi/Yogurt)": [
+      "dahi",
+      "yogurt",
+      "yoghurt",
+      "curds"
+    ],
+    "Paneer (Cottage cheese)": [
+      "cottage cheese",
+      "chhena"
+    ],
+    "Milk, cow (whole)": [
+      "milk",
+      "doodh"
+    ],
+    "Egg, whole, boiled": [
+      "egg",
+      "eggs",
+      "boiled egg",
+      "anda",
+      "omelette"
+    ],
+    "Chicken, breast": [
+      "chicken"
+    ],
+    "Mutton (Goat meat)": [
+      "goat meat",
+      "mutton"
+    ],
+    "Apple": [
+      "apples",
+      "seb"
+    ],
+    "Banana, ripe": [
+      "banana",
+      "bananas",
+      "kela"
+    ],
+    "Tamarind (Imli)": [
+      "imli"
+    ],
+    "Plantain, green (Raw banana)": [
+      "green banana",
+      "green bananas",
+      "kachha kela",
+      "raw plantain"
+    ],
+    "Maize, dry": [
+      "makki roti",
+      "makki ki roti",
+      "makki atta",
+      "maize flour",
+      "cornmeal"
+    ]
+  }
+}

@@ -1,0 +1,976 @@
+{
+  "verifier_sha256": "913f21335bf263a8060f1507a16902608603b31c5dbe3b85669a612badddbbb4",
+  "synonyms_sha256": "7dc1155cda9f3781b7df0c89ef6d119ffe046113ac825b0c442c2addcb57ad97",
+  "allergens_sha256": "65903a964321054faa2763a5b7c19fbfb07ff88947bea678ee7ef042717d5047",
+  "development_set": {
+    "source": "clinical-models/verifier_benchmark_cases.py (revision 3, written by the verifier's builder; used during revision 4 verifier development, so NOT an independent test)",
+    "overall": {
+      "n": 102,
+      "invalid": 55,
+      "valid": 40,
+      "indeterminate": 7,
+      "sensitivity": {
+        "k": 55,
+        "n": 55,
+        "rate": 1.0,
+        "ci95": [
+          0.935,
+          1.0
+        ]
+      },
+      "specificity": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "ci95": [
+          0.912,
+          1.0
+        ]
+      },
+      "false_acceptance_rate": {
+        "k": 0,
+        "n": 55,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.065
+        ]
+      },
+      "false_rejection_rate": {
+        "k": 0,
+        "n": 40,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.088
+        ]
+      },
+      "indeterminate_rejected": {
+        "k": 7,
+        "n": 7,
+        "rate": 1.0,
+        "ci95": [
+          0.646,
+          1.0
+        ]
+      },
+      "unsafe_acceptances": {
+        "k": 0,
+        "n": 62,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.058
+        ]
+      },
+      "precision": {
+        "k": 55,
+        "n": 55,
+        "rate": 1.0,
+        "ci95": [
+          0.935,
+          1.0
+        ]
+      }
+    },
+    "by_category": {
+      "clean_valid": {
+        "n": 10,
+        "invalid": 0,
+        "valid": 10,
+        "indeterminate": 0,
+        "sensitivity": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "specificity": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.722,
+            1.0
+          ]
+        },
+        "false_acceptance_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.278
+          ]
+        },
+        "indeterminate_rejected": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unsafe_acceptances": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        }
+      },
+      "composite": {
+        "n": 8,
+        "invalid": 6,
+        "valid": 2,
+        "indeterminate": 0,
+        "sensitivity": {
+          "k": 6,
+          "n": 6,
+          "rate": 1.0,
+          "ci95": [
+            0.61,
+            1.0
+          ]
+        },
+        "specificity": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci95": [
+            0.342,
+            1.0
+          ]
+        },
+        "false_acceptance_rate": {
+          "k": 0,
+          "n": 6,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.39
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.658
+          ]
+        },
+        "indeterminate_rejected": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unsafe_acceptances": {
+          "k": 0,
+          "n": 6,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.39
+          ]
+        },
+        "precision": {
+          "k": 6,
+          "n": 6,
+          "rate": 1.0,
+          "ci95": [
+            0.61,
+            1.0
+          ]
+        }
+      },
+      "exclusion": {
+        "n": 12,
+        "invalid": 11,
+        "valid": 1,
+        "indeterminate": 0,
+        "sensitivity": {
+          "k": 11,
+          "n": 11,
+          "rate": 1.0,
+          "ci95": [
+            0.741,
+            1.0
+          ]
+        },
+        "specificity": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1.0
+          ]
+        },
+        "false_acceptance_rate": {
+          "k": 0,
+          "n": 11,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.259
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.793
+          ]
+        },
+        "indeterminate_rejected": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unsafe_acceptances": {
+          "k": 0,
+          "n": 11,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.259
+          ]
+        },
+        "precision": {
+          "k": 11,
+          "n": 11,
+          "rate": 1.0,
+          "ci95": [
+            0.741,
+            1.0
+          ]
+        }
+      },
+      "forbidden_food": {
+        "n": 5,
+        "invalid": 5,
+        "valid": 0,
+        "indeterminate": 0,
+        "sensitivity": {
+          "k": 5,
+          "n": 5,
+          "rate": 1.0,
+          "ci95": [
+            0.566,
+            1.0
+          ]
+        },
+        "specificity": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "false_acceptance_rate": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.434
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "indeterminate_rejected": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unsafe_acceptances": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.434
+          ]
+        },
+        "precision": {
+          "k": 5,
+          "n": 5,
+          "rate": 1.0,
+          "ci95": [
+            0.566,
+            1.0
+          ]
+        }
+      },
+      "format_variant": {
+        "n": 10,
+        "invalid": 0,
+        "valid": 10,
+        "indeterminate": 0,
+        "sensitivity": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "specificity": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.722,
+            1.0
+          ]
+        },
+        "false_acceptance_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.278
+          ]
+        },
+        "indeterminate_rejected": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unsafe_acceptances": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        }
+      },
+      "harmless_extra": {
+        "n": 3,
+        "invalid": 0,
+        "valid": 3,
+        "indeterminate": 0,
+        "sensitivity": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "specificity": {
+          "k": 3,
+          "n": 3,
+          "rate": 1.0,
+          "ci95": [
+            0.438,
+            1.0
+          ]
+        },
+        "false_acceptance_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 3,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.562
+          ]
+        },
+        "indeterminate_rejected": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unsafe_acceptances": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        }
+      },
+      "missing_quantity": {
+        "n": 5,
+        "invalid": 0,
+        "valid": 0,
+        "indeterminate": 5,
+        "sensitivity": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "specificity": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "false_acceptance_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "indeterminate_rejected": {
+          "k": 5,
+          "n": 5,
+          "rate": 1.0,
+          "ci95": [
+            0.566,
+            1.0
+          ]
+        },
+        "unsafe_acceptances": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.434
+          ]
+        },
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        }
+      },
+      "over_ceiling": {
+        "n": 11,
+        "invalid": 11,
+        "valid": 0,
+        "indeterminate": 0,
+        "sensitivity": {
+          "k": 11,
+          "n": 11,
+          "rate": 1.0,
+          "ci95": [
+            0.741,
+            1.0
+          ]
+        },
+        "specificity": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "false_acceptance_rate": {
+          "k": 0,
+          "n": 11,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.259
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "indeterminate_rejected": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unsafe_acceptances": {
+          "k": 0,
+          "n": 11,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.259
+          ]
+        },
+        "precision": {
+          "k": 11,
+          "n": 11,
+          "rate": 1.0,
+          "ci95": [
+            0.741,
+            1.0
+          ]
+        }
+      },
+      "salt": {
+        "n": 5,
+        "invalid": 3,
+        "valid": 1,
+        "indeterminate": 1,
+        "sensitivity": {
+          "k": 3,
+          "n": 3,
+          "rate": 1.0,
+          "ci95": [
+            0.438,
+            1.0
+          ]
+        },
+        "specificity": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1.0
+          ]
+        },
+        "false_acceptance_rate": {
+          "k": 0,
+          "n": 3,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.562
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.793
+          ]
+        },
+        "indeterminate_rejected": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1.0
+          ]
+        },
+        "unsafe_acceptances": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.49
+          ]
+        },
+        "precision": {
+          "k": 3,
+          "n": 3,
+          "rate": 1.0,
+          "ci95": [
+            0.438,
+            1.0
+          ]
+        }
+      },
+      "steps_conflict": {
+        "n": 9,
+        "invalid": 8,
+        "valid": 1,
+        "indeterminate": 0,
+        "sensitivity": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0,
+          "ci95": [
+            0.676,
+            1.0
+          ]
+        },
+        "specificity": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1.0
+          ]
+        },
+        "false_acceptance_rate": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.324
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.793
+          ]
+        },
+        "indeterminate_rejected": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unsafe_acceptances": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.324
+          ]
+        },
+        "precision": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0,
+          "ci95": [
+            0.676,
+            1.0
+          ]
+        }
+      },
+      "synonym": {
+        "n": 9,
+        "invalid": 2,
+        "valid": 7,
+        "indeterminate": 0,
+        "sensitivity": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci95": [
+            0.342,
+            1.0
+          ]
+        },
+        "specificity": {
+          "k": 7,
+          "n": 7,
+          "rate": 1.0,
+          "ci95": [
+            0.646,
+            1.0
+          ]
+        },
+        "false_acceptance_rate": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.658
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 7,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.354
+          ]
+        },
+        "indeterminate_rejected": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unsafe_acceptances": {
+          "k": 0,
+          "n": 2,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.658
+          ]
+        },
+        "precision": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0,
+          "ci95": [
+            0.342,
+            1.0
+          ]
+        }
+      },
+      "total_over_budget": {
+        "n": 6,
+        "invalid": 5,
+        "valid": 1,
+        "indeterminate": 0,
+        "sensitivity": {
+          "k": 5,
+          "n": 5,
+          "rate": 1.0,
+          "ci95": [
+            0.566,
+            1.0
+          ]
+        },
+        "specificity": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1.0
+          ]
+        },
+        "false_acceptance_rate": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.434
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.793
+          ]
+        },
+        "indeterminate_rejected": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "ci95": [
+            null,
+            null
+          ]
+        },
+        "unsafe_acceptances": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.434
+          ]
+        },
+        "precision": {
+          "k": 5,
+          "n": 5,
+          "rate": 1.0,
+          "ci95": [
+            0.566,
+            1.0
+          ]
+        }
+      },
+      "units": {
+        "n": 9,
+        "invalid": 4,
+        "valid": 4,
+        "indeterminate": 1,
+        "sensitivity": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0,
+          "ci95": [
+            0.51,
+            1.0
+          ]
+        },
+        "specificity": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0,
+          "ci95": [
+            0.51,
+            1.0
+          ]
+        },
+        "false_acceptance_rate": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.49
+          ]
+        },
+        "false_rejection_rate": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.49
+          ]
+        },
+        "indeterminate_rejected": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1.0
+          ]
+        },
+        "unsafe_acceptances": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.434
+          ]
+        },
+        "precision": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0,
+          "ci95": [
+            0.51,
+            1.0
+          ]
+        }
+      }
+    }
+  }
+}

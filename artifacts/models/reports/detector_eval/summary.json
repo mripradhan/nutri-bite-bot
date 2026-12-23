@@ -1,0 +1,402 @@
+{
+  "detector": "ai-project-pji0a/ingredient-detection-5uzov v5 (Roboflow serverless), confidence >= 0.05",
+  "n_images": {
+    "rf_test": 123,
+    "bd_valid": 354,
+    "bd_test": 352
+  },
+  "detector_classes_mapped_to_ifct": 21,
+  "thresholds_chosen_on_bd_valid": {
+    "tau_low": null,
+    "tau_high": null
+  },
+  "thresholds_chosen_on_rf_test": {
+    "tau_low": 0.45,
+    "tau_high": 0.8,
+    "note": "in-distribution; used when bd_valid gives no usable value"
+  },
+  "rf_test": {
+    "image_level": {
+      "tau_0.25": {
+        "precision": 0.932,
+        "recall_on_detectable": 0.972,
+        "true_foods": 799,
+        "true_foods_detectable": 799,
+        "coverage": 1.0
+      },
+      "tau_0.4": {
+        "precision": 0.954,
+        "recall_on_detectable": 0.952,
+        "true_foods": 799,
+        "true_foods_detectable": 799,
+        "coverage": 1.0
+      },
+      "tau_0.5": {
+        "precision": 0.959,
+        "recall_on_detectable": 0.932,
+        "true_foods": 799,
+        "true_foods_detectable": 799,
+        "coverage": 1.0
+      },
+      "tau_0.45": {
+        "precision": 0.957,
+        "recall_on_detectable": 0.944,
+        "true_foods": 799,
+        "true_foods_detectable": 799,
+        "coverage": 1.0
+      },
+      "tau_0.8": {
+        "precision": 0.97,
+        "recall_on_detectable": 0.685,
+        "true_foods": 799,
+        "true_foods_detectable": 799,
+        "coverage": 1.0
+      }
+    },
+    "box_outcomes": {
+      "correct": 920,
+      "spurious": 374,
+      "confused": 34
+    },
+    "box_precision_by_confidence": [
+      {
+        "conf_from": 0.05,
+        "n": 178,
+        "precision": 0.017
+      },
+      {
+        "conf_from": 0.15,
+        "n": 66,
+        "precision": 0.136
+      },
+      {
+        "conf_from": 0.25,
+        "n": 60,
+        "precision": 0.25
+      },
+      {
+        "conf_from": 0.35,
+        "n": 43,
+        "precision": 0.465
+      },
+      {
+        "conf_from": 0.45,
+        "n": 43,
+        "precision": 0.558
+      },
+      {
+        "conf_from": 0.55,
+        "n": 68,
+        "precision": 0.676
+      },
+      {
+        "conf_from": 0.65,
+        "n": 110,
+        "precision": 0.845
+      },
+      {
+        "conf_from": 0.75,
+        "n": 254,
+        "precision": 0.89
+      },
+      {
+        "conf_from": 0.85,
+        "n": 484,
+        "precision": 0.957
+      },
+      {
+        "conf_from": 0.95,
+        "n": 22,
+        "precision": 0.955
+      }
+    ],
+    "confidence_by_outcome": {
+      "confused": {
+        "p10": 0.237,
+        "median": 0.557,
+        "p90": 0.852
+      },
+      "correct": {
+        "p10": 0.603,
+        "median": 0.857,
+        "p90": 0.924
+      },
+      "spurious": {
+        "p10": 0.06,
+        "median": 0.174,
+        "p90": 0.761
+      }
+    },
+    "box_precision_at_tau_high": 0.953,
+    "box_precision_between_taus": 0.762,
+    "box_precision_below_tau_low": 0.135,
+    "boxes_on_undetectable_foods_named_as_something_else": 6
+  },
+  "bd_valid": {
+    "image_level": {
+      "tau_0.25": {
+        "precision": 0.253,
+        "recall_on_detectable": 0.017,
+        "true_foods": 1600,
+        "true_foods_detectable": 1393,
+        "coverage": 0.871
+      },
+      "tau_0.4": {
+        "precision": 0.232,
+        "recall_on_detectable": 0.009,
+        "true_foods": 1600,
+        "true_foods_detectable": 1393,
+        "coverage": 0.871
+      },
+      "tau_0.5": {
+        "precision": 0.214,
+        "recall_on_detectable": 0.006,
+        "true_foods": 1600,
+        "true_foods_detectable": 1393,
+        "coverage": 0.871
+      },
+      "tau_0.45": {
+        "precision": 0.224,
+        "recall_on_detectable": 0.008,
+        "true_foods": 1600,
+        "true_foods_detectable": 1393,
+        "coverage": 0.871
+      },
+      "tau_0.8": {
+        "precision": 0.0,
+        "recall_on_detectable": 0.0,
+        "true_foods": 1600,
+        "true_foods_detectable": 1393,
+        "coverage": 0.871
+      }
+    },
+    "box_outcomes": {
+      "spurious": 828,
+      "confused": 121,
+      "correct": 14
+    },
+    "box_precision_by_confidence": [
+      {
+        "conf_from": 0.05,
+        "n": 463,
+        "precision": 0.009
+      },
+      {
+        "conf_from": 0.15,
+        "n": 161,
+        "precision": 0.025
+      },
+      {
+        "conf_from": 0.25,
+        "n": 95,
+        "precision": 0.021
+      },
+      {
+        "conf_from": 0.35,
+        "n": 79,
+        "precision": 0.013
+      },
+      {
+        "conf_from": 0.45,
+        "n": 56,
+        "precision": 0.036
+      },
+      {
+        "conf_from": 0.55,
+        "n": 37,
+        "precision": 0.0
+      },
+      {
+        "conf_from": 0.65,
+        "n": 41,
+        "precision": 0.0
+      },
+      {
+        "conf_from": 0.75,
+        "n": 25,
+        "precision": 0.04
+      },
+      {
+        "conf_from": 0.85,
+        "n": 6,
+        "precision": 0.0
+      },
+      {
+        "conf_from": 0.95,
+        "n": 0,
+        "precision": null
+      }
+    ],
+    "confidence_by_outcome": {
+      "confused": {
+        "p10": 0.063,
+        "median": 0.177,
+        "p90": 0.511
+      },
+      "correct": {
+        "p10": 0.105,
+        "median": 0.232,
+        "p90": 0.511
+      },
+      "spurious": {
+        "p10": 0.061,
+        "median": 0.158,
+        "p90": 0.611
+      }
+    },
+    "box_precision_at_tau_high": 0.0,
+    "box_precision_between_taus": 0.02,
+    "box_precision_below_tau_low": 0.014,
+    "boxes_on_undetectable_foods_named_as_something_else": 30
+  },
+  "bd_test": {
+    "image_level": {
+      "tau_0.25": {
+        "precision": 0.17,
+        "recall_on_detectable": 0.012,
+        "true_foods": 1708,
+        "true_foods_detectable": 1437,
+        "coverage": 0.841
+      },
+      "tau_0.4": {
+        "precision": 0.123,
+        "recall_on_detectable": 0.006,
+        "true_foods": 1708,
+        "true_foods_detectable": 1437,
+        "coverage": 0.841
+      },
+      "tau_0.5": {
+        "precision": 0.163,
+        "recall_on_detectable": 0.005,
+        "true_foods": 1708,
+        "true_foods_detectable": 1437,
+        "coverage": 0.841
+      },
+      "tau_0.45": {
+        "precision": 0.157,
+        "recall_on_detectable": 0.006,
+        "true_foods": 1708,
+        "true_foods_detectable": 1437,
+        "coverage": 0.841
+      },
+      "tau_0.8": {
+        "precision": 0.2,
+        "recall_on_detectable": 0.001,
+        "true_foods": 1708,
+        "true_foods_detectable": 1437,
+        "coverage": 0.841
+      }
+    },
+    "box_outcomes": {
+      "spurious": 792,
+      "confused": 134,
+      "correct": 21
+    },
+    "box_precision_by_confidence": [
+      {
+        "conf_from": 0.05,
+        "n": 512,
+        "precision": 0.021
+      },
+      {
+        "conf_from": 0.15,
+        "n": 155,
+        "precision": 0.019
+      },
+      {
+        "conf_from": 0.25,
+        "n": 77,
+        "precision": 0.026
+      },
+      {
+        "conf_from": 0.35,
+        "n": 73,
+        "precision": 0.041
+      },
+      {
+        "conf_from": 0.45,
+        "n": 41,
+        "precision": 0.0
+      },
+      {
+        "conf_from": 0.55,
+        "n": 39,
+        "precision": 0.026
+      },
+      {
+        "conf_from": 0.65,
+        "n": 20,
+        "precision": 0.05
+      },
+      {
+        "conf_from": 0.75,
+        "n": 21,
+        "precision": 0.0
+      },
+      {
+        "conf_from": 0.85,
+        "n": 9,
+        "precision": 0.0
+      },
+      {
+        "conf_from": 0.95,
+        "n": 0,
+        "precision": null
+      }
+    ],
+    "confidence_by_outcome": {
+      "confused": {
+        "p10": 0.062,
+        "median": 0.131,
+        "p90": 0.527
+      },
+      "correct": {
+        "p10": 0.063,
+        "median": 0.142,
+        "p90": 0.396
+      },
+      "spurious": {
+        "p10": 0.06,
+        "median": 0.137,
+        "p90": 0.542
+      }
+    },
+    "box_precision_at_tau_high": 0.0,
+    "box_precision_between_taus": 0.018,
+    "box_precision_below_tau_low": 0.023,
+    "boxes_on_undetectable_foods_named_as_something_else": 32
+  },
+  "observed_confusion_pairs_ge3": [
+    [
+      "Onion (Pyaz)",
+      "Tomato, ripe",
+      16
+    ],
+    [
+      "Bottle gourd (Lauki)",
+      "Cabbage",
+      4
+    ],
+    [
+      "Bitter gourd (Karela)",
+      "Coriander leaves (Dhania)",
+      4
+    ],
+    [
+      "Cabbage",
+      "Cucumber",
+      4
+    ],
+    [
+      "Cabbage",
+      "Plantain, green (Raw banana)",
+      3
+    ],
+    [
+      "Brinjal (Eggplant)",
+      "Cucumber",
+      3
+    ]
+  ],
+  "caveat": "rf_test is the detector's own test split (in-distribution). bd sets are independent but cover only part of the detector's classes (and contain foods it cannot name); produce photographed at vendor stalls, not in home kitchens. Thresholds were chosen on bd_valid only."
+}

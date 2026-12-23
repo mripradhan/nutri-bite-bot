@@ -1,0 +1,61 @@
+{
+  "_about": "Revision 4, C4: Roboflow detector ai-project-pji0a/ingredient-detection-5uzov (deployed: version 5) class -> IFCT 2017 name; null = no IFCT entry (blocked as unsupported, never mapped silently). Class list and counts fetched from the Roboflow API on 2026-12-23.",
+  "detector": {
+    "project": "ai-project-pji0a/ingredient-detection-5uzov",
+    "deployed_version": 5,
+    "license": "CC BY 4.0",
+    "public": true,
+    "v5_images": 1260,
+    "v5_splits": {
+      "train": 887,
+      "valid": 250,
+      "test": 123
+    },
+    "v5_reported_metrics_roboflow": {
+      "mAP50": 90.99,
+      "precision": 84.8,
+      "recall": 92.85
+    },
+    "note": "v5 metrics are Roboflow's own, on its in-distribution validation split; not independent."
+  },
+  "unsupported_reasons": {
+    "butter": "not in IFCT (ghee is the nearest dairy fat; user must choose)",
+    "lemon": "neutral item for the verifier, not an IFCT food",
+    "basil": "not in IFCT",
+    "bread": "processed food, not in IFCT (wheat flour is the nearest; user must choose)",
+    "bgar": "class with 0 annotations in the project (label noise)"
+  },
+  "mapping_notes": {
+    "chillies": "may be red or green; mapped to green chillies, confirmation required at medium confidence",
+    "egg": "raw and boiled egg differ little in the five tracked nutrients",
+    "milk": "cow vs buffalo milk is a look-alike group, so it always goes to confirmation"
+  },
+  "map": {
+    "apple": "Apple",
+    "bitter gourd": "Bitter gourd (Karela)",
+    "lettuce": "Lettuce",
+    "pumpkin": "Pumpkin (Kaddu)",
+    "okra": "Ladies finger (Bhindi/Okra)",
+    "butter": null,
+    "lemon": null,
+    "basil": null,
+    "watermelon": "Watermelon (Tarbooz)",
+    "chillies": "Green chillies (Hari mirch)",
+    "bgar": null,
+    "carrots": "Carrot (Gajar)",
+    "cauliflower": "Cauliflower (Phool gobhi)",
+    "capsicum": "Capsicum, green (Bell pepper)",
+    "coriander": "Coriander leaves (Dhania)",
+    "garlic": "Garlic (Lahsun)",
+    "cucumber": "Cucumber",
+    "bread": null,
+    "cabbage": "Cabbage",
+    "egg": "Egg, whole, boiled",
+    "ginger": "Ginger (Adrak)",
+    "potato": "Potato (Aloo)",
+    "milk": "Milk, cow (whole)",
+    "onion": "Onion (Pyaz)",
+    "brinjal": "Brinjal (Eggplant)",
+    "tomato": "Tomato, ripe"
+  }
+}

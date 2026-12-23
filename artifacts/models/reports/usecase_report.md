@@ -4,7 +4,7 @@ Model trained 2026-12-23T10:12:20+00:00, commit 9dac873.
 
 ## Model 1
 
-| Target | Tier (TabNet) | Guideline rules | P(low / moderate / high), calibrated | Severity | Top attributions |
+| Target | Tier (XGBoost) | Guideline rules | P(low / moderate / high), calibrated | Severity | Top attributions |
 |---|---|---|---|---|---|
 | sodium_sensitivity | MODERATE | high | 0.57 / 0.39 / 0.04 | 0.47 | sbp (0.45), dbp (0.12), has_htn (0.11) |
 | potassium_sensitivity | HIGH | high | 0.57 / 0.34 / 0.10 | 0.53 | serum_potassium (0.36), creatinine (0.22), fbs (0.12) |

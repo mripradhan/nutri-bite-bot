@@ -3,7 +3,7 @@ Regenerate the manuscript's clinical use case (Section 5) from the deployed syst
 so every number in that section comes from code rather than hand transcription.
 
   Model 1: per-target risk tier, calibrated outcome probabilities, severity score,
-           top TabNet attributions, and the guideline-rule baseline for the same patient
+           top attributions of the deployed risk model, and the guideline-rule baseline for the same patient
   Model 2: per-ingredient portion decisions from both implementations that exist in
            the repo (train_model2.PortionControlModel and the deployed app.py
            /api/recommend), with any disagreement flagged
@@ -28,6 +28,7 @@ from train_model1 import LabelGenerator
 
 ROOT = Path(__file__).resolve().parent.parent
 MODEL_DIR = ROOT / "artifacts" / "models"
+BACKEND_NAME = {"tabnet": "TabNet", "xgboost": "XGBoost"}
 OUT_DIR = MODEL_DIR / "reports"
 
 # Manuscript Section 5: 58-year-old male, CKD stage 3, uncontrolled HTN, no diabetes
@@ -99,7 +100,7 @@ def main():
     lines = ["# Clinical use case — regenerated from the deployed system", "",
              f"Model trained {report['model_manifest']['created_utc']}, commit {report['model_manifest']['git']['commit'][:7]}.", "",
              "## Model 1", "",
-             "| Target | Tier (TabNet) | Guideline rules | P(low / moderate / high), calibrated | Severity | Top attributions |",
+             f"| Target | Tier ({BACKEND_NAME[predictor.backend]}) | Guideline rules | P(low / moderate / high), calibrated | Severity | Top attributions |",
              "|---|---|---|---|---|---|"]
     for t in TARGETS:
         r = report["model1"][t]
