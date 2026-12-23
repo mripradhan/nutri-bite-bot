@@ -397,9 +397,9 @@ the deployed model (`run_all.sh` downstream).
 - **Attribution** (TreeSHAP, 5,000 test patients per target): each target's own condition flag or key lab
   ranks first. Sodium: has_htn, then SBP. Potassium: serum K, then creatinine. Protein: has_ckd.
   Carbohydrate: has_dm, then FBS.
-- **Footprint** (`reports/deployment_footprint.json`): 61 MB of boosters, about 250 ms per patient for all
-  four targets with attributions (CPU, 1 thread, measured with other jobs running: rerun on an idle machine
-  for the paper).
+- **Footprint** (`reports/deployment_footprint.json`): 61 MB of boosters, median 164 ms per patient for all
+  four targets with attributions (p95 177 ms; CPU, 1 thread, WSL on the authors' laptop), model load 6.6 s,
+  peak memory 912 MB.
 - **Disagreement analysis:** arms are now "deployed" (XGBoost), "tabnet" (tuned) and "rules". See
   `reports/evaluation/disagreement_*`.
 

@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T14:16:50+00:00",
+  "generated_utc": "2026-12-23T14:52:01+00:00",
   "device": "cpu (1 thread)",
   "risk_model": "xgboost",
   "n_targets": 4,
@@ -15,15 +15,15 @@
     "ifct_database_csv": 0.008,
     "total_model_artifacts": 63.28
   },
-  "model_load_seconds": 5.75,
-  "peak_process_rss_mb": 912.3,
-  "rss_growth_during_load_mb": 884.5,
+  "model_load_seconds": 6.58,
+  "peak_process_rss_mb": 911.8,
+  "rss_growth_during_load_mb": 884.1,
   "inference_ms_per_patient_all_4_targets": {
     "n": 200,
-    "mean": 251.78,
-    "median": 248.3,
-    "p95": 308.93,
-    "min": 175.98,
-    "max": 349.31
+    "mean": 164.69,
+    "median": 163.57,
+    "p95": 177.09,
+    "min": 154.58,
+    "max": 209.4
   }
 }
