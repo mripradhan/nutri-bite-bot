@@ -66,3 +66,11 @@ uploadedimages/
 rev2last/
 revision2final/
 .claude/
+
+# local copies of the Revision 3 submission and letter drafts (kept outside version control)
+rev3/
+rev3overleaf/
+Revision3_TabNetDrivenDL_Final/
+revision3_response_*.md
+# TypeScript incremental build cache
+*.tsbuildinfo

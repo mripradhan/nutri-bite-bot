@@ -62,7 +62,8 @@ with open(os.path.join(MODEL_DIR, "manifest.json"), encoding="utf-8") as _f:
 RISK_MODEL = (os.getenv("RISK_MODEL") or DEPLOYED_BACKEND).strip().lower()
 _DEFAULT_RISK_DIRS = {
     "tabnet": os.path.join(BASE_DIR, "artifacts", "models_r4", "tabnet_tuned"),
-    "xgboost": os.path.join(BASE_DIR, "artifacts", "models_r4", "xgboost_tuned"),
+    # the tuned ordinal XGBoost was promoted, byte-identical, to artifacts/models
+    "xgboost": MODEL_DIR,
 }
 _DEFAULT_RISK_DIRS[DEPLOYED_BACKEND] = MODEL_DIR
 if RISK_MODEL not in _DEFAULT_RISK_DIRS:

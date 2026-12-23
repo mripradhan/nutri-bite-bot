@@ -149,9 +149,9 @@ stage_rescore() {
   run mono_deployed $PY monotonicity_check.py --model-dir ../artifacts/models --label deployed_xgboost
   run mono_legacy_tabnet $PY monotonicity_check.py --model-dir ../artifacts/models/_legacy_pre_revision4 \
                                 --label deployed_tabnet_legacy
-  for m in tabnet_tuned xgboost_tuned; do
-    run "mono_$m" $PY monotonicity_check.py --model-dir "../artifacts/models_r4/$m" --label "r4_$m"
-  done
+  run mono_tabnet_tuned $PY monotonicity_check.py --model-dir ../artifacts/models_r4/tabnet_tuned --label r4_tabnet_tuned
+  # the tuned XGBoost lives in artifacts/models after promotion (byte-identical); same label as before
+  run mono_xgboost_tuned $PY monotonicity_check.py --model-dir ../artifacts/models --label r4_xgboost_tuned
 }
 
 stage_checksums() { need_mimic || return 0; run checksums $PY mimic_checksums.py; }

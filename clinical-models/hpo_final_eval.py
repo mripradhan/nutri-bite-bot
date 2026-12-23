@@ -98,7 +98,13 @@ def stage_cv(args):
 def stage_preds(args):
     df = load_frames(args.tag)
     test = df[df.split == "test"].reset_index(drop=True)
-    preds = {a: load_predictor(R4 / f"{a}{args.suffix}") for a in ("tabnet", "xgboost")}
+    def model_dir(a):
+        d = R4 / f"{a}{args.suffix}"
+        # revision 4 promoted the tuned XGBoost, byte-identical, to artifacts/models (run_all.sh promote)
+        if not d.exists() and a == "xgboost" and args.suffix == "_tuned":
+            d = ROOT / "artifacts" / "models"
+        return d
+    preds = {a: load_predictor(model_dir(a)) for a in ("tabnet", "xgboost")}
     for a, p in preds.items():
         if not (p.manifest.get("metrics") or {}).get("test"):
             print(f"note: {a}{args.suffix} manifest has no test metrics (trained without --evaluate-test)")
