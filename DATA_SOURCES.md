@@ -1,7 +1,7 @@
 # Data sources, licences and what this repository releases
 
 Each source below lists what we use, its licence or access terms, and what this repository and the
-supplementary archive contain from it. Anything marked **to verify** must be checked before the Zenodo release.
+supplementary archive contain from it. Anything marked **action needed** must be settled before the Zenodo release.
 
 ## MIMIC-IV v3.1 (clinical cohort for the risk model)
 
@@ -10,9 +10,21 @@ supplementary archive contain from it. Anything marked **to verify** must be che
   Row-level data must not be redistributed.
 - **Released here:** code only (`clinical-models/mimic_extract.py`, `cohort_data.py`, training and evaluation scripts) plus
   aggregate results. Counts below 10 are reported as "<10". The cohort parquet, the splits and any per-patient
-  output stay local (`data/derived/` is git-ignored). Trained model weights are released. They are fitted on
-  MIMIC-IV, so **to verify:** that releasing them is consistent with the data use agreement (PhysioNet's guidance on
-  sharing models trained on credentialed data).
+  output stay local (`data/derived/` is git-ignored).
+- **Trained weights: action needed.** PhysioNet's guidance for MIMIC-IV says derived datasets and models should be
+  treated as containing sensitive information and, if shared, shared on PhysioNet under the same agreement as the
+  source data (checked 2026-12-23; see the MIMIC-IV and Clinical-T5 / ClinicalBERT pages on physionet.org).
+  The weights in `artifacts/models/` (deployed XGBoost), `artifacts/models/_legacy_pre_revision*` and
+  `artifacts/models_r4/` (tuned TabNet) are trained on MIMIC-IV, and the GitHub repository is public; the
+  Hugging Face Space also serves the deployed model. Options, for the authors to decide:
+  1. Publish the weights on PhysioNet as a credentialed-access model and remove them from the public repository,
+     Space and Zenodo package (keep code, configs, aggregate reports and checksums). Removing them from git
+     history needs a history rewrite.
+  2. Ask PhysioNet (or the MIMIC team) whether small tabular models on 14 aggregate features may be released
+     openly, and keep them public only with that answer in writing.
+  Until then, leave the weights out of the Zenodo release.
+- **No MIMIC data goes to the language model:** every recipe case sent to Groq is a synthetic profile (the data
+  use agreement forbids sending MIMIC data to third-party APIs).
 - **Reproduction:** with PhysioNet access, `./run_all.sh`; without it, `./run_all.sh --skip-mimic` regenerates
   everything that does not need the cohort, and `artifacts/mimic_output_checksums.json` (SHA-256 of the MIMIC-derived outputs) covers the rest.
 
@@ -22,8 +34,11 @@ supplementary archive contain from it. Anything marked **to verify** must be che
   National Institute of Nutrition (ICMR), Hyderabad.
 - **Used:** per-100 g values of 101 foods (`clinical-models/ifct_database.csv`) for energy, protein,
   carbohydrate, sodium, potassium and phosphorus, extracted by `clinical-models/extract_ifct.py`.
-- **Terms: to verify.** The tables are a copyrighted NIN publication. Confirm that redistributing a 101-food
-  extract with citation is permitted, or release the extraction script and food codes instead of the values.
+- **Terms: action needed.** The book's copyright notice (© 2017 NIN, ICMR) forbids storing or reproducing the
+  tables electronically to create a product without NIN's prior written permission. Free access to the PDF is not
+  a licence. `clinical-models/ifct_database.csv` (101 foods) is in the public repository and the Docker image.
+  Options: request written permission from NIN, Hyderabad (preferred, since the app needs the values); or, for the
+  Zenodo package, ship only `extract_ifct.py` and the IFCT food codes so users build the CSV from their own copy.
 
 ## Ingredient detector: Roboflow project `ingredient-detection-5uzov`, version 5
 
@@ -51,8 +66,10 @@ supplementary archive contain from it. Anything marked **to verify** must be che
 - **Model:** `openai/gpt-oss-120b` through the Groq API (as recorded in each run's summary).
 - **Released here:** the synthetic cases, the drafts the evaluation scripts logged and their verdicts. No patient
   data is sent to the API: every recipe case is a synthetic profile.
-- Model and API terms apply to the outputs; **to verify** that publishing logged drafts is permitted under the
-  provider's terms in force at release time.
+- **Terms: low risk, keep a note.** gpt-oss-120b is released under Apache 2.0. Groq's Services Agreement counts
+  data derived from the customer's use as Customer Data; no clause found that restricts publishing outputs, but no
+  explicit ownership clause either (checked 2026-12-23, console.groq.com/docs/legal). Publishing the synthetic
+  drafts for research is reasonable; re-check the terms at release.
 
 ## Material written for this project
 

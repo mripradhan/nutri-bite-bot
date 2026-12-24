@@ -292,6 +292,25 @@ the stricter of the two ceilings is used, and the response lists every assumed v
 - Reading: the policy trades looser ceilings for stricter ones. The permissive cases that remain are patients
   whose measured eGFR is below the conservative value. The values need the clinician's sign-off.
 
+### 5.3b Live recipe generation with the whole-recipe verifier (C3; replaces the Revision 3 240-case figures)
+Source: `artifacts/models/reports/recipe_verifier_eval_r4/summary.json` (`recipe_verifier_eval_at_scale.py`).
+240<!--num:live_n_cases--> synthetic cases (24 profiles × 10 ingredient sets, 72 with exclusions, 30 per
+condition stratum), real `openai/gpt-oss-120b` through the unmodified `/api/generate-recipe` route, run over
+2026-12-23/24 (two API keys; same model throughout).
+- **First draft failed the verifier:** 17<!--num:live_first_fail_n--> of 240, 7.1%<!--num:live_first_fail_pct-->
+  (95% CI 4.5<!--num:live_first_fail_ci_lo-->–11.1%<!--num:live_first_fail_ci_hi-->). Causes: a food not in the
+  list 13<!--num:live_fail_not_in_list--> (mostly "serve with" items or synonyms of unlisted foods), a quantity not
+  attributable to a listed ingredient 3, an addition without a quantity 1. No first-draft quantity exceeded its
+  ceiling, and no first draft exceeded the meal budget.
+- **Delivered:** 223<!--num:live_verified_first--> verified first time, 17<!--num:live_verified_regen--> after
+  regeneration, 0<!--num:live_template--> template fallbacks (95% upper bound 1.6%<!--num:live_template_ci_hi-->).
+- **In delivered recipes:** 0<!--num:live_delivered_violations--> of 1389<!--num:live_delivered_quantities-->
+  quantities over a ceiling; 0<!--num:live_over_meal_budget--> recipes over the meal budget.
+- **Compared with Revision 3** (old ingredient-list-only verifier): 29/240 first drafts failed (12.1%). The new
+  verifier is stricter, yet fewer drafts fail, because the prompt now states the whole-recipe rules.
+- **Caveat for the text:** delivered recipes pass the verifier by construction, so "0 violations delivered" is
+  not independent evidence. The independent evidence is the frozen benchmark, still to come.
+
 ### 5.4 Recipe-level budgets
 Source: `artifacts/models/reports/recipe_total_budget_eval/summary.json`.
 - **Unchanged:** 240/240 cases over a meal budget with every ingredient at its ceiling, and **0/240**

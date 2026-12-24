@@ -1243,3 +1243,86 @@ numbers:
   decimals: 1
   scale: 100
   script: clinical-models/robustness_test.py
+# ── live Groq evaluation with the revision 4 whole-recipe verifier (C3) ──
+- id: live_n_cases
+  value: '240'
+  file: artifacts/models/reports/recipe_verifier_eval_r4/summary.json
+  path: [n_cases_attempted]
+  decimals: 0
+  script: clinical-models/recipe_verifier_eval_at_scale.py
+- id: live_first_fail_n
+  value: '17'
+  file: artifacts/models/reports/recipe_verifier_eval_r4/summary.json
+  path: [first_attempt, n_fail]
+  decimals: 0
+  script: clinical-models/recipe_verifier_eval_at_scale.py
+- id: live_first_fail_pct
+  value: '7.1'
+  file: artifacts/models/reports/recipe_verifier_eval_r4/summary.json
+  path: [first_attempt, fail_rate]
+  decimals: 1
+  scale: 100
+  script: clinical-models/recipe_verifier_eval_at_scale.py
+- id: live_first_fail_ci_lo
+  value: '4.5'
+  file: artifacts/models/reports/recipe_verifier_eval_r4/summary.json
+  path: [first_attempt, fail_ci95, 0]
+  decimals: 1
+  scale: 100
+  script: clinical-models/recipe_verifier_eval_at_scale.py
+- id: live_first_fail_ci_hi
+  value: '11.1'
+  file: artifacts/models/reports/recipe_verifier_eval_r4/summary.json
+  path: [first_attempt, fail_ci95, 1]
+  decimals: 1
+  scale: 100
+  script: clinical-models/recipe_verifier_eval_at_scale.py
+- id: live_fail_not_in_list
+  value: '13'
+  file: artifacts/models/reports/recipe_verifier_eval_r4/summary.json
+  path: [first_attempt, issue_type_case_counts, ingredient_not_in_list]
+  decimals: 0
+  script: clinical-models/recipe_verifier_eval_at_scale.py
+- id: live_verified_first
+  value: '223'
+  file: artifacts/models/reports/recipe_verifier_eval_r4/summary.json
+  path: [delivered, verified]
+  decimals: 0
+  script: clinical-models/recipe_verifier_eval_at_scale.py
+- id: live_verified_regen
+  value: '17'
+  file: artifacts/models/reports/recipe_verifier_eval_r4/summary.json
+  path: [delivered, verified_after_regeneration]
+  decimals: 0
+  script: clinical-models/recipe_verifier_eval_at_scale.py
+- id: live_template
+  value: '0'
+  file: artifacts/models/reports/recipe_verifier_eval_r4/summary.json
+  path: [delivered, template_fallback]
+  decimals: 0
+  script: clinical-models/recipe_verifier_eval_at_scale.py
+- id: live_template_ci_hi
+  value: '1.6'
+  file: artifacts/models/reports/recipe_verifier_eval_r4/summary.json
+  path: [delivered, template_rate_ci95, 1]
+  decimals: 1
+  scale: 100
+  script: clinical-models/recipe_verifier_eval_at_scale.py
+- id: live_delivered_quantities
+  value: '1389'
+  file: artifacts/models/reports/recipe_verifier_eval_r4/summary.json
+  path: [delivered, quantities_in_delivered_recipes]
+  decimals: 0
+  script: clinical-models/recipe_verifier_eval_at_scale.py
+- id: live_delivered_violations
+  value: '0'
+  file: artifacts/models/reports/recipe_verifier_eval_r4/summary.json
+  path: [delivered, violations_in_delivered_recipes]
+  decimals: 0
+  script: clinical-models/recipe_verifier_eval_at_scale.py
+- id: live_over_meal_budget
+  value: '0'
+  file: artifacts/models/reports/recipe_verifier_eval_r4/summary.json
+  path: [recipe_level_totals, delivered_recipes_over_meal_budget]
+  decimals: 0
+  script: clinical-models/recipe_verifier_eval_at_scale.py

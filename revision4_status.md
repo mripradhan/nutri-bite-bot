@@ -1,11 +1,11 @@
 # Revision 4 status: what is done and what is left
 
-Status on 2026-12-23, branch `revision-4` (3 commits not yet pushed). This covers Reviewer 2's comments
+Status on 2026-12-24, branch `revision-4` (5 commits not yet pushed once this one is in). This covers Reviewer 2's comments
 C1–C5. Details are in `revision4_plan.md` (the plan) and `revision4_manuscript_handover.md` (numbers for
 the manuscript).
 
 **Summary.** All the code, analyses and reproducibility tooling that M can do alone are done. The live
-Groq run is about 40% through, limited by the daily quota. What remains is people's work: the independent
+Groq run is complete. What remains is people's work: the independent
 benchmark cases, the clinician sign-offs and reviews, four decisions, the manuscript and response letter, and
 the release.
 
@@ -54,24 +54,12 @@ the release.
 - Benchmark harness `verifier_benchmark_r4.py` (validate → freeze by hash → score with Wilson CIs), `benchmark_r4/AUTHOR_GUIDE.md`, and a blind packet of 20 real model drafts.
 - Adequacy and feasibility evaluation (`recipe_adequacy_eval.py`, table S12).
 
-**In progress**
-- **Live evaluation with the real Groq model** (`openai/gpt-oss-120b`): 94 of 240 cases done, stopped by the free-tier daily quota. So far:
-
-  | Measure | Result |
-  |---|---|
-  | First drafts failing the verifier | 7/94 (7.5%, 95% CI 3.7–14.6%): 4 unlisted food, 3 unattributed quantity |
-  | Delivered after regeneration | 7, all verified |
-  | Template fallbacks | 0 |
-  | Quantities over a ceiling in delivered recipes | 0/563 |
-
-  Resume each day from `clinical-models/` (it continues where it stopped):
-  `python3 recipe_verifier_eval_at_scale.py --run --sleep 3 --out-dir ../artifacts/models/reports/recipe_verifier_eval_r4`
-  About two more days of quota. Then add the results to the ledger and commit (the folder is not committed yet).
+- **Live evaluation with the real Groq model** (`openai/gpt-oss-120b`, 240 cases, `reports/recipe_verifier_eval_r4/`): first drafts failing 17/240 (7.1%, 95% CI 4.5–11.1%; Revision 3: 12.1%); delivered 223 verified first time, 17 after regeneration, 0 templates; 0/1,389 delivered quantities over a ceiling, 0 recipes over the meal budget. In the ledger and handover Section 5.3b.
 
 **Left**
 - [ ] **G or the clinician writes the benchmark cases** (at least 15 in each of 11 categories) and labels the 20 live drafts. M then freezes and scores them. This is the main open item for the reviewer.
 - [ ] Optional: a second annotator on a blind subset.
-- [ ] Optional: the `--audit` pass on the live run (more quota).
+- [ ] Optional: the `--audit` pass on the live run (an independent model-mediated re-check; uses quota).
 - [ ] D1.
 - [ ] Clinician rates 20 recipes (clinician slot 3).
 - [ ] Manuscript text (G).
@@ -112,13 +100,16 @@ the release.
 
 **Done**
 - `run_all.sh` regenerates everything in order (`--skip-mimic` for people without PhysioNet access). MIMIC outputs are released as scripts plus checksums only.
-- Numbers ledger `artifacts/numbers_ledger.yaml` (189 entries) and `scripts/check_numbers.py`, run by tests and by `run_all.sh`. The handover doc has 22 tagged numbers, all matching.
+- Numbers ledger `artifacts/numbers_ledger.yaml` (202 entries) and `scripts/check_numbers.py`, run by tests and by `run_all.sh`. The handover doc has 44 tagged numbers, all matching.
 - Supplement tables S3–S6 (`export_r4_supplement.py`) and S7–S13 (`export_c34_supplement.py`) in `artifacts/models/reports/supplement/`, all compile.
 - Licence and attribution notes: `DATA_SOURCES.md` (MIMIC-IV, IFCT 2017, Roboflow project, Bangladesh dataset, Groq model). Images are not redistributed.
 
 **Left**
 - [ ] Tag every number in the manuscript, supplement and letter once G has written them: `\lnum{id}{value}` in LaTeX (preamble: `\newcommand{\lnum}[2]{#2}`), `value<!--num:id-->` in Markdown. `check_numbers.py --suggest` lists untagged values.
-- [ ] Resolve the three **to verify** items in `DATA_SOURCES.md`: releasing weights trained on MIMIC-IV, redistributing the IFCT 101-food extract, and publishing logged LLM drafts.
+- [ ] **Decide the two "action needed" items in `DATA_SOURCES.md`** (checked 2026-12-23):
+  - MIMIC-trained weights are in the public GitHub repo and the Hugging Face Space, but PhysioNet says derived models should be shared only on PhysioNet under the same agreement. Move them to PhysioNet credentialed access, or get PhysioNet's written OK. Keep them out of Zenodo meanwhile.
+  - IFCT 2017 is © NIN, and electronic reproduction needs NIN's written permission; `ifct_database.csv` is public. Request permission, or ship only the extraction script.
+  - Groq drafts: low risk (gpt-oss-120b is Apache 2.0); re-check the terms at release.
 - [ ] Package the supplementary archive (tables, configs, ledger) once the manuscript numbers are final.
 - [ ] **Zenodo release** (public: confirm before publishing).
 - [ ] Push `revision-4` from a Windows terminal: `git push origin revision-4`.
@@ -130,7 +121,7 @@ the release.
 |---|---|
 | **G** | Benchmark cases + live-draft labels; manuscript and letter (C1–C4); title; Table 6 restructure; D1 and D4 with the clinician |
 | **Clinician** | Sign-offs: constraint table, budget provenance, missing-input values; D1, D2; rate 20 recipes; optional second annotator |
-| **M** | Resume the live Groq run daily and record it; freeze and score the benchmark when delivered; tag manuscript numbers; `DATA_SOURCES.md` checks; supplement archive; push; Zenodo (after confirmation) |
+| **M** | Freeze and score the benchmark when delivered; tag manuscript numbers; `DATA_SOURCES.md` checks; supplement archive; push; Zenodo (after confirmation) |
 
 ## How to check everything
 

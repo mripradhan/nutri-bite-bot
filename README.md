@@ -199,16 +199,14 @@ artifacts/models_r4/tabnet_tuned/          # comparison model, same layout with 
 
 ### Recipe Verifier Evaluation
 
-The deployed verifier was exercised through the unmodified `/api/generate-recipe` route over 240 synthetic
-illustrative profiles (24 profiles x 10 ingredient sets, 72 with exclusions; not MIMIC-IV patients) with
+The deployed whole-recipe verifier was exercised through the unmodified `/api/generate-recipe` route over 240
+synthetic illustrative profiles (24 profiles x 10 ingredient sets, 72 with exclusions; not MIMIC-IV patients) with
 `openai/gpt-oss-120b` (`clinical-models/recipe_verifier_eval_at_scale.py`; results in
-`artifacts/models/reports/recipe_verifier_eval/`):
+`artifacts/models/reports/recipe_verifier_eval_r4/`):
 
-- The model's first draft failed the verifier in 29/240 cases (12.1%, 95% CI 8.6–16.8%), mostly unknown ingredient names or unparseable lines; none of the 1,317 listed first-draft quantities exceeded its ceiling.
-- Delivered: 211 verified first time, 29 verified after regeneration, 0 template fallbacks.
-- 0/1,374 quantities in delivered recipes exceeded a ceiling (95% upper bound 0.22%). Because delivered recipes pass the verifier by construction, this is not independent evidence; a separate model-mediated audit of 237 recipes also found 0/1,376 over-ceiling quantities.
-
-These are revision 3 figures with the earlier ingredient-list-only verifier; the revision 4 rerun with the whole-recipe verifier is in `artifacts/models/reports/recipe_verifier_eval_r4/`.
+- The model's first draft failed the verifier in 17/240 cases (7.1%, 95% CI 4.5–11.1%), mostly a food not in the ingredient list; no first-draft quantity exceeded its ceiling and no first draft exceeded the meal budget.
+- Delivered: 223 verified first time, 17 verified after regeneration, 0 template fallbacks.
+- 0/1,389 quantities in delivered recipes exceeded a ceiling and 0 recipes exceeded the meal budget. Because delivered recipes pass the verifier by construction, this is not independent evidence; the independent benchmark is in `clinical-models/benchmark_r4/`.
 
 This is an engineering check that the generator respects the *computed* ceilings. It does not show the ceilings are clinically appropriate: no dietitian rating or outcome data have been collected. See `dietitian_validation_protocol.md`.
 

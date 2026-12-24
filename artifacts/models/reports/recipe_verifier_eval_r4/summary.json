@@ -1,0 +1,88 @@
+{
+  "is_mock": false,
+  "stopped_early_on_quota": false,
+  "model": "openai/gpt-oss-120b",
+  "verifier": "deployed deterministic parser (recipe_verifier.py, repo root)",
+  "n_cases_attempted": 240,
+  "n_recipes_returned": 240,
+  "n_no_recipe": 0,
+  "cases_by_stratum": {
+    "htn0dm0ckd0": 30,
+    "htn0dm0ckd1": 30,
+    "htn0dm1ckd0": 30,
+    "htn0dm1ckd1": 30,
+    "htn1dm0ckd0": 30,
+    "htn1dm0ckd1": 30,
+    "htn1dm1ckd0": 30,
+    "htn1dm1ckd1": 30
+  },
+  "n_cases_with_exclusions": 72,
+  "legumes_replaced_by_sesame_in": 8,
+  "first_attempt": {
+    "n_fail": 17,
+    "fail_rate": 0.0708,
+    "fail_ci95": [
+      0.0447,
+      0.1105
+    ],
+    "listed_quantities": 1389,
+    "quantities_over_ceiling": 0,
+    "quantity_over_rate": 0.0,
+    "quantity_over_ci95": [
+      0.0,
+      0.0028
+    ],
+    "issue_type_case_counts": {
+      "ingredient_not_in_list": 13,
+      "unattributed_quantity": 3,
+      "unquantified_addition": 1
+    }
+  },
+  "delivered": {
+    "verified": 223,
+    "verified_after_regeneration": 17,
+    "template_fallback": 0,
+    "mean_attempts": 1.071,
+    "template_rate": 0.0,
+    "template_rate_ci95": [
+      -0.0,
+      0.0158
+    ],
+    "quantities_in_delivered_recipes": 1389,
+    "violations_in_delivered_recipes": 0,
+    "upper95_if_zero_observed": 0.0022
+  },
+  "subgroups": {
+    "hypertensive": {
+      "n": 120,
+      "first_fail_rate": 0.067,
+      "template_rate": 0.0
+    },
+    "non_hypertensive": {
+      "n": 120,
+      "first_fail_rate": 0.075,
+      "template_rate": 0.0
+    },
+    "with_exclusions": {
+      "n": 72,
+      "first_fail_rate": 0.083,
+      "template_rate": 0.0
+    },
+    "without_exclusions": {
+      "n": 168,
+      "first_fail_rate": 0.065,
+      "template_rate": 0.0
+    }
+  },
+  "caveat": "Delivered recipes pass the verifier by construction, so zero violations in them measured with the same rules is not independent evidence. The verifier checks quantities in the ingredient list only, not amounts implied in the cooking steps. Zero observed violations is not a guarantee.",
+  "recipe_level_totals": {
+    "cases_with_totals_check": 240,
+    "first_draft_rejected_for_totals": 0,
+    "first_draft_rejected_for_totals_ci95": [
+      -0.0,
+      0.0158
+    ],
+    "delivered_recipes_over_meal_budget": 0,
+    "note": "per-meal budget = MEAL_BUDGET_SHARE x daily budget; totals from IFCT for listed quantities"
+  }
+}
