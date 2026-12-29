@@ -1,7 +1,7 @@
 _about: 'Revision 4 (C5) numbers ledger: every number reported in the manuscript, supplement and response letter, with the
   artifact and script that produce it. Checked by scripts/check_numbers.py (tests/test_numbers_ledger.py). Values are as printed;
   change a value only together with the documents that print it.'
-documents: [revision4_manuscript_handover.md]
+documents: [revision4_manuscript_handover.md, revision4_manuscript_drafts.md]
 numbers:
 - id: m1_na_xgb_f1
   value: '0.420'
@@ -1326,3 +1326,1523 @@ numbers:
   path: [recipe_level_totals, delivered_recipes_over_meal_budget]
   decimals: 0
   script: clinical-models/recipe_verifier_eval_at_scale.py
+# --- added 2026-12-29 for revision4_manuscript_drafts.md (C1, C2a) ---
+- id: cmp_na_cv_f1_tabnet
+  value: '0.394'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: cv, target: sodium_sensitivity, metric: f1_macro}, tabnet]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_na_cv_f1_xgb
+  value: '0.416'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: cv, target: sodium_sensitivity, metric: f1_macro}, xgboost]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_na_test_f1_tabnet
+  value: '0.389'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: sodium_sensitivity, metric: f1_macro}, tabnet]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_na_test_f1_xgb
+  value: '0.420'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: sodium_sensitivity, metric: f1_macro}, xgboost]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: m1_na_n
+  value: '40645'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, sodium_sensitivity, n]
+  decimals: 0
+  script: clinical-models/evaluate_model1.py
+- id: m1_na_xgb_auroc_lo
+  value: '0.750'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, sodium_sensitivity, ci95, xgboost, auroc_ovr_macro, 0]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_na_xgb_auroc_hi
+  value: '0.765'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, sodium_sensitivity, ci95, xgboost, auroc_ovr_macro, 1]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_na_rules_f1_lo
+  value: '0.361'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, sodium_sensitivity, ci95, rules, f1_macro, 0]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_na_rules_f1_hi
+  value: '0.382'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, sodium_sensitivity, ci95, rules, f1_macro, 1]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_na_rules_balacc
+  value: '0.458'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, sodium_sensitivity, point, rules, balanced_accuracy]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_na_ece_bal
+  value: '0.100'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, sodium_sensitivity, calibration, ece_balanced_scores]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: td_na_tabnet_stab
+  value: '0.945'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [attribution, sodium_sensitivity, tabnet_attention, stability_top3_jaccard_mean]
+  decimals: 3
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: td_na_tabnet_faith
+  value: '86.4'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [attribution, sodium_sensitivity, tabnet_attention, k3, pct_patients_top_gt_random]
+  decimals: 1
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: td_na_xgb_stab
+  value: '0.904'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [attribution, sodium_sensitivity, xgboost_treeshap, stability_top3_jaccard_mean]
+  decimals: 3
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: td_na_xgb_faith
+  value: '88.5'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [attribution, sodium_sensitivity, xgboost_treeshap, k3, pct_patients_top_gt_random]
+  decimals: 1
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: cmp_k_cv_f1_tabnet
+  value: '0.411'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: cv, target: potassium_sensitivity, metric: f1_macro}, tabnet]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_k_cv_f1_xgb
+  value: '0.422'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: cv, target: potassium_sensitivity, metric: f1_macro}, xgboost]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_k_test_f1_tabnet
+  value: '0.414'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: potassium_sensitivity, metric: f1_macro}, tabnet]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_k_test_f1_xgb
+  value: '0.424'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: potassium_sensitivity, metric: f1_macro}, xgboost]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: m1_k_n
+  value: '49803'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, potassium_sensitivity, n]
+  decimals: 0
+  script: clinical-models/evaluate_model1.py
+- id: m1_k_xgb_auroc_lo
+  value: '0.725'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, potassium_sensitivity, ci95, xgboost, auroc_ovr_macro, 0]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_k_xgb_auroc_hi
+  value: '0.739'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, potassium_sensitivity, ci95, xgboost, auroc_ovr_macro, 1]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_k_rules_f1_lo
+  value: '0.380'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, potassium_sensitivity, ci95, rules, f1_macro, 0]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_k_rules_f1_hi
+  value: '0.392'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, potassium_sensitivity, ci95, rules, f1_macro, 1]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_k_rules_balacc
+  value: '0.464'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, potassium_sensitivity, point, rules, balanced_accuracy]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_k_ece_bal
+  value: '0.162'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, potassium_sensitivity, calibration, ece_balanced_scores]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: td_k_tabnet_stab
+  value: '0.904'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [attribution, potassium_sensitivity, tabnet_attention, stability_top3_jaccard_mean]
+  decimals: 3
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: td_k_tabnet_faith
+  value: '63.3'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [attribution, potassium_sensitivity, tabnet_attention, k3, pct_patients_top_gt_random]
+  decimals: 1
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: td_k_xgb_stab
+  value: '0.876'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [attribution, potassium_sensitivity, xgboost_treeshap, stability_top3_jaccard_mean]
+  decimals: 3
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: td_k_xgb_faith
+  value: '70.9'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [attribution, potassium_sensitivity, xgboost_treeshap, k3, pct_patients_top_gt_random]
+  decimals: 1
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: cmp_prot_cv_f1_tabnet
+  value: '0.405'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: cv, target: protein_restriction, metric: f1_macro}, tabnet]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_cv_f1_xgb
+  value: '0.419'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: cv, target: protein_restriction, metric: f1_macro}, xgboost]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_test_f1_tabnet
+  value: '0.405'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: protein_restriction, metric: f1_macro}, tabnet]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_test_f1_xgb
+  value: '0.414'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: protein_restriction, metric: f1_macro}, xgboost]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: m1_prot_n
+  value: '49705'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, protein_restriction, n]
+  decimals: 0
+  script: clinical-models/evaluate_model1.py
+- id: m1_prot_xgb_auroc_lo
+  value: '0.671'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, protein_restriction, ci95, xgboost, auroc_ovr_macro, 0]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_prot_xgb_auroc_hi
+  value: '0.685'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, protein_restriction, ci95, xgboost, auroc_ovr_macro, 1]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_prot_rules_f1_lo
+  value: '0.316'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, protein_restriction, ci95, rules, f1_macro, 0]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_prot_rules_f1_hi
+  value: '0.325'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, protein_restriction, ci95, rules, f1_macro, 1]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_prot_rules_balacc
+  value: '0.359'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, protein_restriction, point, rules, balanced_accuracy]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_prot_ece_bal
+  value: '0.155'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, protein_restriction, calibration, ece_balanced_scores]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: td_prot_tabnet_stab
+  value: '0.909'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [attribution, protein_restriction, tabnet_attention, stability_top3_jaccard_mean]
+  decimals: 3
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: td_prot_tabnet_faith
+  value: '70.2'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [attribution, protein_restriction, tabnet_attention, k3, pct_patients_top_gt_random]
+  decimals: 1
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: td_prot_xgb_stab
+  value: '0.863'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [attribution, protein_restriction, xgboost_treeshap, stability_top3_jaccard_mean]
+  decimals: 3
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: td_prot_xgb_faith
+  value: '75.9'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [attribution, protein_restriction, xgboost_treeshap, k3, pct_patients_top_gt_random]
+  decimals: 1
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: cmp_carb_cv_f1_tabnet
+  value: '0.502'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: cv, target: carb_sensitivity, metric: f1_macro}, tabnet]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_carb_cv_f1_xgb
+  value: '0.507'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: cv, target: carb_sensitivity, metric: f1_macro}, xgboost]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_carb_test_f1_tabnet
+  value: '0.508'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: carb_sensitivity, metric: f1_macro}, tabnet]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_carb_test_f1_xgb
+  value: '0.513'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: carb_sensitivity, metric: f1_macro}, xgboost]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: m1_carb_n
+  value: '49530'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, carb_sensitivity, n]
+  decimals: 0
+  script: clinical-models/evaluate_model1.py
+- id: m1_carb_xgb_auroc_lo
+  value: '0.774'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, carb_sensitivity, ci95, xgboost, auroc_ovr_macro, 0]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_carb_xgb_auroc_hi
+  value: '0.785'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, carb_sensitivity, ci95, xgboost, auroc_ovr_macro, 1]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_carb_rules_f1_lo
+  value: '0.312'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, carb_sensitivity, ci95, rules, f1_macro, 0]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_carb_rules_f1_hi
+  value: '0.322'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, carb_sensitivity, ci95, rules, f1_macro, 1]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_carb_rules_balacc
+  value: '0.425'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, carb_sensitivity, point, rules, balanced_accuracy]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: m1_carb_ece_bal
+  value: '0.149'
+  file: artifacts/models/reports/evaluation/summary.json
+  path: [targets, carb_sensitivity, calibration, ece_balanced_scores]
+  decimals: 3
+  script: clinical-models/evaluate_model1.py
+- id: td_carb_tabnet_stab
+  value: '0.988'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [attribution, carb_sensitivity, tabnet_attention, stability_top3_jaccard_mean]
+  decimals: 3
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: td_carb_tabnet_faith
+  value: '85.7'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [attribution, carb_sensitivity, tabnet_attention, k3, pct_patients_top_gt_random]
+  decimals: 1
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: td_carb_xgb_stab
+  value: '0.851'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [attribution, carb_sensitivity, xgboost_treeshap, stability_top3_jaccard_mean]
+  decimals: 3
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: td_carb_xgb_faith
+  value: '79.6'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [attribution, carb_sensitivity, xgboost_treeshap, k3, pct_patients_top_gt_random]
+  decimals: 1
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: cmp_prot_test_auchigh_tabnet
+  value: '0.657'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: protein_restriction, metric: auroc_high_vs_rest}, tabnet]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_test_auchigh_xgb
+  value: '0.611'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: protein_restriction, metric: auroc_high_vs_rest}, xgboost]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_test_auchigh_diff
+  value: '-0.046'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: protein_restriction, metric: auroc_high_vs_rest}, diff_xgb_minus_tabnet]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_test_auchigh_lo
+  value: '-0.061'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: protein_restriction, metric: auroc_high_vs_rest}, ci95_low]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_test_auchigh_hi
+  value: '-0.031'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: protein_restriction, metric: auroc_high_vs_rest}, ci95_high]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_test_auchigh_pholm
+  value: '0.000'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: protein_restriction, metric: auroc_high_vs_rest}, p_holm]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_cv_auroc_tabnet
+  value: '0.698'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: cv, target: protein_restriction, metric: auroc_ovr_macro}, tabnet]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_cv_auroc_xgb
+  value: '0.678'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: cv, target: protein_restriction, metric: auroc_ovr_macro}, xgboost]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_cv_auroc_diff
+  value: '-0.020'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: cv, target: protein_restriction, metric: auroc_ovr_macro}, diff_xgb_minus_tabnet]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_cv_auroc_lo
+  value: '-0.027'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: cv, target: protein_restriction, metric: auroc_ovr_macro}, ci95_low]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_cv_auroc_hi
+  value: '-0.014'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: cv, target: protein_restriction, metric: auroc_ovr_macro}, ci95_high]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_cv_auroc_pholm
+  value: '0.001'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: cv, target: protein_restriction, metric: auroc_ovr_macro}, p_holm]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_cv_balacc_tabnet
+  value: '0.505'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: cv, target: protein_restriction, metric: balanced_accuracy}, tabnet]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_cv_balacc_xgb
+  value: '0.483'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: cv, target: protein_restriction, metric: balanced_accuracy}, xgboost]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_cv_balacc_diff
+  value: '-0.022'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: cv, target: protein_restriction, metric: balanced_accuracy}, diff_xgb_minus_tabnet]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_cv_balacc_lo
+  value: '-0.029'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: cv, target: protein_restriction, metric: balanced_accuracy}, ci95_low]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_cv_balacc_hi
+  value: '-0.015'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: cv, target: protein_restriction, metric: balanced_accuracy}, ci95_high]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_cv_balacc_pholm
+  value: '0.001'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: cv, target: protein_restriction, metric: balanced_accuracy}, p_holm]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_test_balacc_tabnet
+  value: '0.499'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: protein_restriction, metric: balanced_accuracy}, tabnet]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_test_balacc_xgb
+  value: '0.479'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: protein_restriction, metric: balanced_accuracy}, xgboost]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_test_balacc_diff
+  value: '-0.020'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: protein_restriction, metric: balanced_accuracy}, diff_xgb_minus_tabnet]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_test_balacc_lo
+  value: '-0.028'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: protein_restriction, metric: balanced_accuracy}, ci95_low]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_test_balacc_hi
+  value: '-0.012'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: protein_restriction, metric: balanced_accuracy}, ci95_high]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_prot_test_balacc_pholm
+  value: '0.007'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: protein_restriction, metric: balanced_accuracy}, p_holm]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_k_test_balacc_tabnet
+  value: '0.478'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: potassium_sensitivity, metric: balanced_accuracy}, tabnet]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_k_test_balacc_xgb
+  value: '0.488'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: potassium_sensitivity, metric: balanced_accuracy}, xgboost]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_k_test_balacc_diff
+  value: '0.010'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: potassium_sensitivity, metric: balanced_accuracy}, diff_xgb_minus_tabnet]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_k_test_balacc_lo
+  value: '0.004'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: potassium_sensitivity, metric: balanced_accuracy}, ci95_low]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_k_test_balacc_hi
+  value: '0.016'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: potassium_sensitivity, metric: balanced_accuracy}, ci95_high]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: cmp_k_test_balacc_pholm
+  value: '0.007'
+  file: artifacts/models/reports/hpo/model_comparison_stats.json
+  path: [rows, {family: test, target: potassium_sensitivity, metric: balanced_accuracy}, p_holm]
+  decimals: 3
+  script: clinical-models/model_comparison_stats.py
+- id: td_ceil_tabnet_within25
+  value: '79.1'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [ceilings, vs_oracle_nutrient_bound_pairs, tabnet, pct_within_25pct]
+  decimals: 1
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: td_ceil_diff
+  value: '0.16'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [ceilings, diff_pct_within_xgb_minus_tabnet, point]
+  decimals: 2
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: td_ceil_diff_lo
+  value: '-0.05'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [ceilings, diff_pct_within_xgb_minus_tabnet, ci95_patient_bootstrap, 0]
+  decimals: 2
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: td_ceil_diff_hi
+  value: '0.35'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [ceilings, diff_pct_within_xgb_minus_tabnet, ci95_patient_bootstrap, 1]
+  decimals: 2
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: td_ceil_model_vs_model_within25
+  value: '98.7'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [ceilings, xgboost_vs_tabnet_pairs_bound_in_either, pct_within_25pct]
+  decimals: 1
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: td_lat_tabnet_attr_ms
+  value: '52.8'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [latency, tabnet_predict_plus_attention, median_ms]
+  decimals: 1
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: td_lat_xgb_attr_ms
+  value: '170.8'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [latency, xgboost_predict_plus_treeshap, median_ms]
+  decimals: 1
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: td_lat_tabnet_ms
+  value: '27.2'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [latency, tabnet_predict, median_ms]
+  decimals: 1
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: td_lat_xgb_ms
+  value: '21.8'
+  file: artifacts/models/reports/evaluation/tabnet_vs_xgb_downstream.json
+  path: [latency, xgboost_predict, median_ms]
+  decimals: 1
+  script: clinical-models/tabnet_vs_xgb_downstream.py
+- id: mono_rev3_na_sbp_pct
+  value: '23.6'
+  file: artifacts/models/reports/monotonicity/deployed_tabnet_legacy.json
+  path: [results, sodium_sensitivity, sbp, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_rev3_na_sbp_max
+  value: '0.39'
+  file: artifacts/models/reports/monotonicity/deployed_tabnet_legacy.json
+  path: [results, sodium_sensitivity, sbp, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_rev3_na_dbp_pct
+  value: '77.4'
+  file: artifacts/models/reports/monotonicity/deployed_tabnet_legacy.json
+  path: [results, sodium_sensitivity, dbp, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_rev3_na_dbp_max
+  value: '0.18'
+  file: artifacts/models/reports/monotonicity/deployed_tabnet_legacy.json
+  path: [results, sodium_sensitivity, dbp, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_rev3_k_serum_potassium_pct
+  value: '12.3'
+  file: artifacts/models/reports/monotonicity/deployed_tabnet_legacy.json
+  path: [results, potassium_sensitivity, serum_potassium, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_rev3_k_serum_potassium_max
+  value: '0.25'
+  file: artifacts/models/reports/monotonicity/deployed_tabnet_legacy.json
+  path: [results, potassium_sensitivity, serum_potassium, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_rev3_k_creatinine_pct
+  value: '66.3'
+  file: artifacts/models/reports/monotonicity/deployed_tabnet_legacy.json
+  path: [results, potassium_sensitivity, creatinine, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_rev3_k_creatinine_max
+  value: '0.46'
+  file: artifacts/models/reports/monotonicity/deployed_tabnet_legacy.json
+  path: [results, potassium_sensitivity, creatinine, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_rev3_k_egfr_pct
+  value: '17.0'
+  file: artifacts/models/reports/monotonicity/deployed_tabnet_legacy.json
+  path: [results, potassium_sensitivity, egfr, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_rev3_k_egfr_max
+  value: '0.22'
+  file: artifacts/models/reports/monotonicity/deployed_tabnet_legacy.json
+  path: [results, potassium_sensitivity, egfr, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_rev3_prot_creatinine_pct
+  value: '80.6'
+  file: artifacts/models/reports/monotonicity/deployed_tabnet_legacy.json
+  path: [results, protein_restriction, creatinine, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_rev3_prot_creatinine_max
+  value: '0.21'
+  file: artifacts/models/reports/monotonicity/deployed_tabnet_legacy.json
+  path: [results, protein_restriction, creatinine, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_rev3_prot_egfr_pct
+  value: '91.8'
+  file: artifacts/models/reports/monotonicity/deployed_tabnet_legacy.json
+  path: [results, protein_restriction, egfr, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_rev3_prot_egfr_max
+  value: '0.43'
+  file: artifacts/models/reports/monotonicity/deployed_tabnet_legacy.json
+  path: [results, protein_restriction, egfr, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_rev3_carb_hba1c_pct
+  value: '13.6'
+  file: artifacts/models/reports/monotonicity/deployed_tabnet_legacy.json
+  path: [results, carb_sensitivity, hba1c, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_rev3_carb_hba1c_max
+  value: '0.50'
+  file: artifacts/models/reports/monotonicity/deployed_tabnet_legacy.json
+  path: [results, carb_sensitivity, hba1c, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_rev3_carb_fbs_pct
+  value: '21.5'
+  file: artifacts/models/reports/monotonicity/deployed_tabnet_legacy.json
+  path: [results, carb_sensitivity, fbs, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_rev3_carb_fbs_max
+  value: '0.53'
+  file: artifacts/models/reports/monotonicity/deployed_tabnet_legacy.json
+  path: [results, carb_sensitivity, fbs, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_rev3_min_pct
+  value: '12.3'
+  file: artifacts/models/reports/monotonicity/deployed_tabnet_legacy.json
+  path: [results, '*', '*', calibrated, pct_patients_with_violation]
+  decimals: 1
+  agg: min
+  script: clinical-models/monotonicity_check.py
+- id: mono_rev3_max_pct
+  value: '91.8'
+  file: artifacts/models/reports/monotonicity/deployed_tabnet_legacy.json
+  path: [results, '*', '*', calibrated, pct_patients_with_violation]
+  decimals: 1
+  agg: max
+  script: clinical-models/monotonicity_check.py
+- id: mono_tnpt_na_sbp_pct
+  value: '46.8'
+  file: artifacts/models/reports/monotonicity/r4_tabnet.json
+  path: [results, sodium_sensitivity, sbp, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_tnpt_na_sbp_max
+  value: '0.45'
+  file: artifacts/models/reports/monotonicity/r4_tabnet.json
+  path: [results, sodium_sensitivity, sbp, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_tnpt_na_dbp_pct
+  value: '86.3'
+  file: artifacts/models/reports/monotonicity/r4_tabnet.json
+  path: [results, sodium_sensitivity, dbp, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_tnpt_na_dbp_max
+  value: '0.36'
+  file: artifacts/models/reports/monotonicity/r4_tabnet.json
+  path: [results, sodium_sensitivity, dbp, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_tnpt_k_serum_potassium_pct
+  value: '43.2'
+  file: artifacts/models/reports/monotonicity/r4_tabnet.json
+  path: [results, potassium_sensitivity, serum_potassium, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_tnpt_k_serum_potassium_max
+  value: '0.25'
+  file: artifacts/models/reports/monotonicity/r4_tabnet.json
+  path: [results, potassium_sensitivity, serum_potassium, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_tnpt_k_creatinine_pct
+  value: '60.4'
+  file: artifacts/models/reports/monotonicity/r4_tabnet.json
+  path: [results, potassium_sensitivity, creatinine, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_tnpt_k_creatinine_max
+  value: '0.57'
+  file: artifacts/models/reports/monotonicity/r4_tabnet.json
+  path: [results, potassium_sensitivity, creatinine, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_tnpt_k_egfr_pct
+  value: '12.9'
+  file: artifacts/models/reports/monotonicity/r4_tabnet.json
+  path: [results, potassium_sensitivity, egfr, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_tnpt_k_egfr_max
+  value: '0.34'
+  file: artifacts/models/reports/monotonicity/r4_tabnet.json
+  path: [results, potassium_sensitivity, egfr, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_tnpt_prot_creatinine_pct
+  value: '62.9'
+  file: artifacts/models/reports/monotonicity/r4_tabnet.json
+  path: [results, protein_restriction, creatinine, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_tnpt_prot_creatinine_max
+  value: '0.26'
+  file: artifacts/models/reports/monotonicity/r4_tabnet.json
+  path: [results, protein_restriction, creatinine, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_tnpt_prot_egfr_pct
+  value: '99.3'
+  file: artifacts/models/reports/monotonicity/r4_tabnet.json
+  path: [results, protein_restriction, egfr, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_tnpt_prot_egfr_max
+  value: '0.46'
+  file: artifacts/models/reports/monotonicity/r4_tabnet.json
+  path: [results, protein_restriction, egfr, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_tnpt_carb_hba1c_pct
+  value: '19.7'
+  file: artifacts/models/reports/monotonicity/r4_tabnet.json
+  path: [results, carb_sensitivity, hba1c, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_tnpt_carb_hba1c_max
+  value: '0.42'
+  file: artifacts/models/reports/monotonicity/r4_tabnet.json
+  path: [results, carb_sensitivity, hba1c, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_tnpt_carb_fbs_pct
+  value: '21.5'
+  file: artifacts/models/reports/monotonicity/r4_tabnet.json
+  path: [results, carb_sensitivity, fbs, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_tnpt_carb_fbs_max
+  value: '0.58'
+  file: artifacts/models/reports/monotonicity/r4_tabnet.json
+  path: [results, carb_sensitivity, fbs, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_tnpt_min_pct
+  value: '12.9'
+  file: artifacts/models/reports/monotonicity/r4_tabnet.json
+  path: [results, '*', '*', calibrated, pct_patients_with_violation]
+  decimals: 1
+  agg: min
+  script: clinical-models/monotonicity_check.py
+- id: mono_tnpt_max_pct
+  value: '99.3'
+  file: artifacts/models/reports/monotonicity/r4_tabnet.json
+  path: [results, '*', '*', calibrated, pct_patients_with_violation]
+  decimals: 1
+  agg: max
+  script: clinical-models/monotonicity_check.py
+- id: mono_tntuned_na_sbp_pct
+  value: '52.7'
+  file: artifacts/models/reports/monotonicity/r4_tabnet_tuned.json
+  path: [results, sodium_sensitivity, sbp, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_tntuned_na_sbp_max
+  value: '0.42'
+  file: artifacts/models/reports/monotonicity/r4_tabnet_tuned.json
+  path: [results, sodium_sensitivity, sbp, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_tntuned_na_dbp_pct
+  value: '83.2'
+  file: artifacts/models/reports/monotonicity/r4_tabnet_tuned.json
+  path: [results, sodium_sensitivity, dbp, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_tntuned_na_dbp_max
+  value: '0.22'
+  file: artifacts/models/reports/monotonicity/r4_tabnet_tuned.json
+  path: [results, sodium_sensitivity, dbp, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_tntuned_k_serum_potassium_pct
+  value: '34.2'
+  file: artifacts/models/reports/monotonicity/r4_tabnet_tuned.json
+  path: [results, potassium_sensitivity, serum_potassium, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_tntuned_k_serum_potassium_max
+  value: '0.48'
+  file: artifacts/models/reports/monotonicity/r4_tabnet_tuned.json
+  path: [results, potassium_sensitivity, serum_potassium, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_tntuned_k_creatinine_pct
+  value: '81.4'
+  file: artifacts/models/reports/monotonicity/r4_tabnet_tuned.json
+  path: [results, potassium_sensitivity, creatinine, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_tntuned_k_creatinine_max
+  value: '0.59'
+  file: artifacts/models/reports/monotonicity/r4_tabnet_tuned.json
+  path: [results, potassium_sensitivity, creatinine, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_tntuned_k_egfr_pct
+  value: '88.4'
+  file: artifacts/models/reports/monotonicity/r4_tabnet_tuned.json
+  path: [results, potassium_sensitivity, egfr, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_tntuned_k_egfr_max
+  value: '1.02'
+  file: artifacts/models/reports/monotonicity/r4_tabnet_tuned.json
+  path: [results, potassium_sensitivity, egfr, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_tntuned_prot_creatinine_pct
+  value: '100.0'
+  file: artifacts/models/reports/monotonicity/r4_tabnet_tuned.json
+  path: [results, protein_restriction, creatinine, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_tntuned_prot_creatinine_max
+  value: '0.46'
+  file: artifacts/models/reports/monotonicity/r4_tabnet_tuned.json
+  path: [results, protein_restriction, creatinine, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_tntuned_prot_egfr_pct
+  value: '85.7'
+  file: artifacts/models/reports/monotonicity/r4_tabnet_tuned.json
+  path: [results, protein_restriction, egfr, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_tntuned_prot_egfr_max
+  value: '0.64'
+  file: artifacts/models/reports/monotonicity/r4_tabnet_tuned.json
+  path: [results, protein_restriction, egfr, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_tntuned_carb_hba1c_pct
+  value: '81.4'
+  file: artifacts/models/reports/monotonicity/r4_tabnet_tuned.json
+  path: [results, carb_sensitivity, hba1c, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_tntuned_carb_hba1c_max
+  value: '0.69'
+  file: artifacts/models/reports/monotonicity/r4_tabnet_tuned.json
+  path: [results, carb_sensitivity, hba1c, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_tntuned_carb_fbs_pct
+  value: '99.9'
+  file: artifacts/models/reports/monotonicity/r4_tabnet_tuned.json
+  path: [results, carb_sensitivity, fbs, calibrated, pct_patients_with_violation]
+  decimals: 1
+  script: clinical-models/monotonicity_check.py
+- id: mono_tntuned_carb_fbs_max
+  value: '0.78'
+  file: artifacts/models/reports/monotonicity/r4_tabnet_tuned.json
+  path: [results, carb_sensitivity, fbs, calibrated, max_violation]
+  decimals: 2
+  script: clinical-models/monotonicity_check.py
+- id: mono_tntuned_min_pct
+  value: '34.2'
+  file: artifacts/models/reports/monotonicity/r4_tabnet_tuned.json
+  path: [results, '*', '*', calibrated, pct_patients_with_violation]
+  decimals: 1
+  agg: min
+  script: clinical-models/monotonicity_check.py
+- id: mono_tntuned_max_pct
+  value: '100.0'
+  file: artifacts/models/reports/monotonicity/r4_tabnet_tuned.json
+  path: [results, '*', '*', calibrated, pct_patients_with_violation]
+  decimals: 1
+  agg: max
+  script: clinical-models/monotonicity_check.py
+- id: mono_n_patients
+  value: '2000'
+  file: artifacts/models/reports/monotonicity/deployed_xgboost.json
+  path: [n_patients]
+  decimals: 0
+  script: clinical-models/monotonicity_check.py
+# --- added 2026-12-29: deployed model vs rules, repeated CV (deployed_vs_rules_cv.py) ---
+- id: rcv_na_f1_model
+  value: '0.416'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, f1_macro, model, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_f1_model_lo
+  value: '0.412'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, f1_macro, model, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_f1_model_hi
+  value: '0.420'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, f1_macro, model, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_f1_rules
+  value: '0.369'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, f1_macro, rules, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_f1_rules_lo
+  value: '0.365'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, f1_macro, rules, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_f1_rules_hi
+  value: '0.373'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, f1_macro, rules, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_f1_diff
+  value: '0.047'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, f1_macro, diff, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_f1_diff_lo
+  value: '0.043'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, f1_macro, diff, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_f1_diff_hi
+  value: '0.050'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, f1_macro, diff, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_f1_nb_lo
+  value: '0.039'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, f1_macro, diff_nadeau_bengio, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_f1_nb_hi
+  value: '0.055'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, f1_macro, diff_nadeau_bengio, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_balacc_model
+  value: '0.507'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, balanced_accuracy, model, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_balacc_model_lo
+  value: '0.501'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, balanced_accuracy, model, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_balacc_model_hi
+  value: '0.512'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, balanced_accuracy, model, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_balacc_rules
+  value: '0.455'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, balanced_accuracy, rules, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_balacc_rules_lo
+  value: '0.450'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, balanced_accuracy, rules, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_balacc_rules_hi
+  value: '0.461'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, balanced_accuracy, rules, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_balacc_diff
+  value: '0.051'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, balanced_accuracy, diff, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_balacc_diff_lo
+  value: '0.047'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, balanced_accuracy, diff, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_balacc_diff_hi
+  value: '0.055'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, balanced_accuracy, diff, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_balacc_nb_lo
+  value: '0.042'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, balanced_accuracy, diff_nadeau_bengio, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_balacc_nb_hi
+  value: '0.061'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, balanced_accuracy, diff_nadeau_bengio, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_na_auroc_model
+  value: '0.748'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, sodium_sensitivity, auroc_ovr_macro, model, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_f1_model
+  value: '0.422'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, f1_macro, model, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_f1_model_lo
+  value: '0.420'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, f1_macro, model, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_f1_model_hi
+  value: '0.424'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, f1_macro, model, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_f1_rules
+  value: '0.386'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, f1_macro, rules, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_f1_rules_lo
+  value: '0.384'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, f1_macro, rules, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_f1_rules_hi
+  value: '0.388'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, f1_macro, rules, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_f1_diff
+  value: '0.036'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, f1_macro, diff, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_f1_diff_lo
+  value: '0.034'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, f1_macro, diff, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_f1_diff_hi
+  value: '0.038'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, f1_macro, diff, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_f1_nb_lo
+  value: '0.032'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, f1_macro, diff_nadeau_bengio, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_f1_nb_hi
+  value: '0.040'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, f1_macro, diff_nadeau_bengio, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_balacc_model
+  value: '0.484'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, balanced_accuracy, model, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_balacc_model_lo
+  value: '0.481'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, balanced_accuracy, model, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_balacc_model_hi
+  value: '0.487'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, balanced_accuracy, model, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_balacc_rules
+  value: '0.464'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, balanced_accuracy, rules, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_balacc_rules_lo
+  value: '0.461'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, balanced_accuracy, rules, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_balacc_rules_hi
+  value: '0.468'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, balanced_accuracy, rules, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_balacc_diff
+  value: '0.020'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, balanced_accuracy, diff, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_balacc_diff_lo
+  value: '0.017'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, balanced_accuracy, diff, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_balacc_diff_hi
+  value: '0.022'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, balanced_accuracy, diff, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_balacc_nb_lo
+  value: '0.015'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, balanced_accuracy, diff_nadeau_bengio, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_balacc_nb_hi
+  value: '0.024'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, balanced_accuracy, diff_nadeau_bengio, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_k_auroc_model
+  value: '0.732'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, potassium_sensitivity, auroc_ovr_macro, model, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_f1_model
+  value: '0.419'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, f1_macro, model, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_f1_model_lo
+  value: '0.417'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, f1_macro, model, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_f1_model_hi
+  value: '0.421'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, f1_macro, model, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_f1_rules
+  value: '0.320'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, f1_macro, rules, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_f1_rules_lo
+  value: '0.319'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, f1_macro, rules, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_f1_rules_hi
+  value: '0.321'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, f1_macro, rules, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_f1_diff
+  value: '0.099'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, f1_macro, diff, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_f1_diff_lo
+  value: '0.096'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, f1_macro, diff, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_f1_diff_hi
+  value: '0.102'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, f1_macro, diff, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_f1_nb_lo
+  value: '0.093'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, f1_macro, diff_nadeau_bengio, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_f1_nb_hi
+  value: '0.105'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, f1_macro, diff_nadeau_bengio, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_balacc_model
+  value: '0.483'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, balanced_accuracy, model, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_balacc_model_lo
+  value: '0.481'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, balanced_accuracy, model, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_balacc_model_hi
+  value: '0.486'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, balanced_accuracy, model, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_balacc_rules
+  value: '0.358'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, balanced_accuracy, rules, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_balacc_rules_lo
+  value: '0.356'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, balanced_accuracy, rules, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_balacc_rules_hi
+  value: '0.361'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, balanced_accuracy, rules, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_balacc_diff
+  value: '0.125'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, balanced_accuracy, diff, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_balacc_diff_lo
+  value: '0.122'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, balanced_accuracy, diff, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_balacc_diff_hi
+  value: '0.129'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, balanced_accuracy, diff, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_balacc_nb_lo
+  value: '0.117'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, balanced_accuracy, diff_nadeau_bengio, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_balacc_nb_hi
+  value: '0.133'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, balanced_accuracy, diff_nadeau_bengio, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_prot_auroc_model
+  value: '0.678'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, protein_restriction, auroc_ovr_macro, model, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_f1_model
+  value: '0.507'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, f1_macro, model, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_f1_model_lo
+  value: '0.505'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, f1_macro, model, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_f1_model_hi
+  value: '0.509'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, f1_macro, model, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_f1_rules
+  value: '0.319'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, f1_macro, rules, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_f1_rules_lo
+  value: '0.317'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, f1_macro, rules, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_f1_rules_hi
+  value: '0.321'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, f1_macro, rules, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_f1_diff
+  value: '0.188'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, f1_macro, diff, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_f1_diff_lo
+  value: '0.188'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, f1_macro, diff, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_f1_diff_hi
+  value: '0.189'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, f1_macro, diff, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_f1_nb_lo
+  value: '0.187'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, f1_macro, diff_nadeau_bengio, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_f1_nb_hi
+  value: '0.190'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, f1_macro, diff_nadeau_bengio, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_balacc_model
+  value: '0.532'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, balanced_accuracy, model, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_balacc_model_lo
+  value: '0.531'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, balanced_accuracy, model, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_balacc_model_hi
+  value: '0.533'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, balanced_accuracy, model, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_balacc_rules
+  value: '0.426'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, balanced_accuracy, rules, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_balacc_rules_lo
+  value: '0.423'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, balanced_accuracy, rules, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_balacc_rules_hi
+  value: '0.428'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, balanced_accuracy, rules, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_balacc_diff
+  value: '0.106'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, balanced_accuracy, diff, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_balacc_diff_lo
+  value: '0.104'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, balanced_accuracy, diff, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_balacc_diff_hi
+  value: '0.108'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, balanced_accuracy, diff, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_balacc_nb_lo
+  value: '0.102'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, balanced_accuracy, diff_nadeau_bengio, ci95, 0]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_balacc_nb_hi
+  value: '0.110'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, balanced_accuracy, diff_nadeau_bengio, ci95, 1]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py
+- id: rcv_carb_auroc_model
+  value: '0.777'
+  file: artifacts/models/reports/hpo/deployed_vs_rules_cv.json
+  path: [targets, carb_sensitivity, auroc_ovr_macro, model, mean]
+  decimals: 3
+  script: clinical-models/deployed_vs_rules_cv.py

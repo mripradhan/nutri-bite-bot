@@ -109,7 +109,8 @@ stage_downstream() {
   # artifacts/models_r4/xgboost_tuned); the tuned TabNet (artifacts/models_r4/tabnet_tuned) is the comparison model.
   # repeated_cv.py (TabNet retrained per fold) and baselines_gbm.py (revision-3 XGBoost reference) describe
   # revision 3's deployed TabNet and are no longer part of this stage: the tuned-vs-tuned comparison comes from
-  # stage "final" (hpo_final_eval.py + model_comparison_stats.py), refreshed here by "rescore".
+  # stage "final" (hpo_final_eval.py + model_comparison_stats.py), refreshed here by "rescore". The deployed
+  # model's repeated CV against the rules (deployed_vs_rules_cv.py) reuses those CV folds.
   local mimic=1; [[ $SKIP_MIMIC == 1 ]] && mimic=0
   if [[ $mimic == 1 ]]; then
     stage_rescore
@@ -119,6 +120,8 @@ stage_downstream() {
     run error_propagation      $PY error_propagation_eval.py
     run tabnet_vs_xgb          $PY tabnet_vs_xgb_downstream.py --tabnet-dir ../artifacts/models_r4/tabnet_tuned \
                                    --xgb-dir ../artifacts/models
+    # deployed configuration vs rules on the 3x3 folds of final_cv_scores.csv (rules scored, nothing refitted)
+    run deployed_vs_rules_cv   $PY deployed_vs_rules_cv.py
     # revision 3's TabNet-only analyses, now on the deployed model (and TabNet as the comparison arm)
     run robustness             $PY robustness_test.py
     run disagreement           $PY disagreement_analysis.py
