@@ -96,7 +96,7 @@ export default function HomePage() {
           <footer className="px-8 py-6 border-t border-white/5 bg-black/40 text-center">
             <p className="text-[11px] text-text-muted">
               NutriBiteBot · RV College of Engineering, Bengaluru ·{' '}
-              <span className="text-accent">TabNet</span> + IFCT 2017 · KDIGO 2024 · ADA 2024 · AHA/ACC
+              <span className="text-accent">XGBoost</span> + IFCT 2017 · KDIGO 2024 · ADA 2024 · AHA/ACC
             </p>
           </footer>
         </main>

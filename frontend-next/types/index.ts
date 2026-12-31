@@ -1,5 +1,8 @@
 // ─── Patient & Form Types ───────────────────────────────────────────────────
 
+/** An empty form field */
+export type Blank = ''
+
 export interface PatientData {
   age: number | ''
   sex_male: number | ''          // 0 = Female, 1 = Male
@@ -19,11 +22,8 @@ export interface PatientData {
 
 // ─── API Payload Helpers ────────────────────────────────────────────────────
 
-export interface PatientPayload extends Omit<PatientData, 'has_htn' | 'has_dm' | 'has_ckd'> {
-  has_htn: number   // 0 | 1
-  has_dm: number    // 0 | 1
-  has_ckd: number   // 0 | 1
-}
+/** What the API receives: flags as 0 | 1, and null for a value the user did not enter */
+export type PatientPayload = Record<keyof PatientData, number | null>
 
 // ─── Prediction Result ──────────────────────────────────────────────────────
 
@@ -41,6 +41,8 @@ export interface RiskLevel {
   clinical_note: string
   /** Calibrated severity on a 0-2 scale (the value the portion engine uses). */
   severity_score?: number
+  /** Share of the model's per-patient attribution, top 5 features (TreeSHAP for XGBoost) */
+  feature_attribution?: Record<string, number>
 }
 
 export type TargetName =
@@ -55,8 +57,10 @@ export interface PredictionResult {
     age: number
     sex: string
     conditions: Record<string, boolean>
-    key_labs: Record<string, number | string>
+    key_labs: Record<string, number | string | null>
   }
+  /** missing clinical inputs and the value used for each */
+  input_warnings?: InputWarning[]
   nutrient_thresholds: Record<string, unknown>
   condition_key: string
 }
@@ -148,11 +152,15 @@ export interface RecipeResult {
   recipe: string
   portions_used?: IngredientRecommendation[]
   adherence?: AdherenceRecord[]
+  input_warnings?: InputWarning[]
   verification?: {
     method: string
     status: VerificationStatus
     attempts: number
     rejected_issues: Array<Record<string, unknown>>
+    /** nutrient totals of the whole recipe, and the per-meal budget they were checked against */
+    recipe_totals?: Record<string, number>
+    meal_budget?: Record<string, number>
     note?: string
   }
   exclusions?: ExclusionSummary

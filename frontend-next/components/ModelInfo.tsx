@@ -39,7 +39,7 @@ export default function ModelInfo() {
           </div>
           <div className="text-left">
             <div className="text-[14px] font-semibold text-text-primary">Model Information</div>
-            <div className="text-[12px] text-text-muted">TabNet architecture, held-out performance, feature names</div>
+            <div className="text-[12px] text-text-muted">Risk model, held-out performance, feature names</div>
           </div>
         </div>
         <svg

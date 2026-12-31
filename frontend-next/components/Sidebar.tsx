@@ -200,7 +200,7 @@ export default function Sidebar({ onGoHome }: SidebarProps) {
       {/* Footer */}
       <div className="px-4 py-4 border-t border-[#303236]">
         <a
-          href="https://github.com/pradhanmrida/nutri-bite-bot"
+          href="https://github.com/mripradhan/nutri-bite-bot"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-3 px-3 py-2.5 rounded-[6px] border border-[#303236] bg-[#0d0d0d] hover:border-[#34d59a]/30 hover:bg-accent-muted transition-all duration-200 group"
@@ -219,7 +219,7 @@ export default function Sidebar({ onGoHome }: SidebarProps) {
         <div className="mt-3 text-[10px] text-text-muted leading-relaxed">
           RVCE · Bengaluru
           <br />
-          TabNet + IFCT 2017
+          XGBoost + IFCT 2017
         </div>
       </div>
     </div>

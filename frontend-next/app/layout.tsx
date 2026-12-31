@@ -9,11 +9,11 @@ const manrope = Manrope({subsets:['latin'],variable:'--font-sans'});
 export const metadata: Metadata = {
   title: 'NutriBiteBot — Dietary Portion Research Prototype',
   description:
-    'A research prototype: a TabNet-based framework that predicts outcome-risk proxies and computes guideline-constrained dietary portion ceilings for HTN, T2DM, and CKD. Not validated for clinical use.',
+    'A research prototype: monotone XGBoost models predict outcome-risk proxies, and a rules engine computes guideline-constrained dietary portion ceilings for HTN, T2DM, and CKD. Not validated for clinical use.',
   keywords: [
     'NutriBiteBot',
     'clinical nutrition',
-    'TabNet',
+    'XGBoost',
     'MIMIC-IV',
     'dietary recommendation',
     'CKD',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'NutriBiteBot — Dietary Portion Research Prototype',
-    description: 'Research prototype: guideline-constrained portion ceilings from TabNet outcome-risk prediction and the IFCT 2017 database. Not for clinical use.',
+    description: 'Research prototype: guideline-constrained portion ceilings from XGBoost outcome-risk prediction and the IFCT 2017 database. Not for clinical use.',
     type: 'website',
   },
 }

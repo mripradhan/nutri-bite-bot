@@ -1,38 +1,10 @@
-# Runtime dependencies for the deployed API (app.py) only.
-# The training/analysis pipeline in clinical-models/ needs more — see requirements-train.txt.
-# Python 3.9+
+# Runtime dependencies for the deployed API (app.py) only. Python 3.10+ (required by XGBoost 3.2).
+# The training/analysis pipeline and the tests need more: see requirements-train.txt.
+#
+# torch / pytorch_tabnet are deliberately absent: the deployed model is the ordinal XGBoost, and importing
+# torch roughly triples the API's memory. RISK_MODEL=tabnet therefore needs requirements-train.txt.
 
-# Core Data Processing
-pandas>=2.0.0
-numpy>=1.24.0
+-r requirements-common.txt
 
-# Web Framework
-flask>=3.0.0
-flask-cors>=4.0.0
-gunicorn>=21.0.0
-
-# HTTP / API
-requests>=2.31.0
-
-# ML Model Loading
-scikit-learn>=1.3.0
-joblib>=1.3.0
-pytorch_tabnet
-torch
-
-# LLM Integration
-groq
-
-# Image Processing
-Pillow
-
-# Utilities
-python-dotenv
-python-dateutil>=2.8.2
-
-# Database
-psycopg2-binary>=2.9.0
-
-# Testing
-pytest>=7.4.0
-pytest-cov>=4.1.0
+# Deployed risk model. Same version as training (the boosters are saved in its JSON format).
+xgboost-cpu==3.2.0

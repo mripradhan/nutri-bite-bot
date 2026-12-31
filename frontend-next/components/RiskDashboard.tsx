@@ -9,6 +9,7 @@ import {
   ResponsiveContainer,
 } from 'recharts'
 import { useApp } from '@/context/AppContext'
+import MissingInputsNotice from '@/components/MissingInputsNotice'
 import type { RiskLabel, TargetName } from '@/types'
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -29,6 +30,37 @@ const TARGET_LABELS: Record<TargetName, string> = {
   potassium_sensitivity: 'Potassium proxy',
   protein_restriction: 'Protein proxy',
   carb_sensitivity: 'Carbohydrate proxy',
+}
+
+const FEATURE_LABELS: Record<string, string> = {
+  age: 'Age',
+  sex_male: 'Sex',
+  has_htn: 'Hypertension',
+  has_dm: 'Diabetes',
+  has_ckd: 'CKD',
+  serum_sodium: 'Serum sodium',
+  serum_potassium: 'Serum potassium',
+  creatinine: 'Creatinine',
+  egfr: 'eGFR',
+  hba1c: 'HbA1c',
+  fbs: 'Fasting glucose',
+  sbp: 'Systolic BP',
+  dbp: 'Diastolic BP',
+  bmi: 'BMI',
+}
+
+/** Key labs come back as null (or "None/None" for blood pressure) when the user left them empty. */
+function labText(v: number | string | null): string {
+  if (v === null || v === '') return 'not provided'
+  const s = String(v)
+  return s === 'None/None' ? 'not provided' : s.replace('None', '–')
+}
+
+function topDrivers(attribution?: Record<string, number>): [string, number][] {
+  return Object.entries(attribution ?? {})
+    .filter(([, w]) => w > 0)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
 }
 
 function capitalize(s: string) {
@@ -106,6 +138,8 @@ export default function RiskDashboard() {
         <h2 className="text-[20px] font-bold text-text-primary">Risk Analysis</h2>
       </div>
 
+      <MissingInputsNotice warnings={predictionResult.input_warnings} />
+
       {/* Patient summary strip */}
       <div className="card">
         <div className="section-label mb-3">Patient Summary</div>
@@ -123,7 +157,7 @@ export default function RiskDashboard() {
           {Object.entries(patient_summary.key_labs).map(([k, v]) => (
             <span key={k} className="chip">
               <span className="text-text-muted mr-1">{k}:</span>
-              <span className="text-text-primary font-medium">{String(v)}</span>
+              <span className="text-text-primary font-medium">{labText(v)}</span>
             </span>
           ))}
         </div>
@@ -182,6 +216,7 @@ export default function RiskDashboard() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {riskEntries.map(([target, info]) => {
           const score = severityOf(info)
+          const drivers = topDrivers(info.feature_attribution)
           return (
             <div
               key={target}
@@ -241,6 +276,21 @@ export default function RiskDashboard() {
                 <p className="text-[11px] text-text-secondary leading-relaxed">
                   {info.clinical_note}
                 </p>
+
+                {/* What the model relied on for this patient (attribution shares, not causes) */}
+                {drivers.length > 0 && (
+                  <div className="pt-2 border-t border-[#303236]">
+                    <div className="text-[10px] text-text-muted mb-1">Main model drivers</div>
+                    <ul className="space-y-0.5">
+                      {drivers.map(([feature, weight]) => (
+                        <li key={feature} className="flex justify-between text-[11px]">
+                          <span className="text-text-secondary">{FEATURE_LABELS[feature] ?? feature}</span>
+                          <span className="font-mono text-text-primary">{Math.round(weight * 100)}%</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             </div>
           )

@@ -1,7 +1,8 @@
 """
 NutriBiteBot — Flask API Backend
 =================================
-Serves outcome-risk stratification with one TabNet model per target. The four targets
+Serves outcome-risk stratification with one model per target (deployed: monotone ordinal XGBoost;
+the backend is named in artifacts/models/manifest.json). The four targets
 are retrospective outcome-risk PROXIES (not measured dietary responses); the identifiers
 are kept for traceability:
   - sodium_sensitivity      (proxy: follow-up blood pressure)
@@ -12,8 +13,8 @@ are kept for traceability:
 Gram quantities are computed guideline-constrained ceilings. They have NOT been validated
 by dietitians or shown to be patient-specific safety limits (research prototype).
 
-Model 1 predictions come from the artifact set in artifacts/models/ written by
-clinical-models/train_model1.py (see clinical-models/model1_artifacts.py).
+Model 1 predictions come from the artifact set in artifacts/models/
+(see clinical-models/model1_artifacts.py).
 """
 
 import json
@@ -44,8 +45,7 @@ FRONTEND_DIR = os.path.join(BASE_DIR, "frontend")
 IFCT_CSV = os.path.join(BASE_DIR, "clinical-models", "ifct_database.csv")
 
 # ── load ML models at startup ─────────────────────────────────────
-# One TabNet model + one monotonic transformer per target, loaded from the
-# portable artifact set written by clinical-models/train_model1.py.
+# One model per target, loaded from the portable artifact set in artifacts/models.
 sys.path.insert(0, os.path.join(BASE_DIR, "clinical-models"))
 from model1_artifacts import TARGETS  # noqa: E402
 import allergens  # noqa: E402
@@ -906,9 +906,9 @@ def generate_recipe():
                 "meal_budget_share": MEAL_BUDGET_SHARE,
                 "recipe_ceilings": [{"ingredient": k, "max_grams": v["max_grams"]} for k, v in joint.items()],
                 "joint_scale_factor": next(iter(joint.values()))["scale_factor"] if joint else None,
-                "note": ("Verified: each listed quantity against its gram ceiling, and the "
-                         "recipe's nutrient totals against the per-meal budget. Amounts implied "
-                         "only in the cooking steps are not checked."),
+                "note": ("Verified: every quantity against its gram ceiling, every food named anywhere in "
+                         "the text against the permitted list and the exclusions, and the recipe's "
+                         "nutrient totals against the per-meal budget."),
             },
             "exclusions": {"groups": groups, "terms": terms,
                            "excluded_ingredients": portion_result["excluded"]},

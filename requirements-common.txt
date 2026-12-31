@@ -1,0 +1,24 @@
+# Shared by the deployed API (requirements.txt) and the training pipeline (requirements-train.txt).
+# XGBoost is not listed here: the API uses the small CPU-only build, training the full (GPU) build, and
+# the two cannot be installed together.
+
+# Core data processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Web framework
+flask>=3.0.0
+flask-cors>=4.0.0
+gunicorn>=21.0.0
+
+# HTTP / API
+requests>=2.31.0
+
+# LLM integration
+groq
+
+# Image processing
+Pillow
+
+# Utilities
+python-dotenv

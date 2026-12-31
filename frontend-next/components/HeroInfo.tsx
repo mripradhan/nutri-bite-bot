@@ -3,15 +3,15 @@
 import React from 'react'
 
 const STATS = [
-  { value: '0.731', label: 'Mean macro-AUROC' },
-  { value: '0.417', label: 'Mean macro-F1' },
+  { value: '0.737', label: 'Mean macro-AUROC' },
+  { value: '0.443', label: 'Mean macro-F1' },
   { value: '372k', label: 'MIMIC-IV Admissions' },
   { value: '14', label: 'EHR Features' },
   { value: 'IFCT 2017', label: 'Food Database' },
 ]
 
 const TECH_CHIPS = [
-  'TabNet Classifier',
+  'XGBoost Classifier',
   'KDIGO 2024',
   'ADA 2024',
   'AHA/ACC',
@@ -98,7 +98,7 @@ export default function HeroInfo() {
         {/* Subheading */}
         <p className="text-[15px] text-text-secondary leading-relaxed max-w-xl mb-10">
           NutriBiteBot analyses 14 lab values from your EHR, predicts outcome-risk
-          proxies with TabNet, and computes guideline-constrained gram ceilings for
+          proxies with monotone XGBoost models, and computes guideline-constrained gram ceilings for
           each ingredient for HTN, T2DM, and CKD. Research prototype: ceilings have
           not been validated by dietitians.
         </p>

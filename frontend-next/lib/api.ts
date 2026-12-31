@@ -10,6 +10,7 @@ import type {
   AllergenGroup,
   RecipeResult,
   UncertainMap,
+  Blank,
 } from '@/types'
 
 const API_BASE =
@@ -30,6 +31,16 @@ export function subscribeToWakeUp(fn: WakeUpListener) {
 
 function notifyWakeUp(show: boolean) {
   wakeUpListeners.forEach((fn) => fn(show))
+}
+
+/** The API reports problems (e.g. a missing required input) as {"error": "..."}; show that text. */
+function serverMessage(body: string): string | null {
+  try {
+    const error = JSON.parse(body)?.error
+    return typeof error === 'string' ? error : null
+  } catch {
+    return null
+  }
 }
 
 // ─── Core fetch wrapper ──────────────────────────────────────────────────────
@@ -60,7 +71,7 @@ async function apiFetch<T>(
 
     if (!res.ok) {
       const text = await res.text()
-      throw new Error(`API ${res.status}: ${text}`)
+      throw new Error(serverMessage(text) ?? `The server returned an error (HTTP ${res.status}).`)
     }
 
     return (await res.json()) as T
@@ -73,8 +84,20 @@ async function apiFetch<T>(
 
 // ─── Patient payload conversion ──────────────────────────────────────────────
 export function toPayload(p: PatientData): PatientPayload {
+  // An empty field is sent as null (missing), never as 0: the API then applies its missing-input policy.
+  const num = (v: number | Blank): number | null => (v === '' ? null : v)
   return {
-    ...p,
+    age: num(p.age),
+    sex_male: num(p.sex_male),
+    serum_sodium: num(p.serum_sodium),
+    serum_potassium: num(p.serum_potassium),
+    creatinine: num(p.creatinine),
+    egfr: num(p.egfr),
+    hba1c: num(p.hba1c),
+    fbs: num(p.fbs),
+    sbp: num(p.sbp),
+    dbp: num(p.dbp),
+    bmi: num(p.bmi),
     has_htn: p.has_htn ? 1 : 0,
     has_dm: p.has_dm ? 1 : 0,
     has_ckd: p.has_ckd ? 1 : 0,

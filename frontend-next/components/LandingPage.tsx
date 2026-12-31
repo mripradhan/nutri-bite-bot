@@ -5,14 +5,14 @@ import dynamic from 'next/dynamic'
 import { TextEffect } from '@/components/ui/text-effect'
 
 const STATS = [
-  { value: '0.731', label: 'Mean macro-AUROC' },
-  { value: '0.417', label: 'Mean macro-F1' },
+  { value: '0.737', label: 'Mean macro-AUROC' },
+  { value: '0.443', label: 'Mean macro-F1' },
   { value: '372k', label: 'MIMIC-IV Admissions' },
   { value: '14', label: 'EHR Features' },
   { value: 'IFCT 2017', label: 'Food Database' },
 ]
 
-const TECH_CHIPS = ['TabNet Classifier', 'KDIGO 2024', 'ADA 2024', 'AHA / ACC', 'MIMIC-IV EHR']
+const TECH_CHIPS = ['XGBoost Classifier', 'KDIGO 2024', 'ADA 2024', 'AHA / ACC', 'MIMIC-IV EHR']
 
 function IconArrowRight() {
   return (

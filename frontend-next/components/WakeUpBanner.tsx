@@ -22,7 +22,7 @@ export default function WakeUpBanner() {
         </svg>
         <span className="text-accent font-medium">Backend waking up from sleep</span>
         <span className="text-text-secondary">
-          — first request may take ~30s on Render&apos;s free tier.
+          — the first request after a quiet period can take a few minutes.
         </span>
       </div>
     </div>

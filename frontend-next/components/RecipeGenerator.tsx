@@ -5,20 +5,16 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { useApp } from '@/context/AppContext'
 import { apiGenerateRecipe, toPayload } from '@/lib/api'
+import MissingInputsNotice from '@/components/MissingInputsNotice'
 import type { RecipeResult } from '@/types'
 
-// The API wraps errors as `API <status>: {json}`; surface the server's message.
-function friendlyError(err: unknown): string {
-  const raw = err instanceof Error ? err.message : 'Recipe generation failed'
-  const m = raw.match(/^API \d+: ([\s\S]*)$/)
-  if (!m) return raw
-  try {
-    const j = JSON.parse(m[1])
-    return j.error ?? raw
-  } catch {
-    return raw
-  }
-}
+const NUTRIENTS: { key: string; label: string; unit: string }[] = [
+  { key: 'sodium_mg', label: 'Sodium', unit: 'mg' },
+  { key: 'potassium_mg', label: 'Potassium', unit: 'mg' },
+  { key: 'protein_g', label: 'Protein', unit: 'g' },
+  { key: 'carbs_g', label: 'Carbs', unit: 'g' },
+  { key: 'phosphorus_mg', label: 'Phosphorus', unit: 'mg' },
+]
 
 export default function RecipeGenerator() {
   const { patientData, selectedIngredients, recipeOutput, setRecipeOutput, exclusions, uncertain } = useApp()
@@ -54,7 +50,7 @@ export default function RecipeGenerator() {
       setResult(res)
       setRecipeOutput(res.recipe ?? JSON.stringify(res))
     } catch (err) {
-      setError(friendlyError(err))
+      setError(err instanceof Error ? err.message : 'Recipe generation failed')
     } finally {
       setLoading(false)
     }
@@ -66,9 +62,9 @@ export default function RecipeGenerator() {
       <h2 className="text-[20px] font-bold text-text-primary mb-1">Recipe Generator</h2>
       <p className="text-text-secondary text-[13px] mb-6">
         Generate a recipe from your selected ingredients within your computed gram ceilings.
-        Every recipe is checked by a deterministic parser (not a language model) against the
-        ceilings and your exclusions; failing recipes are regenerated, then replaced by a simple
-        template. Quantities are verified as written in the ingredient list only.
+        The whole recipe, including the steps, is checked by a deterministic verifier (not a language
+        model) against the ceilings, your exclusions and a per-meal nutrient budget. Failing recipes
+        are regenerated, then replaced by a simple template.
       </p>
       <p className="text-[11px] text-text-muted mb-6">
         Data notice: recipe generation sends your comorbidity flags and the permitted ingredients
@@ -187,9 +183,32 @@ export default function RecipeGenerator() {
           </div>
           <div className="opacity-90">
             {result.adherence?.filter((a) => a.matched).length ?? 0} ingredient quantities checked,{' '}
-            {result.adherence?.filter((a) => a.violated).length ?? 0} over a ceiling. Amounts
-            implied only in the cooking steps are not checked. Research prototype; not dietitian-reviewed.
+            {result.adherence?.filter((a) => a.violated).length ?? 0} over a ceiling. Foods
+            and amounts mentioned in the steps are checked too. Research prototype; not dietitian-reviewed.
           </div>
+        </div>
+      )}
+      {recipeOutput && result?.verification?.recipe_totals && result.verification.meal_budget && (
+        <div className="mb-4 p-3 rounded-[4px] bg-[#0d0d0d] border border-[#303236]">
+          <div className="text-[11px] text-text-muted mb-2">Recipe totals / per-meal budget</div>
+          <div className="flex flex-wrap gap-1.5">
+            {NUTRIENTS.map(({ key, label, unit }) => {
+              const total = result.verification?.recipe_totals?.[key]
+              const budget = result.verification?.meal_budget?.[key]
+              if (total == null || budget == null) return null
+              return (
+                <span key={key} className="chip text-[11px]">
+                  <span className="text-text-muted mr-1">{label}</span>
+                  {Math.round(total)} / {Math.round(budget)} {unit}
+                </span>
+              )
+            })}
+          </div>
+        </div>
+      )}
+      {recipeOutput && result?.input_warnings && result.input_warnings.length > 0 && (
+        <div className="mb-4">
+          <MissingInputsNotice warnings={result.input_warnings} />
         </div>
       )}
       {recipeOutput && (

@@ -13,7 +13,7 @@ NutriBiteBot is a research prototype that derives 14 clinical features from EHR-
 
 > **Status and limitations.** The computed gram ceilings have **not** been validated by dietitians and are not shown to be patient-specific safety limits; no patient-outcome data exist. The classifiers are trained retrospectively on MIMIC-IV (a US hospital cohort) and their absolute performance is modest. This software is not a medical device and must not be used to make clinical or dietary decisions. The validation that would be required is set out in [`dietitian_validation_protocol.md`](dietitian_validation_protocol.md).
 
-**Live deployment:** Flask backend on [Hugging Face Spaces](https://gayathri-27-nutri-bite-bot.hf.space) · Frontend on Vercel
+**Live deployment:** [nutribitebot.vercel.app](https://nutribitebot.vercel.app) (Next.js on Vercel) · Flask API on [Render](https://nutri-bite-bot.onrender.com/api/health)
 
 ---
 
@@ -50,10 +50,10 @@ NutriBiteBot is a research prototype that derives 14 clinical features from EHR-
 ## System Architecture
 
 ```
-[Vercel Frontend (SPA)]
+[Vercel Frontend (Next.js)]
          |  HTTPS
          v
-[HF Spaces — Flask API :7860]
+[Render — Flask API]
     |           |           |
     v           v           v
 [XGBoost    [Portion    [Groq LLM]
@@ -70,10 +70,10 @@ NutriBiteBot is a research prototype that derives 14 clinical features from EHR-
 
 | Layer | Technology | Hosting |
 |---|---|---|
-| Frontend | HTML / CSS / Vanilla JS (SPA) | Vercel |
-| Backend | Python 3.9, Flask, Gunicorn | Hugging Face Spaces (Docker) |
-| ML Model | XGBoost (ordinal, monotone-constrained); TabNet kept as the comparison model | Bundled in Docker image |
-| Nutritional DB | IFCT 2017 CSV (101 ingredients) | Bundled in Docker image |
+| Frontend | Next.js 14, React, Tailwind (`frontend-next/`) | Vercel |
+| Backend | Python 3.10+, Flask, Gunicorn | Render |
+| ML Model | XGBoost (ordinal, monotone-constrained); TabNet kept as the comparison model | Bundled with the backend |
+| Nutritional DB | IFCT 2017 CSV (101 ingredients) | Bundled with the backend |
 | Computer Vision | Roboflow API | External API |
 | LLM | Groq API (`openai/gpt-oss-120b`) | External API |
 | Database | Supabase (PostgreSQL) | Optional / local |
@@ -218,52 +218,40 @@ This is an engineering check that the generator respects the *computed* ceilings
 
 | Component | Platform | URL |
 |---|---|---|
-| Backend (Flask + risk model) | Hugging Face Spaces (Docker) | `https://gayathri-27-nutri-bite-bot.hf.space` |
-| Frontend (SPA) | Vercel | Your Vercel project URL |
+| Backend (Flask + risk model) | Render | `https://nutri-bite-bot.onrender.com` |
+| Frontend (Next.js, `frontend-next/`) | Vercel, production branch `main` | `https://nutribitebot.vercel.app` |
 
-### HF Spaces — Backend
+An older Hugging Face Space (`gayathri-27-nutri-bite-bot.hf.space`) still runs a pre-revision model and is not used by the site.
 
-The backend runs as a Docker container on HF Spaces. The `Dockerfile` at the project root handles the full build:
+Deploy the backend before, or together with, the frontend: the fridge scanner needs the Revision 4 `/api/detect` response.
 
-```dockerfile
-FROM python:3.9-slim
-WORKDIR /app
-RUN apt-get update && apt-get install -y gcc g++ libpq-dev
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-COPY . .
-EXPOSE 7860
-CMD ["gunicorn", "app:app", "--bind", "0.0.0.0:7860", "--workers", "1", "--timeout", "120"]
+### Backend
+
+Needs Python 3.10 or newer (XGBoost 3.2). `requirements.txt` installs a CPU-only XGBoost and no torch, so the API peaks at about 300 MB of memory. The `Dockerfile` builds the same thing as a container on port 7860.
+
+```bash
+pip install -r requirements.txt
+gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120
 ```
 
-**Required Secrets** (set in Space Settings → Variables and Secrets):
-
-| Secret | Purpose |
+| Environment variable | Purpose |
 |---|---|
 | `GROQ_API_KEY` | Recipe generation via `openai/gpt-oss-120b` |
 | `ROBOFLOW_API_KEY` | Fridge ingredient detection |
 | `SUPABASE_URL` | Optional — cloud Supabase instance |
 | `SUPABASE_SERVICE_ROLE_KEY` | Optional — cloud Supabase auth |
 
-### Vercel — Frontend
+`GET /api/model-info` reports which model a running backend serves (`model_backend`, `trained`).
 
-The `frontend/` directory is a static SPA deployed to Vercel. `frontend/vercel.json` configures it as a static site with no build step.
+### Frontend
 
-The API base URL in `frontend/script.js` is set to the HF Space:
-
-```javascript
-const API_BASE = "https://gayathri-27-nutri-bite-bot.hf.space";
-```
-
-To deploy the frontend:
+The Vercel project's **Root Directory** is `frontend-next`. The API address is `NEXT_PUBLIC_API_BASE`, defaulting to the Render URL (`frontend-next/lib/api.ts`).
 
 ```bash
-npm i -g vercel
-cd frontend
-vercel --prod
+cd frontend-next && npm ci && npm run dev
 ```
 
-Or connect the repo to Vercel via the dashboard, setting the **Root Directory** to `frontend`.
+`frontend/` is an older static page that `app.py` serves at `/`; it is not what Vercel deploys.
 
 ---
 
@@ -447,11 +435,12 @@ nutri-bite-bot/
 ├── allergens.py                  # Allergy / preference groups and exclusion resolution for the API
 ├── recipe_verifier.py            # Deterministic recipe verifier (gram ceilings + exclusions)
 ├── supabase_client.py            # Supabase REST bindings (optional)
-├── requirements.txt
-├── Dockerfile                    # HF Spaces Docker build
+├── requirements.txt              # Deployed API (CPU-only XGBoost, no torch)
+├── requirements-common.txt       # Shared by the API and training requirements
+├── Dockerfile                    # Container build of the API
 ├── .env                          # API keys — never committed
 │
-├── frontend/                     # Deployed vanilla-JS SPA (served by app.py)
+├── frontend/                     # Older static page (served by app.py at /)
 │   ├── index.html
 │   ├── script.js
 │   ├── style.css
@@ -516,8 +505,8 @@ Check `GROQ_API_KEY` in `.env`. Free-tier keys at https://console.groq.com.
 **Roboflow returns no detections**
 Ensure `ROBOFLOW_API_KEY` is set and the image is a clear, well-lit photo of raw ingredients. Model: `ingredient-detection-5uzov/5`.
 
-**HF Space cold-start timeout**
-HF free-tier Spaces sleep after inactivity. The frontend shows a wake-up notice automatically — wait 20–30 seconds for the container to restart.
+**Backend cold start**
+The Render service sleeps when idle, and the first request can take a few minutes. The frontend shows a wake-up notice until it answers.
 
 **Supabase credentials missing (non-fatal)**
 `Supabase credentials not found` is a warning, not an error. The app works fully without Supabase; storage is silently skipped.

@@ -13,7 +13,7 @@ import {
 } from 'recharts'
 import { useApp } from '@/context/AppContext'
 import { apiPredict } from '@/lib/api'
-import type { PatientData } from '@/types'
+import type { Blank, PatientData } from '@/types'
 import ExclusionSelector from '@/components/ExclusionSelector'
 
 // ─── Presets ──────────────────────────────────────────────────────────────────
@@ -78,6 +78,9 @@ function getLabColor(value: number, low: number, high: number): string {
   if (value >= low - margin && value <= high + margin) return '#fbbf24'
   return '#f87171'
 }
+
+// An emptied field means "not provided", not 0
+const numOrBlank = (v: string): number | Blank => (v.trim() === '' ? '' : Number(v))
 
 // ─── Toggle component ─────────────────────────────────────────────────────────
 function Toggle({
@@ -203,6 +206,8 @@ export default function PatientForm() {
       <h2 className="text-[20px] font-bold text-text-primary mb-1">Patient Data</h2>
       <p className="text-text-secondary text-[13px] mb-6">
         Enter patient lab values to predict outcome-risk proxies (follow-up blood pressure, hyperkalaemia, acute kidney injury, hyperglycaemia).
+        Age and sex are required. If a lab or vital is left empty, an assumed value is used (a conservative one
+        where a guideline threshold exists) and you will be told which.
       </p>
 
       {/* Preset bar */}
@@ -232,19 +237,22 @@ export default function PatientForm() {
               <input
                 type="number"
                 className="w-full"
+                required
                 min={18}
-                max={120}
+                max={110}
                 step={1}
                 value={patientData.age}
-                onChange={(e) => update('age', Number(e.target.value))}
+                onChange={(e) => update('age', numOrBlank(e.target.value))}
               />
             </Field>
             <Field label="Sex">
               <select
                 className="w-full"
+                required
                 value={patientData.sex_male}
-                onChange={(e) => update('sex_male', Number(e.target.value))}
+                onChange={(e) => update('sex_male', numOrBlank(e.target.value))}
               >
+                <option value="" disabled>Select…</option>
                 <option value={0}>Female</option>
                 <option value={1}>Male</option>
               </select>
@@ -253,11 +261,11 @@ export default function PatientForm() {
               <input
                 type="number"
                 className="w-full"
-                min={10}
-                max={60}
-                step={0.1}
+                min={12}
+                max={70}
+                step="any"
                 value={patientData.bmi}
-                onChange={(e) => update('bmi', Number(e.target.value))}
+                onChange={(e) => update('bmi', numOrBlank(e.target.value))}
               />
             </Field>
           </div>
@@ -292,34 +300,34 @@ export default function PatientForm() {
           <legend className="section-label mb-4 text-accent">Lab Values</legend>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
             <Field label="Serum Sodium" hint="mEq/L">
-              <input type="number" className="w-full" step={0.1} min={100} max={180}
+              <input type="number" className="w-full" step="any" min={110} max={170}
                 value={patientData.serum_sodium}
-                onChange={(e) => update('serum_sodium', Number(e.target.value))} />
+                onChange={(e) => update('serum_sodium', numOrBlank(e.target.value))} />
             </Field>
             <Field label="Serum Potassium" hint="mEq/L">
-              <input type="number" className="w-full" step={0.1} min={1} max={10}
+              <input type="number" className="w-full" step="any" min={2} max={8}
                 value={patientData.serum_potassium}
-                onChange={(e) => update('serum_potassium', Number(e.target.value))} />
+                onChange={(e) => update('serum_potassium', numOrBlank(e.target.value))} />
             </Field>
             <Field label="Creatinine" hint="mg/dL">
-              <input type="number" className="w-full" step={0.1} min={0.1} max={20}
+              <input type="number" className="w-full" step="any" min={0.2} max={15}
                 value={patientData.creatinine}
-                onChange={(e) => update('creatinine', Number(e.target.value))} />
+                onChange={(e) => update('creatinine', numOrBlank(e.target.value))} />
             </Field>
             <Field label="eGFR" hint="mL/min/1.73m²">
-              <input type="number" className="w-full" step={1} min={1} max={200}
+              <input type="number" className="w-full" step="any" min={2} max={150}
                 value={patientData.egfr}
-                onChange={(e) => update('egfr', Number(e.target.value))} />
+                onChange={(e) => update('egfr', numOrBlank(e.target.value))} />
             </Field>
             <Field label="HbA1c" hint="%">
-              <input type="number" className="w-full" step={0.1} min={3} max={20}
+              <input type="number" className="w-full" step="any" min={3.5} max={18}
                 value={patientData.hba1c}
-                onChange={(e) => update('hba1c', Number(e.target.value))} />
+                onChange={(e) => update('hba1c', numOrBlank(e.target.value))} />
             </Field>
             <Field label="Fasting Blood Sugar" hint="mg/dL">
-              <input type="number" className="w-full" step={1} min={40} max={600}
+              <input type="number" className="w-full" step="any" min={30} max={600}
                 value={patientData.fbs}
-                onChange={(e) => update('fbs', Number(e.target.value))} />
+                onChange={(e) => update('fbs', numOrBlank(e.target.value))} />
             </Field>
           </div>
         </fieldset>
@@ -329,14 +337,14 @@ export default function PatientForm() {
           <legend className="section-label mb-4 text-accent">Vitals</legend>
           <div className="grid grid-cols-2 gap-4">
             <Field label="Systolic BP" hint="mmHg">
-              <input type="number" className="w-full" step={1} min={60} max={250}
+              <input type="number" className="w-full" step="any" min={70} max={250}
                 value={patientData.sbp}
-                onChange={(e) => update('sbp', Number(e.target.value))} />
+                onChange={(e) => update('sbp', numOrBlank(e.target.value))} />
             </Field>
             <Field label="Diastolic BP" hint="mmHg">
-              <input type="number" className="w-full" step={1} min={40} max={160}
+              <input type="number" className="w-full" step="any" min={40} max={150}
                 value={patientData.dbp}
-                onChange={(e) => update('dbp', Number(e.target.value))} />
+                onChange={(e) => update('dbp', numOrBlank(e.target.value))} />
             </Field>
           </div>
         </fieldset>

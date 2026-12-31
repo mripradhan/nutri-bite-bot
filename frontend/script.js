@@ -9,7 +9,8 @@
  */
 
 // ─── API Base URL ──────────────────────────────────────────
-const API_BASE = "https://gayathri-27-nutri-bite-bot.hf.space";
+// app.py serves this page itself, so the API is on the same origin.
+const API_BASE = "";
 
 // ─── Wake-up Notice ────────────────────────────────────────
 // Shows a notice after 4s if the backend is still cold-starting.
@@ -346,14 +347,14 @@ async function loadModelInfo() {
         // Accuracy metrics
         html += `
             <div class="model-detail-card">
-                <h4>Accuracy Metrics</h4>
+                <h4>Held-out Performance</h4>
                 <div class="metric-row">
-                    <span class="metric-name">Mean Accuracy</span>
-                    <span class="metric-value">${(data.accuracy_metrics.mean_accuracy * 100).toFixed(2)}%</span>
+                    <span class="metric-name">Mean macro-F1</span>
+                    <span class="metric-value">${data.accuracy_metrics.mean_f1_macro.toFixed(3)}</span>
                 </div>
                 <div class="metric-row">
-                    <span class="metric-name">Mean F1 (weighted)</span>
-                    <span class="metric-value">${(data.accuracy_metrics.mean_f1_weighted * 100).toFixed(2)}%</span>
+                    <span class="metric-name">Mean macro-AUROC</span>
+                    <span class="metric-value">${data.accuracy_metrics.mean_auroc_ovr.toFixed(3)}</span>
                 </div>
                 <div class="metric-row">
                     <span class="metric-name">Cohen's Kappa</span>
