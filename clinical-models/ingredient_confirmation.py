@@ -28,7 +28,6 @@ Thresholds and confusable groups: config/confirmation.json (provisional until th
 from __future__ import annotations
 
 import csv
-import difflib
 import json
 from functools import lru_cache
 from pathlib import Path
@@ -101,19 +100,14 @@ def lookalike_map() -> Dict[str, List[str]]:
 
 
 def nearest_ifct(raw: str, n: int = 3) -> List[str]:
-    """Nearest IFCT names for a detector class or typed name (suggestions only, never auto-mapped)."""
+    """IFCT names that share the word with a detector class or typed name (suggestions only, never auto-mapped).
+    Similar spelling is not enough: it offered "Soybean" for "bread"."""
     names = list(ifct())
     low = raw.lower().strip()
     exact = [x for x in names if x.lower() == low]
     if exact:
         return exact
-    contains = [x for x in names if low and (low in x.lower() or x.lower().split(" (")[0] in low)]
-    close = difflib.get_close_matches(raw, names, n=n, cutoff=0.5)
-    out = []
-    for x in contains + close:
-        if x not in out:
-            out.append(x)
-    return out[:n]
+    return [x for x in names if low and (low in x.lower() or x.lower().split(" (")[0] in low)][:n]
 
 
 def triage(detections: Iterable[dict], class_map: Optional[Dict[str, Optional[str]]] = None) -> List[dict]:
@@ -134,9 +128,11 @@ def triage(detections: Iterable[dict], class_map: Optional[Dict[str, Optional[st
         item = {"detected_class": cls, "confidence": round(conf, 3), "ingredient": mapped,
                 "alternatives": [], "confirmed": False}
         if mapped is None:
-            item.update(status="unsupported", alternatives=nearest_ifct(cls, k),
-                        message=f'"{cls}" is not in the nutrient database; choose the nearest supported food or '
-                                "remove it.")
+            near = nearest_ifct(cls, k)
+            item.update(status="unsupported", alternatives=near,
+                        message=f'"{cls}" is not in the nutrient database; '
+                                + ("choose one of these foods or remove it." if near
+                                   else "remove it, or add a similar food by name."))
         elif conf < lo:
             item.update(status="dropped", message="not recognised with enough confidence; add it by hand if present")
         else:

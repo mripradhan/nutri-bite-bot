@@ -107,5 +107,6 @@ def test_detector_class_map_targets_are_ifct_and_unsupported_classes_are_blocked
     items = {i["detected_class"]: i for i in ic.triage(
         [{"class": "bread", "confidence": 0.99}, {"class": "tomato", "confidence": 0.99}], doc["map"])}
     assert items["bread"]["status"] == "unsupported" and items["bread"]["ingredient"] is None
+    assert items["bread"]["alternatives"] == []   # no look-alike by spelling ("Soybean" used to be offered)
     assert items["tomato"]["ingredient"] == "Tomato, ripe"
     assert app.DETECTOR_CLASS_MAP == doc["map"]
